@@ -1,0 +1,144 @@
+/**
+ * HTML Deploy Studio — Design Tokens.
+ *
+ * Nen tang cho toan bo "Workspace" moi (xem workspace-shell.css/components.css) — KHONG dung o
+ * assets/css/admin.css/shortcodes.css cu (2 file do phuc vu man hinh/trang cu, giu nguyen, xem
+ * ghi chu trong class-workspace-shell.php). Mau chinh (--wpds-color-primary) lay lai DUNG mau
+ * indigo #4f46e5 da dung san trong admin.css — khong bia 1 he mau moi tu dau.
+ *
+ * Theme: light (mac dinh) / dark ([data-theme="dark"] tren <html>, do wpds-shell.js dat truoc khi
+ * paint) / system (khong dat data-theme -> theo prefers-color-scheme).
+ */
+
+:root {
+	/* Mau nen/be mat */
+	--wpds-color-bg: #f6f7fb;
+	--wpds-color-surface: #ffffff;
+	--wpds-color-surface-raised: #ffffff;
+	--wpds-color-border: #e5e7eb;
+	--wpds-color-border-strong: #d1d5db;
+
+	/* Chu */
+	--wpds-color-text: #111827;
+	--wpds-color-text-muted: #6b7280;
+	--wpds-color-text-inverse: #ffffff;
+
+	/* Accent */
+	--wpds-color-primary: #4f46e5;
+	--wpds-color-primary-hover: #4338ca;
+	--wpds-color-primary-soft: #eef2ff;
+	--wpds-color-success: #1a7f37;
+	--wpds-color-success-soft: #ecfdf3;
+	--wpds-color-danger: #d63638;
+	--wpds-color-danger-soft: #fef2f2;
+	--wpds-color-warning: #b45309;
+	--wpds-color-warning-soft: #fffbeb;
+	--wpds-color-info: #2563eb;
+	--wpds-color-info-soft: #eff6ff;
+	--wpds-color-teal: #0d9488;
+	--wpds-color-teal-soft: #f0fdfa;
+
+	/* Shell */
+	--wpds-topbar-height: 56px;
+	/* 09-2026, theo yeu cau truc tiep "sidebar bên trái to ra nhé" — tang tu 232px, ap dung TOAN
+	   plugin (bien dung chung moi trang qua Workspace_Shell, khong scope rieng man nao). */
+	--wpds-sidebar-width: 260px;
+	--wpds-sidebar-width-collapsed: 64px;
+
+	/* Khoang cach (theo boi so 4px) */
+	--wpds-space-1: 4px;
+	--wpds-space-2: 8px;
+	--wpds-space-3: 12px;
+	--wpds-space-4: 16px;
+	--wpds-space-5: 20px;
+	--wpds-space-6: 24px;
+	--wpds-space-8: 32px;
+
+	/* Be mat/bo goc */
+	--wpds-radius-sm: 6px;
+	--wpds-radius-md: 10px;
+	--wpds-radius-lg: 16px;
+	--wpds-radius-full: 999px;
+
+	/* Do bong */
+	--wpds-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+	--wpds-shadow-md: 0 4px 12px rgba(16, 24, 40, 0.10);
+	--wpds-shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.16);
+
+	/* Chu — 08-2026, theo yeu cau truc tiep "cập nhật FONT CHỮ cho TOÀN BỘ dự án... dùng Inter làm font
+	   chính". Day la ROOT FONT CONFIG duy nhat cua toan bo giao dien admin WPDS — moi noi khac (
+	   .wpds-shell trong workspace-shell.css, trang "So sánh phiên bản" trong class-plugin.php) deu doc
+	   LAI bien nay, khong khai bao font-family rieng nua. Font "Inter" duoc nap qua Google Fonts, chi 4
+	   weight can dung (400/500/600/700) — xem enqueue_admin_assets() trong class-plugin.php. KHONG doi
+	   --wpds-font-size-* (giu nguyen he thong size da co san, dung yeu cau "giữ nguyên kích thước hiện
+	   tại nếu dự án đã có typography system"). Pham vi CHI giao dien QUAN TRI (Dashboard/Deploy Center/
+	   Projects/Template Library/Deploy History/Settings/Project Detail) — KHONG dung cho noi dung
+	   WEBSITE DA DEPLOY cua khach hang (shortcodes.css, class-layouts-preview.php, includes/render/) vi
+	   do la HTML/theme CUA KHACH, ap Inter len do se sai lech noi dung that su hien thi cho end-user. */
+	--wpds-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--wpds-font-size-xs: 12px;
+	--wpds-font-size-sm: 13px;
+	--wpds-font-size-base: 14px;
+	--wpds-font-size-lg: 16px;
+	--wpds-font-size-xl: 20px;
+
+	/* Chuyen dong nhe — dung chung cho moi component moi (Toast/Dialog/Drawer/Dropdown...) */
+	--wpds-motion-fast: 120ms ease;
+	--wpds-motion-base: 180ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--wpds-color-bg: #0b0d12;
+		--wpds-color-surface: #14171f;
+		--wpds-color-surface-raised: #1b1f29;
+		--wpds-color-border: #262b36;
+		--wpds-color-border-strong: #363c4a;
+		--wpds-color-text: #e5e7eb;
+		--wpds-color-text-muted: #9aa1b1;
+		--wpds-color-text-inverse: #0b0d12;
+		--wpds-color-primary: #818cf8;
+		--wpds-color-primary-hover: #a5b0fb;
+		--wpds-color-primary-soft: #1e2035;
+		--wpds-color-success: #4ade80;
+		--wpds-color-success-soft: #0f2a1c;
+		--wpds-color-danger: #f87171;
+		--wpds-color-danger-soft: #2a1414;
+		--wpds-color-warning: #fbbf24;
+		--wpds-color-warning-soft: #2a2210;
+		--wpds-color-info: #60a5fa;
+		--wpds-color-info-soft: #1e293b;
+		--wpds-color-teal: #2dd4bf;
+		--wpds-color-teal-soft: #0f2a28;
+		--wpds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+		--wpds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+		--wpds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+	}
+}
+
+:root[data-theme="dark"] {
+	--wpds-color-bg: #0b0d12;
+	--wpds-color-surface: #14171f;
+	--wpds-color-surface-raised: #1b1f29;
+	--wpds-color-border: #262b36;
+	--wpds-color-border-strong: #363c4a;
+	--wpds-color-text: #e5e7eb;
+	--wpds-color-text-muted: #9aa1b1;
+	--wpds-color-text-inverse: #0b0d12;
+	--wpds-color-primary: #818cf8;
+	--wpds-color-primary-hover: #a5b0fb;
+	--wpds-color-primary-soft: #1e2035;
+	--wpds-color-success: #4ade80;
+	--wpds-color-success-soft: #0f2a1c;
+	--wpds-color-danger: #f87171;
+	--wpds-color-danger-soft: #2a1414;
+	--wpds-color-warning: #fbbf24;
+	--wpds-color-warning-soft: #2a2210;
+	--wpds-color-info: #60a5fa;
+	--wpds-color-info-soft: #1e293b;
+	--wpds-color-teal: #2dd4bf;
+	--wpds-color-teal-soft: #0f2a28;
+	--wpds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--wpds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+	--wpds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+}

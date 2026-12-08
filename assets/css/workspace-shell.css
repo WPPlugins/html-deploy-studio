@@ -1,0 +1,475 @@
+/**
+ * HTML Deploy Studio — Workspace Shell layout.
+ *
+ * Chi co hieu luc khi <body> mang class "wpds-workspace-mode" — class nay CHI duoc gan qua filter
+ * admin_body_class trong class-plugin.php, CHI tren dung cac man hinh wpds-* cua plugin (xem
+ * Workspace_Shell::add_body_class()) — man Edit Page (post.php, Meta_Boxes) KHONG bao gio nhan
+ * class nay nen KHONG bi anh huong du co the cung load 1 vai file CSS/JS chung.
+ *
+ * Ky thuat an chrome WP-admin goc CHI ap dung o day (giong ky thuat "full screen editor" cac
+ * plugin page-builder da dung) — trang van chay THAT SU trong wp-admin (URL/nonce/quyen han
+ * KHONG doi gi), chi la 1 lop CSS phu len tren.
+ */
+
+body.wpds-workspace-mode #wpcontent,
+body.wpds-workspace-mode #wpbody,
+body.wpds-workspace-mode #wpbody-content {
+	padding: 0;
+	margin: 0;
+}
+body.wpds-workspace-mode #adminmenumain,
+body.wpds-workspace-mode #adminmenuback,
+body.wpds-workspace-mode #adminmenuwrap,
+body.wpds-workspace-mode #wpadminbar,
+body.wpds-workspace-mode #wpfooter,
+body.wpds-workspace-mode .update-nag,
+body.wpds-workspace-mode #screen-meta-links,
+body.wpds-workspace-mode #screen-meta {
+	display: none !important;
+}
+body.wpds-workspace-mode #wpcontent { margin-left: 0 !important; }
+body.wpds-workspace-mode.auto-fold #wpcontent { margin-left: 0 !important; }
+/* An #wpadminbar (o tren) khong tu huy duoc khoang trang WP core TU CHEN THANG vao <html> de "danh
+ * cho" thanh bar co dinh phia tren — doc lap voi viec bar co dang hien hay khong. Ban WP nay dung
+ * CA 2 co che cung luc (xac nhan qua DevTools that, khong doan): (1) margin-top:32px !important tu
+ * _admin_bar_bump_cb() (xem wp-includes/admin-bar.php); (2) "html.wp-toolbar { padding-top:
+ * var(--wp-admin--admin-bar--height); }" — class "wp-toolbar" WP core tu gan thang vao <html>, co
+ * che MOI hon dung CSS custom property thay vi so cung. Phai huy CA 2, thieu 1 van con dai trang.
+ * Selector cu "html.wpds-workspace-mode-html" chua bao gio duoc gan class that (mo coi, khong PHP/
+ * JS nao dat class do) — doi sang :has() de tu suy ra truc tiep tu body.wpds-workspace-mode DA CO
+ * SAN (do Workspace_Shell::filter_body_class() gan), khong can them 1 co che gan class rieng nua. */
+html:has(body.wpds-workspace-mode) { margin-top: 0 !important; padding-top: 0 !important; }
+/* 09-2026, theo yeu cau truc tiep "nó vẫn dựt dựt" — ban sua truoc (will-change/translateZ o topbar/
+   sidebar, xem duoi) nham vao van de PAINT/COMPOSITING, khong co tac dung → loai tru nguyen nhan do.
+   Nghi van manh hon: hieu ung "rubber-band"/overscroll-bounce cua trinh duyet (macOS trackpad/Magic
+   Mouse ro nhat, Windows precision touchpad cung co) — khi noi dung trang (.wpds-shell-main, KHONG
+   gioi han chieu cao) chi cao hon viewport 1 chut (vd trang Deploy Center trong anh chup), lan chuot
+   manh se lam CA TRANG nay/lo xo qua lai o bien tren/duoi; sidebar/topbar (position:sticky, tu gioi han
+   chieu cao rieng calc(100vh - topbar-height)) KHONG lo xo theo, nen nhin tach roi/giat khoi noi dung
+   dang nay — dung mo ta "dựt dựt" khi lăn chuột. overscroll-behavior-y:contain chan hieu ung lo xo nay
+   lan ra ngoai pham vi trang, thu pho bien nhat de sua trieu chung nay (khac han huong sua truoc — day
+   la van de "scroll physics", khong phai hieu nang ve lai). LUU Y: chua the tu mo trinh duyet dang
+   nhap kiem tra thi giac duoc trong moi truong nay — day la gia thuyet manh nhat dua tren code, can
+   user xac nhan lai sau khi F5. */
+html:has(body.wpds-workspace-mode),
+body.wpds-workspace-mode {
+	overscroll-behavior-y: contain;
+}
+
+/* WP core/plugin khac van co the in admin_notices (vd nhac cap nhat/bao mat) TRUOC KHI trang cua
+ * plugin kip render — bat buoc PHAI de nguyen (khong duoc go/di chuyen, xem PLAN), chi lam hai hoa
+ * de khong "vo" giao dien moi. */
+body.wpds-workspace-mode #wpbody-content > .notice,
+body.wpds-workspace-mode #wpbody-content > div.updated,
+body.wpds-workspace-mode #wpbody-content > div.error {
+	margin: var(--wpds-space-3) var(--wpds-space-5) 0;
+	border-radius: var(--wpds-radius-sm);
+}
+
+.wpds-shell {
+	min-height: 100vh;
+	background: var(--wpds-color-bg);
+	color: var(--wpds-color-text);
+	/* 08-2026, theo yeu cau truc tiep chuan hoa font Inter toan du an — doc tu --wpds-font-family
+	   (design-tokens.css), KHONG con hardcode font stack rieng o day. .wpds-shell la goc DOM bao toan
+	   bo giao dien admin WPDS (topbar/sidebar/main), moi phan tu con deu KE THUA font tu day qua CSS
+	   cascade binh thuong — day chinh la "ROOT FONT CONFIG" duy nhat can sua. */
+	font-family: var(--wpds-font-family);
+}
+
+/* ---------------------------------------------------------------- Top bar */
+
+.wpds-shell-topbar {
+	height: var(--wpds-topbar-height);
+	/* 09-2026, theo bao loi truc tiep "trang Projects ngắn nhưng vẫn có thanh cuộn dọc" — NGUYEN
+	   NHAN GOC THAT SU: plugin nay KHONG co reset box-sizing:border-box toan cuc (xac nhan qua
+	   admin.css/components.css — nhieu noi da tu ghi chu dieu nay), nen .wpds-shell-topbar mac dinh
+	   content-box: border-bottom 1px o duoi CONG THEM vao height khai bao, khien chieu cao THAT SU
+	   render ra = var(--wpds-topbar-height) + 1px. Trong khi .wpds-shell-sidebar/.wpds-shell-ai-panel
+	   lai tinh chieu cao rieng bang calc(100vh - var(--wpds-topbar-height)) — CHI tru dung gia tri
+	   bien, KHONG biet ve 1px border thua do. Xep chong: topbar(var+1px thuc) + sidebar(100vh-var) =
+	   100vh + 1px — VUOT viewport dung 1px, du noi dung ben trong ngan hon nhieu, nen trinh duyet
+	   van hien 1 thanh cuon doc "ma" cho phan thua 1px do. .wpds-shell-sidebar da tu fix dung van de
+	   nay cho CHINH no (co box-sizing:border-box rieng, xem duoi) — topbar bi bo sot. Them
+	   box-sizing:border-box de border nam TRONG height khai bao, tong chieu cao dung khop 100vh khi
+	   noi dung ngan, KHONG anh huong truong hop noi dung THAT SU dai hon viewport (van cuon binh
+	   thuong nhu spec yeu cau). */
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: var(--wpds-space-4);
+	padding: 0 var(--wpds-space-5);
+	background: var(--wpds-color-surface);
+	border-bottom: 1px solid var(--wpds-color-border);
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	/* 09-2026, theo yeu cau truc tiep "lăng chuột lên xuống, thì sidebar menu nó cứ dựt dựt" — DA THU
+	   them will-change:transform + transform:translateZ(0) o day/.wpds-shell-sidebar (0.44.3), nhung
+	   user bao van con hien tuong, roi mo ta ro hon "rung rung nhẹ bên sidebar menu" (0.44.4-fix) — dung
+	   voi 1 loi rendering da biet cua Chromium: dat transform tren 1 phan tu position:sticky lam lech
+	   pha giua buoc tinh offset sticky (layout) va buoc composite (transform), gay rung/nhap nhay
+	   sub-pixel khi cuon — RAT CO THE chinh transform nay la NGUYEN NHAN moi them vao, khong phai cach
+	   sua. Da GO BO ca will-change/transform o day va .wpds-shell-sidebar. */
+}
+.wpds-shell-topbar-left { display: flex; align-items: center; gap: var(--wpds-space-3); }
+.wpds-shell-logo { display: inline-flex; align-items: center; gap: var(--wpds-space-2); font-weight: 700; font-size: var(--wpds-font-size-base); white-space: nowrap; }
+/* Nut "Quay lai trang quan tri" dung sau ten "HTML Deploy Studio" — gap chung 8px (--wpds-space-3)
+   cua .wpds-shell-topbar-left qua sat chu, theo yeu cau truc tiep tach xa hon. Chi khop DUNG the
+   <a> mang du 3 class nay (xem class-workspace-shell.php) — nut theme-toggle o topbar-right dung
+   chung 3 class nhung la <button>, khong bi anh huong. */
+a.wpds-ui-btn.wpds-ui-btn-ghost.wpds-ui-btn-icon { margin-left: 38px; }
+.wpds-shell-logo-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 26px;
+	height: 26px;
+	border-radius: 8px;
+	background: linear-gradient(135deg, var(--wpds-color-primary), #6366f1);
+	color: #fff;
+}
+/* .wpds-shell-project-switcher(-text/-label/-name)/.wpds-shell-search(-kbd) (08-2026, theo yeu cau
+   truc tiep "đã [gỡ] thì các trang còn lại bỏ hết nha") DA BO — Workspace_Shell::render_open() khong
+   con markup nao dung 2 bo class nay nua (Project Switcher/khung "Tìm kiếm / lệnh nhanh" o Top Bar).
+   .wpds-shell-topbar-center o duoi VAN GIU (chi con la spacer flex:1 RONG, khong con noi dung ben
+   trong — day la div DUY NHAT giu topbar-right nam dung mep phai, topbar cha khong co
+   justify-content:space-between). */
+.wpds-shell-topbar-center { flex: 1; display: flex; justify-content: center; }
+.wpds-shell-topbar-right { display: flex; align-items: center; gap: var(--wpds-space-2); }
+.wpds-shell-user { display: flex; align-items: center; gap: var(--wpds-space-2); font-size: var(--wpds-font-size-sm); }
+.wpds-shell-user-avatar {
+	width: 26px; height: 26px; border-radius: 50%;
+	background: var(--wpds-color-primary-soft); color: var(--wpds-color-primary);
+	display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--wpds-font-size-xs);
+}
+.wpds-shell-user-text { display: flex; flex-direction: column; line-height: 1.3; }
+.wpds-shell-user-name { font-weight: 600; }
+.wpds-shell-user-role { font-size: 10px; color: var(--wpds-color-text-muted); }
+@media (max-width: 1100px) {
+	.wpds-shell-user-text { display: none; }
+}
+
+/* ---------------------------------------------------------------- Body: sidebar + main */
+
+.wpds-shell-body { display: flex; align-items: stretch; }
+
+.wpds-shell-sidebar {
+	width: var(--wpds-sidebar-width);
+	flex-shrink: 0;
+	background: var(--wpds-color-surface);
+	border-right: 1px solid var(--wpds-color-border);
+	padding: var(--wpds-space-4) var(--wpds-space-3);
+	position: sticky;
+	top: var(--wpds-topbar-height);
+	height: calc(100vh - var(--wpds-topbar-height));
+	max-height: calc(100vh - var(--wpds-topbar-height));
+	box-sizing: border-box;
+	/* overflow:hidden (khong con auto) — 08-2026, theo yeu cau truc tiep (kem anh chup) "sidebar đang
+	   có chiều cao vượt quá viewport... nút thu gọn nằm bên dưới màn hình" — BUG THAT: overflow-y:auto
+	   truoc do dat tren CHINH khung ngoai nay, boc CA menu LAN the thuong hieu (moi them 0.36.0) LAN
+	   nut Thu gọn thanh 1 khoi cuon chung — khi tong chieu cao 3 phan vuot 100vh, nguoi dung phai cuon
+	   (ca trang lan ben trong sidebar) moi thay nut Thu gọn. Sua dung cho: khung ngoai overflow:hidden
+	   (khong bao gio tu no cuon), CHI rieng <ul> (danh sach menu) o duoi moi duoc overflow-y:auto —
+	   menu dai thi TU NO cuon rieng, con the thuong hieu + nut Thu gọn (flex-shrink:0) luon o vi tri co
+	   dinh, luon nam trong viewport, khong bao gio bi day khuat. */
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: width var(--wpds-motion-base);
+	/* 09-2026 — DA THU them will-change/transform:translateZ(0) o day (0.44.3) roi GO BO lai (0.44.4-
+	   fix) vi user bao "rung rung nhẹ bên sidebar menu" — dung voi loi rendering da biet khi ket hop
+	   transform + position:sticky (xem ghi chu chi tiet tren .wpds-shell-topbar). */
+}
+/* <ul> (danh sach menu) la PHAN DUY NHAT duoc phep cuon rieng — flex:1 chiem het khoang trong con
+   lai giua phan tren (logo — thuoc topbar, ngoai pham vi sidebar nay) va phan duoi (the thuong
+   hieu + nut Thu gọn, ca 2 flex-shrink:0 nen khong bao gio bi ep nho lai/mat khoi khung nhin).
+   min-height:0 BAT BUOC de flex item co the tu THU NHO xuong duoi kich thuoc noi dung tu nhien cua
+   no (mac dinh flex item co min-height:auto = khong bao gio nho hon noi dung — thieu dong nay thi
+   overflow-y:auto o duoi vo tac dung, <ul> se cu keo dai than than lam vo tran khung cha). */
+.wpds-shell-sidebar ul { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+
+/* Thu gon sidebar — dung lai --wpds-sidebar-width-collapsed da dinh nghia san tu Phase 1 nhung
+ * chua tung duoc dung o dau (xem design-tokens.css), luu trang thai qua localStorage giong theme
+ * toggle (xem wpds-shell.js). Chi con icon, an het label/nhom/badge.
+ *
+ * Bug that "thu gọn lỗi" (bao truc tiep kem anh chup, phat hien SAU khi nut Thu gọn duoc dua ve
+ * dung vi tri o 0.24.2) — 2 dong selector "span:not(.wpds-shell-nav-icon)" duoi day CHUA BAO GIO
+ * an duoc nhan menu, vi truoc do nhan la TEXT THO nam truc tiep trong <a>/<span> cha, KHONG boc
+ * trong <span> nao — selector nham vao <span> thi khong the khop text thô. Da fix o
+ * class-workspace-shell.php: boc nhan trong <span class="wpds-shell-nav-link-label"> — CSS o day
+ * GIU NGUYEN (selector von dung, chi thieu the de khop). */
+.wpds-shell-sidebar.is-collapsed { width: var(--wpds-sidebar-width-collapsed); }
+.wpds-shell-sidebar.is-collapsed .wpds-shell-nav-group-label,
+.wpds-shell-sidebar.is-collapsed .wpds-shell-nav-link span:not(.wpds-shell-nav-icon),
+.wpds-shell-sidebar.is-collapsed .wpds-shell-nav-link-disabled span:not(.wpds-shell-nav-icon),
+.wpds-shell-sidebar.is-collapsed .wpds-shell-sidebar-collapse-label {
+	display: none;
+}
+.wpds-shell-sidebar.is-collapsed .wpds-shell-nav-link,
+.wpds-shell-sidebar.is-collapsed .wpds-shell-nav-link-disabled,
+.wpds-shell-sidebar.is-collapsed .wpds-shell-sidebar-collapse {
+	justify-content: center;
+}
+/* The thuong hieu nho cuoi sidebar (08-2026, theo yeu cau truc tiep kem anh mau) — an het khi thu gon
+   (64px khong du cho hien 1 the co chu), chi con nut Thu gọn (dang la 1 icon don). */
+.wpds-shell-sidebar.is-collapsed .wpds-shell-sidebar-brand { display: none; }
+/* flex-shrink:0 (08-2026, cung dot sua "nút thu gọn bị đẩy khuất viewport") — the nay + nut Thu gọn
+   la 2 phan tu CO DINH cuoi cot flex (xem .wpds-shell-sidebar overflow:hidden o tren), khong bao gio
+   duoc phep bi flexbox tu y ep nho lai/mat noi dung du <ul> menu o tren dai bao nhieu. */
+.wpds-shell-sidebar-brand {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	gap: 2px;
+	background: var(--wpds-color-primary-soft);
+	border-radius: var(--wpds-radius-md);
+	padding: var(--wpds-space-3);
+	margin-top: var(--wpds-space-3);
+}
+.wpds-shell-sidebar-brand-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--wpds-radius-sm);
+	background: var(--wpds-color-primary);
+	color: #fff;
+	margin-bottom: var(--wpds-space-2);
+}
+/* Man hinh thap (08-2026, theo yeu cau truc tiep — laptop 1366×768 la truong hop hep nhat) — thu gon
+   khoang cach doc cua the thuong hieu de chac chan CON thua cho nut Thu gọn trong viewport. CHI giam
+   padding/gap/margin — KHONG an/xoa bat ky dong noi dung nao (icon, ten, mo ta, phien ban VAN hien
+   du ca 4, theo dung yeu cau "không xóa nội dung"). */
+@media (max-height: 800px) {
+	.wpds-shell-sidebar-brand { padding: var(--wpds-space-2); margin-top: var(--wpds-space-2); gap: 0; }
+	.wpds-shell-sidebar-brand-icon { width: 26px; height: 26px; margin-bottom: 4px; }
+	.wpds-shell-sidebar-brand-tagline { line-height: 1.25; margin-bottom: 0; }
+}
+.wpds-shell-sidebar-brand-name { font-size: var(--wpds-font-size-sm); font-weight: 700; color: var(--wpds-color-text); }
+.wpds-shell-sidebar-brand-tagline { font-size: var(--wpds-font-size-xs); color: var(--wpds-color-text-muted); line-height: 1.4; margin-bottom: 2px; }
+.wpds-shell-sidebar-brand-version { font-size: var(--wpds-font-size-xs); color: var(--wpds-color-text-muted); }
+.wpds-shell-sidebar-collapse {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: var(--wpds-space-2);
+	width: 100%;
+	background: none;
+	border: none;
+	border-top: 1px solid var(--wpds-color-border);
+	margin-top: var(--wpds-space-3);
+	padding: var(--wpds-space-3) var(--wpds-space-3) 0;
+	color: var(--wpds-color-text-muted);
+	font-size: var(--wpds-font-size-sm);
+	font-weight: 600;
+	cursor: pointer;
+}
+@media (max-height: 800px) {
+	.wpds-shell-sidebar-collapse { margin-top: var(--wpds-space-2); padding-top: var(--wpds-space-2); }
+}
+.wpds-shell-sidebar-collapse:hover { color: var(--wpds-color-text); }
+.wpds-shell-sidebar.is-collapsed .wpds-shell-sidebar-collapse svg { transform: rotate(180deg); }
+.wpds-shell-sidebar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.wpds-shell-nav-link {
+	display: flex;
+	align-items: center;
+	gap: var(--wpds-space-3);
+	padding: var(--wpds-space-2) var(--wpds-space-3);
+	border-radius: var(--wpds-radius-sm);
+	color: var(--wpds-color-text-muted);
+	text-decoration: none;
+	font-size: var(--wpds-font-size-sm);
+	font-weight: 600;
+}
+.wpds-shell-nav-link:hover { background: var(--wpds-color-bg); color: var(--wpds-color-text); }
+.wpds-shell-nav-link[aria-current="page"] { background: var(--wpds-color-primary-soft); color: var(--wpds-color-primary); }
+/* 09-2026, theo yeu cau truc tiep (kem anh chup) "menu tôi click vào thì nó có viền xanh... bị lỗi đè
+   mất viền bên trái, phải" — BUG THAT: chua tung co style :focus rieng, dang dung outline MAC DINH cua
+   trinh duyet (ve RA NGOAI border-box vai px) — nhung .wpds-shell-sidebar ul (thanh phan cha, xem tren)
+   co overflow-x:hidden (chi de <ul> tu cuon doc rieng khi menu dai), CAT MAT dung phan outline tran ra
+   ngoai canh trai/phai, trong khi tren/duoi (khong bi overflow-x anh huong) van con nguyen — dung y
+   "mất viền trái, phải". Fix: tat outline mac dinh, thay bang box-shadow INSET (ve VAO TRONG border-
+   box, khong bao gio bi cat boi overflow cua the cha).
+   09-2026 (fix tiep, theo phan anh truc tiep moi kem anh chup): ban dau ap dung ca :focus lan
+   :focus-visible (de chac chan hoat dong o moi trinh duyet) — nhung dieu do khien khung vien o LAI
+   TREN MUC VUA CLICK (chuyen trang xong ket qua van con hien khung), nhin nhu bi "kẹt". Chi giu
+   :focus-visible (CHI hien khi dieu huong bang ban phim/Tab, khong hien khi la click chuot) — moi
+   trinh duyet hien dai (Chrome/Firefox/Safari/Edge) deu phan biet dung 2 loai focus nay. */
+.wpds-shell-nav-link:focus { outline: none; box-shadow: none; }
+.wpds-shell-nav-link:focus-visible {
+	outline: none;
+	box-shadow: inset 0 0 0 2px var(--wpds-color-primary);
+}
+.wpds-shell-nav-link .dashicons,
+.wpds-shell-nav-link svg { flex-shrink: 0; }
+.wpds-shell-nav-icon { flex-shrink: 0; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
+.wpds-shell-nav-icon svg { width: 100%; height: 100%; }
+.wpds-shell-nav-link-disabled {
+	display: flex;
+	align-items: center;
+	gap: var(--wpds-space-3);
+	padding: var(--wpds-space-2) var(--wpds-space-3);
+	border-radius: var(--wpds-radius-sm);
+	color: var(--wpds-color-text-muted);
+	font-size: var(--wpds-font-size-sm);
+	font-weight: 600;
+	opacity: 0.5;
+	cursor: default;
+}
+.wpds-shell-nav-soon {
+	margin-left: auto;
+	font-size: 10px;
+	font-weight: 700;
+	background: var(--wpds-color-bg);
+	border: 1px solid var(--wpds-color-border);
+	border-radius: var(--wpds-radius-full);
+	padding: 1px 6px;
+}
+
+/* Nhom sidebar (Phase 5, khop mockup khach hang) — xem Workspace_Shell::NAV_GROUPS. */
+.wpds-shell-nav-group-label {
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--wpds-color-text-muted);
+	padding: var(--wpds-space-4) var(--wpds-space-3) var(--wpds-space-1);
+}
+.wpds-shell-sidebar ul li:first-child .wpds-shell-nav-group-label { padding-top: 0; }
+
+.wpds-shell-main {
+	flex: 1;
+	min-width: 0;
+	padding: var(--wpds-space-6);
+}
+
+/* 08-2026, theo yeu cau truc tiep (kem anh mau) "làm cái footer ở dưới giống như ảnh nhé" — the trang
+   tri cuoi MOI trang (xem Workspace_Shell::render_close()), khong phai 1 phan noi dung nghiep vu. */
+.wpds-shell-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--wpds-space-3);
+	margin-top: var(--wpds-space-6);
+	padding: var(--wpds-space-4) var(--wpds-space-5);
+	background: var(--wpds-color-surface);
+	border: 1px solid var(--wpds-color-border);
+	border-radius: var(--wpds-radius-lg);
+}
+.wpds-shell-footer-brand { display: flex; align-items: center; gap: var(--wpds-space-2); min-width: 0; }
+.wpds-shell-footer-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--wpds-radius-sm);
+	background: var(--wpds-color-primary);
+	color: #fff;
+}
+.wpds-shell-footer-brand-text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.wpds-shell-footer-brand-text strong { font-size: var(--wpds-font-size-sm); color: var(--wpds-color-text); }
+.wpds-shell-footer-brand-text span { font-size: var(--wpds-font-size-xs); color: var(--wpds-color-text-muted); }
+.wpds-shell-footer-meta { font-size: var(--wpds-font-size-xs); color: var(--wpds-color-text-muted); white-space: nowrap; }
+.wpds-shell-footer-meta strong { color: var(--wpds-color-text); font-weight: 600; }
+.wpds-shell-footer-version {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background: var(--wpds-color-primary-soft);
+	color: var(--wpds-color-primary);
+	font-size: var(--wpds-font-size-xs);
+	font-weight: 700;
+	padding: 5px 10px;
+	border-radius: var(--wpds-radius-full);
+	white-space: nowrap;
+}
+@media (max-width: 720px) {
+	.wpds-shell-footer { justify-content: flex-start; }
+}
+
+/* ---------------------------------------------------------------- AI Copilot panel (Phase 5) */
+
+.wpds-shell-ai-panel {
+	flex-shrink: 0;
+	width: 340px;
+	background: var(--wpds-color-surface);
+	border-left: 1px solid var(--wpds-color-border);
+	position: sticky;
+	top: var(--wpds-topbar-height);
+	height: calc(100vh - var(--wpds-topbar-height));
+	overflow-y: auto;
+}
+.wpds-shell-ai-panel-inner { padding: var(--wpds-space-4); display: flex; flex-direction: column; gap: var(--wpds-space-4); }
+.wpds-shell-ai-panel-header { display: flex; align-items: center; justify-content: space-between; }
+.wpds-shell-ai-panel-title { font-weight: 700; font-size: var(--wpds-font-size-base); display: flex; align-items: center; gap: var(--wpds-space-2); }
+
+@media (max-width: 1280px) {
+	.wpds-shell-ai-panel { width: 300px; }
+}
+@media (max-width: 960px) {
+	.wpds-shell-sidebar { display: none; }
+	.wpds-shell-topbar-center { display: none; }
+	.wpds-shell-ai-panel { display: none; }
+}
+
+/* ---------------------------------------------------------------- Không có cột AI Copilot
+   Panel AI chỉ có nghĩa ở màn Chi tiết dự án → tab Pages (2/3 tab của nó thao tác trên ô đang
+   chọn trên Live Canvas). Ở mọi màn khác nó chiếm 340px mà không làm gì — bỏ đi thì nội dung
+   phải tự co về khổ đọc được, nếu không nó kéo dài hết bề ngang màn 27" và bảng/thẻ giãn ra rất
+   khó đọc. 1600px là khổ nội dung mặc định, căn giữa (nới từ 1200px — Template Library có preview
+   + panel cấu hình cạnh nhau, bị chật ở khổ cũ). */
+.wpds-shell-no-ai > .wpds-shell-main {
+	max-width: 1600px;
+	margin-left: auto;
+	margin-right: auto;
+	width: 100%;
+}
+/* 08-2026, theo yeu cau truc tiep "làm max width 1200px" (rieng trang Dashboard) — Dashboard khong
+   can rong nhu Template Library (ly do 1600px o tren), noi dung cua no (5 the thong ke/bieu do/hoat
+   dong) doc thoai mai hon o kho hep hon. Dung body class "toplevel_page_wpds-dashboard" (WordPress
+   core tu gan cho DUNG trang con dau tien cua 1 menu cap 1 — Dashboard la submenu trung slug voi
+   add_menu_page(), xem class-plugin.php) de CHI ap dung cho rieng trang nay, khong dung 1 class/data-
+   attribute tu dinh nghia them. 09-2026, theo yeu cau truc tiep tiep theo "Sửa lại max-witdh: 1200px"
+   (kem URL trang Projects), roi "tất cả module chỉnh max-width: 1200px giống như module Dashboard" —
+   them ca Projects/Deploy Center/Deploy History/Settings. LUU Y quy uoc body class cua WordPress core
+   cho 1 submenu KHONG trung slug menu cha: KHONG PHAI "{parent_SLUG}_page_{menu_slug}" nhu ban dau
+   nham (da sua sau khi user bao "F5 vẫn chưa thấy thay đổi" — cac rule truoc do dung sai selector nen
+   khong bao gio khop) — ma la "{sanitize_title(MENU_TITLE cua add_menu_page)}_page_{menu_slug}". Menu
+   title truyen cho add_menu_page() o class-plugin.php la "HTML Deploy Studio" → sanitize_title() ra
+   "html-deploy-studio", nen prefix THAT la "html-deploy-studio_page_*", khong phai "wpds-dashboard_page_*".
+   RIENG Template Library (html-deploy-studio_page_wpds-template-library) da HOI RO va user chon GIU
+   1600px — trang nay co preview + panel cau hinh canh nhau, tung bi chat o kho 1200px (ly do doi len
+   1600px truoc do) nen KHONG dua vao danh sach nay. */
+body.toplevel_page_wpds-dashboard .wpds-shell-no-ai > .wpds-shell-main,
+body.html-deploy-studio_page_wpds-projects .wpds-shell-no-ai > .wpds-shell-main,
+body.html-deploy-studio_page_wpds-wizard .wpds-shell-no-ai > .wpds-shell-main,
+body.html-deploy-studio_page_wpds-history .wpds-shell-no-ai > .wpds-shell-main,
+body.html-deploy-studio_page_wpds-settings .wpds-shell-no-ai > .wpds-shell-main {
+	max-width: 1200px;
+}
+/* 09-2026, theo yeu cau truc tiep "sửa lại giao diện full witdh giống như trang page" (kem anh chup
+   so sanh voi tab Pages — noi <main> KHONG co max-width vi tab do CO panel AI, khong roi vao nhanh
+   .wpds-shell-no-ai) — bo han max-width RIENG cho man Chi tiet dự án (dung class extra_class=
+   'wpds-prj-wrap' tu Project_Detail::render(), KHONG dung body-class doan — xem bay da gap o ghi chu
+   "F5 vẫn chưa thấy thay đổi"): <main> gio flex:1 lap day toan bo khong gian con lai (sau sidebar),
+   giong y het cach no hien thi khi co panel AI (tab Pages), khong anh huong Template Library (co chu
+   dich GIU 1600px) hay 5 trang khac da co trong danh sach 1200px o tren.
+   09-2026 (sua tiep): ten class nay TUNG la 'wpds-pd-wrap' nhung bi doi nham thanh 'wpds-prj-wrap'
+   trong PHP luc doi tien to hang loat de tranh trung ten voi tinh nang khac (xem 0.51.47) — CSS o
+   day khong duoc cap nhat theo, nen rule nay CHUA BAO GIO thuc su chay dung tu do toi gio (selector
+   khong khop class that trong markup). Sua lai cho khop dung — day la nguyen nhan THAT "sửa max-width
+   1600px thành 100%" van chua thay hieu luc du da doi truoc do. */
+.wpds-shell-no-ai > .wpds-shell-main.wpds-prj-wrap {
+	max-width: 100%;
+}
+/* Ẩn panel khi JS chuyển sang tab khác (panel vẫn nằm trong DOM để quay lại tab Pages là hiện
+   ngay, không phải tải lại trang). */
+.wpds-shell-no-ai > .wpds-shell-ai-panel {
+	display: none;
+}

@@ -1,0 +1,2150 @@
+# Copyright (C) 2026 Mắt Bão
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: HTML Deploy Studio 1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/html-deploy-studio\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T09:38:54+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: html-deploy-studio\n"
+
+#. Plugin Name of the plugin
+#: html-deploy-studio.php
+msgid "HTML Deploy Studio"
+msgstr ""
+
+#. Description of the plugin
+#: html-deploy-studio.php
+msgid "One-Click HTML to WordPress Deployment — import an .html/.zip file and publish it as a live Landing Page inside WordPress, no page builder needed."
+msgstr ""
+
+#. Author of the plugin
+#: html-deploy-studio.php
+#: includes/class-workspace-shell.php:416
+msgid "Mắt Bão"
+msgstr ""
+
+#. Author URI of the plugin
+#: html-deploy-studio.php
+msgid "https://matbao.net"
+msgstr ""
+
+#: html-deploy-studio.php:98
+msgid "Máy chủ chưa bật extension PHP ZipArchive. Bạn vẫn dùng được file .html/.htm; nhập và xuất ZIP cần bật extension này."
+msgstr ""
+
+#: html-deploy-studio.php:101
+msgid "Máy chủ chưa bật extension PHP DOM/XML. Chức năng nhập và phân tích HTML cần bật extension này."
+msgstr ""
+
+#: includes/class-admin-pages.php:227
+#: includes/class-admin-pages.php:294
+msgid "Chưa đủ dữ liệu"
+msgstr ""
+
+#: includes/class-admin-pages.php:233
+#: includes/class-admin-pages.php:300
+msgid "Không thay đổi"
+msgstr ""
+
+#. translators: %s: dấu +/- và số điểm phần trăm chênh lệch, vd "+20"
+#: includes/class-admin-pages.php:246
+#, php-format
+msgid "%s điểm %% so với hôm qua"
+msgstr ""
+
+#. translators: %s: dấu +/- và số lượng chênh lệch so với hôm qua
+#: includes/class-admin-pages.php:262
+#, php-format
+msgid "%s so với hôm qua"
+msgstr ""
+
+#. translators: %s: dấu +/- và phần trăm chênh lệch so với hôm qua, vd "+12%%"
+#: includes/class-admin-pages.php:277
+#, php-format
+msgid "%s%% so với hôm qua"
+msgstr ""
+
+#. translators: 1: phần trăm chênh lệch thời gian build, 2: "nhanh" hoặc "chậm"
+#: includes/class-admin-pages.php:311
+#, php-format
+msgid "%1$d%% %2$s hơn hôm qua"
+msgstr ""
+
+#: includes/class-admin-pages.php:313
+msgid "nhanh"
+msgstr ""
+
+#: includes/class-admin-pages.php:313
+msgid "chậm"
+msgstr ""
+
+#: includes/class-admin-pages.php:329
+msgid "Tốt"
+msgstr ""
+
+#: includes/class-admin-pages.php:332
+msgid "Trung bình"
+msgstr ""
+
+#: includes/class-admin-pages.php:334
+msgid "Chậm"
+msgstr ""
+
+#: includes/class-admin-pages.php:685
+msgid "Dashboard"
+msgstr ""
+
+#: includes/class-admin-pages.php:686
+msgid "Tổng quan hoạt động và hiệu suất hệ thống"
+msgstr ""
+
+#: includes/class-admin-pages.php:694
+msgid "Tổng số Deploy"
+msgstr ""
+
+#: includes/class-admin-pages.php:697
+#: includes/class-admin-pages.php:766
+#: includes/class-admin-pages.php:2440
+#: includes/class-admin-pages.php:2456
+#: includes/class-admin-pages.php:3359
+#: includes/class-project-detail.php:158
+#: includes/class-project-detail.php:1616
+msgid "Thành công"
+msgstr ""
+
+#: includes/class-admin-pages.php:700
+#: includes/class-admin-pages.php:767
+#: includes/class-admin-pages.php:2442
+#: includes/class-admin-pages.php:2458
+#: includes/class-admin-pages.php:3360
+#: includes/class-project-detail.php:159
+msgid "Thất bại"
+msgstr ""
+
+#: includes/class-admin-pages.php:703
+msgid "Tỷ lệ thành công"
+msgstr ""
+
+#: includes/class-admin-pages.php:709
+msgid "Tổng Project"
+msgstr ""
+
+#: includes/class-admin-pages.php:718
+msgid "Dung lượng assets"
+msgstr ""
+
+#: includes/class-admin-pages.php:719
+msgid "Tổng dung lượng lưu trữ hiện tại"
+msgstr ""
+
+#: includes/class-admin-pages.php:745
+msgid "Phiên bản đang dùng của từng trang (không tính lịch sử đã lưu trữ)"
+msgstr ""
+
+#: includes/class-admin-pages.php:756
+msgid "Đã dùng"
+msgstr ""
+
+#: includes/class-admin-pages.php:764
+msgid "Tỷ lệ deploy theo ngày"
+msgstr ""
+
+#: includes/class-admin-pages.php:771
+msgid "Chưa có lần deploy nào trong 7 ngày gần đây."
+msgstr ""
+
+#: includes/class-admin-pages.php:781
+msgid "Thứ 2"
+msgstr ""
+
+#: includes/class-admin-pages.php:782
+msgid "Thứ 3"
+msgstr ""
+
+#: includes/class-admin-pages.php:783
+msgid "Thứ 4"
+msgstr ""
+
+#: includes/class-admin-pages.php:784
+msgid "Thứ 5"
+msgstr ""
+
+#: includes/class-admin-pages.php:785
+msgid "Thứ 6"
+msgstr ""
+
+#: includes/class-admin-pages.php:786
+msgid "Thứ 7"
+msgstr ""
+
+#: includes/class-admin-pages.php:787
+msgid "CN"
+msgstr ""
+
+#: includes/class-admin-pages.php:790
+msgid "Biểu đồ số lần deploy thành công/thất bại theo từng ngày, 7 ngày gần nhất"
+msgstr ""
+
+#. translators: 1: ngày (d/m), 2: số lần thất bại trong ngày đó
+#: includes/class-admin-pages.php:811
+#, php-format
+msgid "%1$s — Thất bại: %2$d"
+msgstr ""
+
+#. translators: 1: ngày (d/m), 2: số lần thành công trong ngày đó
+#: includes/class-admin-pages.php:821
+#, php-format
+msgid "%1$s — Thành công: %2$d"
+msgstr ""
+
+#: includes/class-admin-pages.php:854
+msgid "Hoạt động gần đây"
+msgstr ""
+
+#: includes/class-admin-pages.php:857
+msgid "Xem tất cả"
+msgstr ""
+
+#. translators: %s: link "Deploy Center" trỏ tới trang Deploy Center
+#: includes/class-admin-pages.php:865
+#, php-format
+msgid "Chưa có lần deploy nào. Bắt đầu ở mục %s."
+msgstr ""
+
+#: includes/class-admin-pages.php:866
+#: includes/class-admin-pages.php:966
+#: includes/class-admin-pages.php:1192
+#: includes/class-admin-pages.php:3232
+msgid "Deploy Center"
+msgstr ""
+
+#: includes/class-admin-pages.php:895
+msgid "Xem chi tiết"
+msgstr ""
+
+#. translators: 1: số dòng đang hiển thị trên trang này, 2: tổng số hoạt động
+#: includes/class-admin-pages.php:913
+#, php-format
+msgid "Hiển thị %1$s trong tổng số %2$s hoạt động"
+msgstr ""
+
+#: includes/class-admin-pages.php:953
+msgid "Thao tác nhanh"
+msgstr ""
+
+#: includes/class-admin-pages.php:961
+msgid "Tùy chỉnh"
+msgstr ""
+
+#: includes/class-admin-pages.php:967
+msgid "Triển khai và quản lý dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:971
+#: includes/class-admin-pages.php:3172
+msgid "Projects"
+msgstr ""
+
+#: includes/class-admin-pages.php:972
+msgid "Quản lý danh sách dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:976
+#: includes/class-admin-pages.php:2421
+msgid "Deploy History"
+msgstr ""
+
+#: includes/class-admin-pages.php:977
+msgid "Xem lịch sử deploy chi tiết"
+msgstr ""
+
+#: includes/class-admin-pages.php:1009
+#: includes/class-admin-pages.php:1020
+msgid "Layout"
+msgstr ""
+
+#: includes/class-admin-pages.php:1017
+msgid "Số bài"
+msgstr ""
+
+#: includes/class-admin-pages.php:1018
+#: includes/class-admin-pages.php:1035
+msgid "Category (tuỳ chọn)"
+msgstr ""
+
+#: includes/class-admin-pages.php:1027
+#: includes/class-admin-pages.php:2548
+msgid "Hiển thị"
+msgstr ""
+
+#: includes/class-admin-pages.php:1029
+msgid "Mới nhất"
+msgstr ""
+
+#: includes/class-admin-pages.php:1030
+msgid "Nổi bật"
+msgstr ""
+
+#: includes/class-admin-pages.php:1031
+msgid "Bán chạy"
+msgstr ""
+
+#: includes/class-admin-pages.php:1032
+msgid "Đang giảm giá"
+msgstr ""
+
+#: includes/class-admin-pages.php:1036
+msgid "Số sản phẩm"
+msgstr ""
+
+#: includes/class-admin-pages.php:1038
+msgid "Email nhận liên hệ (để trống = dùng email admin site)"
+msgstr ""
+
+#: includes/class-admin-pages.php:1040
+msgid "Địa chỉ hiển thị trên bản đồ"
+msgstr ""
+
+#: includes/class-admin-pages.php:1040
+msgid "vd: 123 Nguyễn Huệ, Quận 1, TP.HCM"
+msgstr ""
+
+#: includes/class-admin-pages.php:1048
+msgid "Biến thể có sẵn"
+msgstr ""
+
+#. translators: %d: số thứ tự biến thể
+#: includes/class-admin-pages.php:1055
+#, php-format
+msgid "Biến thể %d"
+msgstr ""
+
+#: includes/class-admin-pages.php:1193
+msgid "Nhập và triển khai website từ file HTML tĩnh một cách nhanh chóng và dễ dàng."
+msgstr ""
+
+#: includes/class-admin-pages.php:1211
+msgid "Deploy thất bại:"
+msgstr ""
+
+#: includes/class-admin-pages.php:1230
+msgid "Thông tin trang"
+msgstr ""
+
+#: includes/class-admin-pages.php:1230
+msgid "Tạo dự án"
+msgstr ""
+
+#. translators: %s: tên dự án đang thêm trang vào
+#: includes/class-admin-pages.php:1238
+#, php-format
+msgid "Đang thêm trang vào dự án: %s"
+msgstr ""
+
+#: includes/class-admin-pages.php:1244
+msgid "Các bước bên dưới giống hệt khi deploy lần đầu — vẫn tải file .html/.zip kèm ảnh, CSS, font riêng. Khác duy nhất: trang tạo ra nằm trong dự án này, hiện ở tab Pages và tự nối vào menu header, thay vì đứng riêng ngoài màn Projects."
+msgstr ""
+
+#: includes/class-admin-pages.php:1247
+msgid "Quay lại dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:1284
+msgid "Tải lên HTML"
+msgstr ""
+
+#: includes/class-admin-pages.php:1285
+#: includes/class-admin-pages.php:1683
+msgid "Phân tích"
+msgstr ""
+
+#: includes/class-admin-pages.php:1286
+#: includes/class-admin-pages.php:1693
+msgid "Tùy chọn"
+msgstr ""
+
+#: includes/class-admin-pages.php:1287
+msgid "Xem trước"
+msgstr ""
+
+#: includes/class-admin-pages.php:1288
+msgid "Deploy"
+msgstr ""
+
+#: includes/class-admin-pages.php:1323
+#: includes/class-admin-pages.php:1324
+msgid "Tên trang"
+msgstr ""
+
+#: includes/class-admin-pages.php:1323
+#: includes/class-admin-pages.php:1324
+msgid "Tiêu đề dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:1332
+msgid "VD: HTML Deploy Studio — Quản lý & triển khai website WordPress nhanh chóng"
+msgstr ""
+
+#: includes/class-admin-pages.php:1334
+msgid "Tên này hiện ở tab Pages và dùng làm nhãn trong menu header (ví dụ: Giới thiệu, Liên hệ)."
+msgstr ""
+
+#: includes/class-admin-pages.php:1335
+msgid "Đặt tên dự án giúp bạn dễ quản lý và nhận diện khi triển khai."
+msgstr ""
+
+#: includes/class-admin-pages.php:1336
+msgid "Vui lòng nhập tiêu đề dự án trước khi tiếp tục."
+msgstr ""
+
+#: includes/class-admin-pages.php:1354
+msgid "Chưa có file HTML? Dùng AI (ChatGPT/Gemini/Claude...)"
+msgstr ""
+
+#: includes/class-admin-pages.php:1354
+msgid "tạo trước — xem prompt mẫu"
+msgstr ""
+
+#: includes/class-admin-pages.php:1355
+msgid "AI sẽ giúp bạn tạo file HTML chuẩn, tối ưu để triển khai nhanh hơn."
+msgstr ""
+
+#: includes/class-admin-pages.php:1356
+msgid "Xem prompt mẫu"
+msgstr ""
+
+#: includes/class-admin-pages.php:1371
+#: includes/class-admin-pages.php:1828
+#: includes/class-admin-pages.php:1941
+#: includes/class-admin-pages.php:1990
+#: includes/class-admin-pages.php:2114
+msgid "Tiếp tục"
+msgstr ""
+
+#: includes/class-admin-pages.php:1410
+#: includes/class-admin-pages.php:1422
+msgid "Prompt mẫu: Tạo file HTML bằng AI"
+msgstr ""
+
+#: includes/class-admin-pages.php:1424
+#: includes/class-admin-pages.php:2272
+#: includes/class-admin-pages.php:2314
+#: includes/class-admin-pages.php:2694
+#: includes/class-admin-pages.php:2728
+#: includes/class-admin-pages.php:2951
+msgid "Đóng"
+msgstr ""
+
+#: includes/class-admin-pages.php:1427
+msgid "Dưới đây là các prompt mẫu giúp bạn tạo file HTML chất lượng, phù hợp mục đích, để triển khai lên WordPress. Dán nguyên văn vào AI (ChatGPT/Gemini/Claude...), đổi mô tả ở dòng đầu tiên — giữ nguyên phần \"QUY TẮC BẮT BUỘC\" để hệ thống nhận diện đúng header/footer và các khối nội dung."
+msgstr ""
+
+#: includes/class-admin-pages.php:1446
+msgid "Trang web"
+msgstr ""
+
+#: includes/class-admin-pages.php:1447
+msgid "Thông dụng"
+msgstr ""
+
+#: includes/class-admin-pages.php:1448
+msgid "Prompt trang web (1–5 trang)"
+msgstr ""
+
+#: includes/class-admin-pages.php:1449
+msgid "Áp dụng cho các website có cấu trúc nhiều trang như: giới thiệu, dịch vụ, liên hệ, blog..."
+msgstr ""
+
+#: includes/class-admin-pages.php:1457
+#: includes/class-admin-pages.php:3188
+msgid "Landing Page"
+msgstr ""
+
+#: includes/class-admin-pages.php:1458
+msgid "Trang đích"
+msgstr ""
+
+#: includes/class-admin-pages.php:1459
+msgid "Prompt Landing Page (1 trang)"
+msgstr ""
+
+#: includes/class-admin-pages.php:1460
+msgid "Áp dụng cho trang đích 1 trang duy nhất, tối ưu để chuyển đổi — ra mắt sản phẩm, chạy quảng cáo, thu thập thông tin khách hàng."
+msgstr ""
+
+#: includes/class-admin-pages.php:1469
+msgid "Website dịch vụ"
+msgstr ""
+
+#: includes/class-admin-pages.php:1470
+msgid "Doanh nghiệp"
+msgstr ""
+
+#: includes/class-admin-pages.php:1471
+msgid "Prompt website dịch vụ / doanh nghiệp"
+msgstr ""
+
+#: includes/class-admin-pages.php:1472
+msgid "Áp dụng cho website giới thiệu doanh nghiệp, phòng khám, công ty dịch vụ — có trang chủ và các trang phụ chuyên nghiệp."
+msgstr ""
+
+#: includes/class-admin-pages.php:1481
+msgid "Portfolio"
+msgstr ""
+
+#: includes/class-admin-pages.php:1482
+msgid "Dự án cá nhân"
+msgstr ""
+
+#: includes/class-admin-pages.php:1483
+msgid "Prompt Portfolio cá nhân"
+msgstr ""
+
+#: includes/class-admin-pages.php:1484
+msgid "Áp dụng cho website trưng bày dự án/tác phẩm cá nhân — nhiếp ảnh gia, thiết kế, lập trình viên freelance..."
+msgstr ""
+
+#: includes/class-admin-pages.php:1493
+msgid "Blog"
+msgstr ""
+
+#: includes/class-admin-pages.php:1494
+msgid "Tin tức"
+msgstr ""
+
+#: includes/class-admin-pages.php:1495
+msgid "Prompt Blog / trang tin tức"
+msgstr ""
+
+#: includes/class-admin-pages.php:1496
+msgid "Áp dụng cho blog cá nhân hoặc trang tin tức — trang chủ liệt kê bài viết kèm các trang phụ."
+msgstr ""
+
+#: includes/class-admin-pages.php:1511
+msgid "Nhà hàng"
+msgstr ""
+
+#: includes/class-admin-pages.php:1512
+msgid "Ẩm thực"
+msgstr ""
+
+#: includes/class-admin-pages.php:1513
+msgid "Prompt website nhà hàng / quán ăn"
+msgstr ""
+
+#: includes/class-admin-pages.php:1514
+msgid "Áp dụng cho nhà hàng, quán ăn, quán cà phê — có thực đơn, hình ảnh món ăn và thông tin đặt bàn."
+msgstr ""
+
+#: includes/class-admin-pages.php:1523
+msgid "Sự kiện"
+msgstr ""
+
+#: includes/class-admin-pages.php:1524
+msgid "Cưới hỏi"
+msgstr ""
+
+#: includes/class-admin-pages.php:1525
+msgid "Prompt website sự kiện / thiệp cưới online"
+msgstr ""
+
+#: includes/class-admin-pages.php:1526
+msgid "Áp dụng cho thiệp cưới online, sự kiện, hội nghị — có đếm ngược, thư viện ảnh và form xác nhận tham dự."
+msgstr ""
+
+#: includes/class-admin-pages.php:1535
+msgid "Khóa học"
+msgstr ""
+
+#: includes/class-admin-pages.php:1536
+msgid "Giáo dục"
+msgstr ""
+
+#: includes/class-admin-pages.php:1537
+msgid "Prompt website khóa học / trung tâm giáo dục"
+msgstr ""
+
+#: includes/class-admin-pages.php:1538
+msgid "Áp dụng cho khóa học online, trung tâm đào tạo — giới thiệu nội dung học, giảng viên và học phí."
+msgstr ""
+
+#: includes/class-admin-pages.php:1583
+msgid "Chỉnh sửa thông tin"
+msgstr ""
+
+#: includes/class-admin-pages.php:1584
+msgid "Xong"
+msgstr ""
+
+#: includes/class-admin-pages.php:1586
+msgid "Đặt lại"
+msgstr ""
+
+#: includes/class-admin-pages.php:1590
+msgid "Sao chép"
+msgstr ""
+
+#. translators: %s: "Mẹo:" in đậm
+#: includes/class-admin-pages.php:1606
+#, php-format
+msgid "%s Thay nội dung trong [dấu ngoặc vuông] bằng thông tin thật của bạn để có kết quả phù hợp nhất."
+msgstr ""
+
+#: includes/class-admin-pages.php:1607
+msgid "Mẹo:"
+msgstr ""
+
+#: includes/class-admin-pages.php:1664
+msgid "Lưu ý trước khi tải lên"
+msgstr ""
+
+#: includes/class-admin-pages.php:1665
+msgid "Sau khi tải lên, hệ thống sẽ tự động phân tích file và đề xuất các tính năng phù hợp ở bước tiếp theo."
+msgstr ""
+
+#: includes/class-admin-pages.php:1673
+msgid "Tải file"
+msgstr ""
+
+#: includes/class-admin-pages.php:1674
+msgid "Kéo thả hoặc chọn file HTML/ZIP chứa toàn bộ website của bạn."
+msgstr ""
+
+#: includes/class-admin-pages.php:1684
+msgid "Hệ thống tự động kiểm tra và phân tích cấu trúc, nội dung website."
+msgstr ""
+
+#: includes/class-admin-pages.php:1694
+msgid "Chọn các tính năng mở rộng phù hợp với website của bạn."
+msgstr ""
+
+#. translators: %s: "Lưu ý:" in đậm
+#: includes/class-admin-pages.php:1704
+#, php-format
+msgid "%s mỗi lần upload luôn tạo 1 trang mới — không tự động cập nhật đè lên trang đã tạo từ lần upload trước, kể cả khi upload lại đúng file cũ."
+msgstr ""
+
+#: includes/class-admin-pages.php:1705
+msgid "Lưu ý:"
+msgstr ""
+
+#: includes/class-admin-pages.php:1712
+msgid "Tải file lên"
+msgstr ""
+
+#: includes/class-admin-pages.php:1713
+msgid "Upload file HTML hoặc ZIP chứa toàn bộ website của bạn."
+msgstr ""
+
+#: includes/class-admin-pages.php:1719
+msgid "Kéo & thả file vào đây"
+msgstr ""
+
+#: includes/class-admin-pages.php:1720
+msgid "Thả file để tải lên"
+msgstr ""
+
+#: includes/class-admin-pages.php:1721
+msgid "hoặc"
+msgstr ""
+
+#: includes/class-admin-pages.php:1724
+msgid "Chọn file từ máy tính"
+msgstr ""
+
+#. translators: 1: dung lượng tối đa file .html/.htm (MB), 2: dung lượng tối đa file .zip (MB)
+#: includes/class-admin-pages.php:1730
+#, php-format
+msgid "Hỗ trợ: .html, .htm (tối đa %1$dMB) · .zip (tối đa %2$dMB)"
+msgstr ""
+
+#: includes/class-admin-pages.php:1752
+msgid "Đã tải lên trước đó"
+msgstr ""
+
+#: includes/class-admin-pages.php:1752
+msgid "Sẵn sàng tải lên"
+msgstr ""
+
+#: includes/class-admin-pages.php:1769
+msgid "Thay đổi file"
+msgstr ""
+
+#. translators: %s: "Không hợp lệ" tô màu đỏ
+#: includes/class-admin-pages.php:1781
+#, php-format
+msgid "Kết quả kiểm tra: %s"
+msgstr ""
+
+#: includes/class-admin-pages.php:1782
+msgid "Không hợp lệ"
+msgstr ""
+
+#: includes/class-admin-pages.php:1823
+#: includes/class-admin-pages.php:1940
+#: includes/class-admin-pages.php:1989
+#: includes/class-admin-pages.php:2047
+#: includes/class-admin-pages.php:2064
+#: includes/class-admin-pages.php:2113
+#: includes/class-admin-pages.php:2214
+msgid "Quay lại"
+msgstr ""
+
+#: includes/class-admin-pages.php:1827
+msgid "Tải lên & Phân tích"
+msgstr ""
+
+#. translators: %s: "Hợp lệ" tô màu xanh
+#: includes/class-admin-pages.php:1856
+#, php-format
+msgid "Phân tích: %s"
+msgstr ""
+
+#: includes/class-admin-pages.php:1857
+msgid "Hợp lệ"
+msgstr ""
+
+#. translators: 1: tiêu đề site, 2: ngôn ngữ site
+#: includes/class-admin-pages.php:1866
+#, php-format
+msgid "Tiêu đề: %1$s — Ngôn ngữ: %2$s —"
+msgstr ""
+
+#: includes/class-admin-pages.php:1872
+msgid "Sẽ đặt làm trang chủ"
+msgstr ""
+
+#: includes/class-admin-pages.php:1872
+msgid "Trang thường (không phải trang chủ)"
+msgstr ""
+
+#. translators: %s: số trang tìm thấy trong file tải lên, tô đậm
+#: includes/class-admin-pages.php:1877
+#, php-format
+msgid "Tìm thấy %s trong file tải lên"
+msgstr ""
+
+#. translators: %d: số trang
+#: includes/class-admin-pages.php:1880
+#, php-format
+msgid "%d trang"
+msgid_plural "%d trang"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-pages.php:1900
+msgid "Trang chủ"
+msgstr ""
+
+#: includes/class-admin-pages.php:1908
+msgid "Cảnh báo (không chặn deploy):"
+msgstr ""
+
+#: includes/class-admin-pages.php:1917
+msgid "Thông tin dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:1921
+#: includes/class-admin-pages.php:2492
+#: includes/class-project-detail.php:1171
+msgid "Trang"
+msgstr ""
+
+#: includes/class-admin-pages.php:1922
+msgid "Hình ảnh"
+msgstr ""
+
+#: includes/class-admin-pages.php:1923
+msgid "CSS"
+msgstr ""
+
+#: includes/class-admin-pages.php:1924
+msgid "JavaScript"
+msgstr ""
+
+#: includes/class-admin-pages.php:1925
+msgid "Fonts"
+msgstr ""
+
+#: includes/class-admin-pages.php:1926
+msgid "Kích thước"
+msgstr ""
+
+#: includes/class-admin-pages.php:1964
+msgid "Trang chủ website"
+msgstr ""
+
+#. translators: %s: "trang chủ website" in đậm
+#: includes/class-admin-pages.php:1969
+#, php-format
+msgid "Chọn 1 trang bên dưới để đặt làm %s — không chọn thì tất cả các trang đều là trang thường (mặc định), đổi trang chủ sau qua Cài đặt > Đọc."
+msgstr ""
+
+#: includes/class-admin-pages.php:1970
+msgid "trang chủ website"
+msgstr ""
+
+#: includes/class-admin-pages.php:1977
+msgid "Không đặt trang chủ (giữ nguyên)"
+msgstr ""
+
+#: includes/class-admin-pages.php:2021
+msgid "Xem trước trực tiếp"
+msgstr ""
+
+#: includes/class-admin-pages.php:2023
+msgid "Kiểm tra giao diện website trên Desktop, Tablet và Mobile trước khi triển khai."
+msgstr ""
+
+#. translators: 1: tên trang đầu tiên (in đậm), 2: tổng số trang sẽ được deploy
+#: includes/class-admin-pages.php:2028
+#, php-format
+msgid "Chỉ xem được trước trang %1$s ở bước này — cả %2$d trang vẫn sẽ được deploy đầy đủ ở bước tiếp theo."
+msgstr ""
+
+#: includes/class-admin-pages.php:2038
+msgid "Đang xem trước"
+msgstr ""
+
+#: includes/class-admin-pages.php:2045
+msgid "Chưa có bản xem trước"
+msgstr ""
+
+#: includes/class-admin-pages.php:2046
+msgid "Hãy quay lại bước trước để kiểm tra file HTML."
+msgstr ""
+
+#: includes/class-admin-pages.php:2053
+msgid "Desktop"
+msgstr ""
+
+#: includes/class-admin-pages.php:2054
+msgid "Tablet"
+msgstr ""
+
+#: includes/class-admin-pages.php:2055
+msgid "Mobile"
+msgstr ""
+
+#: includes/class-admin-pages.php:2057
+msgid "Xem trước trong tab mới"
+msgstr ""
+
+#: includes/class-admin-pages.php:2065
+msgid "Tiếp theo"
+msgstr ""
+
+#: includes/class-admin-pages.php:2066
+msgid "Tải lại"
+msgstr ""
+
+#: includes/class-admin-pages.php:2070
+msgid "Mở trong tab mới"
+msgstr ""
+
+#: includes/class-admin-pages.php:2071
+msgid "Toàn màn hình"
+msgstr ""
+
+#: includes/class-admin-pages.php:2080
+msgid "Đang tải bản xem trước..."
+msgstr ""
+
+#: includes/class-admin-pages.php:2105
+msgid "Xem trước website vừa tải lên"
+msgstr ""
+
+#: includes/class-admin-pages.php:2162
+msgid "Tổng quan dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:2166
+msgid "Tên dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:2171
+msgid "File đã tải lên"
+msgstr ""
+
+#: includes/class-admin-pages.php:2176
+msgid "Kích thước file"
+msgstr ""
+
+#: includes/class-admin-pages.php:2189
+msgid "Thông tin dự án đầy đủ, sẵn sàng triển khai"
+msgstr ""
+
+#: includes/class-admin-pages.php:2193
+msgid "Thống kê tài nguyên"
+msgstr ""
+
+#: includes/class-admin-pages.php:2208
+msgid "Chưa có dữ liệu phân tích hợp lệ để hiển thị — hãy quay lại các bước trước để tải lên và phân tích file HTML."
+msgstr ""
+
+#: includes/class-admin-pages.php:2217
+msgid "Deploy Now"
+msgstr ""
+
+#: includes/class-admin-pages.php:2288
+msgid "Deploy thành công!"
+msgstr ""
+
+#: includes/class-admin-pages.php:2303
+msgid "Header & Footer đã được cấu hình"
+msgstr ""
+
+#: includes/class-admin-pages.php:2316
+msgid "Xem trang vừa deploy"
+msgstr ""
+
+#: includes/class-admin-pages.php:2332
+msgid "Đang triển khai website..."
+msgstr ""
+
+#: includes/class-admin-pages.php:2333
+msgid "Vui lòng đợi trong giây lát, đừng đóng hoặc tải lại trang này."
+msgstr ""
+
+#: includes/class-admin-pages.php:2422
+msgid "Theo dõi toàn bộ lịch sử deploy, trạng thái, thời gian và nhật ký từng lần triển khai."
+msgstr ""
+
+#: includes/class-admin-pages.php:2439
+msgid "Tổng lượt deploy"
+msgstr ""
+
+#: includes/class-admin-pages.php:2441
+#: includes/class-admin-pages.php:2457
+#: includes/class-admin-pages.php:3361
+#: includes/class-project-detail.php:160
+msgid "Đang chạy"
+msgstr ""
+
+#: includes/class-admin-pages.php:2443
+msgid "Thời gian TB"
+msgstr ""
+
+#: includes/class-admin-pages.php:2452
+msgid "Tìm kiếm theo trang, ID, người deploy..."
+msgstr ""
+
+#: includes/class-admin-pages.php:2455
+msgid "Trạng thái: Tất cả"
+msgstr ""
+
+#: includes/class-admin-pages.php:2459
+#: includes/class-admin-pages.php:3362
+#: includes/class-project-detail.php:161
+#: includes/class-project-detail.php:640
+#: includes/class-project-detail.php:1617
+msgid "Đã lưu trữ"
+msgstr ""
+
+#: includes/class-admin-pages.php:2461
+msgid "Từ ngày"
+msgstr ""
+
+#: includes/class-admin-pages.php:2462
+msgid "Đến ngày"
+msgstr ""
+
+#: includes/class-admin-pages.php:2463
+msgid "Lọc"
+msgstr ""
+
+#: includes/class-admin-pages.php:2464
+#: includes/class-project-detail.php:1150
+#: includes/class-project-detail.php:1522
+msgid "Làm mới"
+msgstr ""
+
+#: includes/class-admin-pages.php:2465
+msgid "Xuất Excel"
+msgstr ""
+
+#: includes/class-admin-pages.php:2477
+msgid "Xoá vĩnh viễn các phiên bản deploy đã chọn (file trên server lẫn dòng log)? Không thể hoàn tác."
+msgstr ""
+
+#: includes/class-admin-pages.php:2477
+msgid "Xoá các phiên bản đã chọn?"
+msgstr ""
+
+#: includes/class-admin-pages.php:2477
+#: includes/class-admin-pages.php:2751
+#: includes/class-admin-pages.php:3412
+#: includes/class-admin-pages.php:3417
+msgid "Xoá vĩnh viễn"
+msgstr ""
+
+#: includes/class-admin-pages.php:2484
+msgid "mục đã chọn"
+msgstr ""
+
+#: includes/class-admin-pages.php:2485
+msgid "Xoá đã chọn"
+msgstr ""
+
+#: includes/class-admin-pages.php:2491
+msgid "Chọn tất cả"
+msgstr ""
+
+#: includes/class-admin-pages.php:2492
+msgid "Chế độ"
+msgstr ""
+
+#: includes/class-admin-pages.php:2492
+msgid "Trạng thái"
+msgstr ""
+
+#: includes/class-admin-pages.php:2493
+msgid "Kết quả"
+msgstr ""
+
+#: includes/class-admin-pages.php:2493
+msgid "Thời gian chạy"
+msgstr ""
+
+#: includes/class-admin-pages.php:2493
+msgid "Người deploy"
+msgstr ""
+
+#: includes/class-admin-pages.php:2493
+msgid "Ngày deploy"
+msgstr ""
+
+#: includes/class-admin-pages.php:2493
+msgid "Hành động"
+msgstr ""
+
+#: includes/class-admin-pages.php:2501
+msgid "Không tìm thấy lần deploy nào khớp bộ lọc hiện tại."
+msgstr ""
+
+#. translators: 1: dòng bắt đầu, 2: dòng kết thúc, 3: tổng số dòng
+#: includes/class-admin-pages.php:2517
+#, php-format
+msgid "Hiển thị %1$s đến %2$s trong tổng %3$s kết quả"
+msgstr ""
+
+#: includes/class-admin-pages.php:2523
+msgid "Không có kết quả nào."
+msgstr ""
+
+#: includes/class-admin-pages.php:2554
+msgid "trang"
+msgstr ""
+
+#. translators: %d: ID người dùng đã bị xoá
+#: includes/class-admin-pages.php:2615
+#, php-format
+msgid "Người dùng đã bị xoá (#%d)"
+msgstr ""
+
+#. translators: %d: ID dòng deploy
+#: includes/class-admin-pages.php:2633
+#, php-format
+msgid "Chọn dòng #%d"
+msgstr ""
+
+#. translators: %s: page_key (định danh trang) của trang đã bị xoá
+#: includes/class-admin-pages.php:2646
+#, php-format
+msgid "%s (trang đã xoá)"
+msgstr ""
+
+#: includes/class-admin-pages.php:2682
+#: includes/class-admin-pages.php:2706
+#: includes/class-project-detail.php:948
+msgid "Xem"
+msgstr ""
+
+#. translators: %d: ID dòng deploy
+#: includes/class-admin-pages.php:2687
+#, php-format
+msgid "Kết quả xử lý lần deploy #%d"
+msgstr ""
+
+#: includes/class-admin-pages.php:2716
+#: includes/class-admin-pages.php:2743
+msgid "Xem log"
+msgstr ""
+
+#. translators: %d: ID dòng deploy
+#: includes/class-admin-pages.php:2721
+#, php-format
+msgid "Log lần deploy #%d"
+msgstr ""
+
+#: includes/class-admin-pages.php:2732
+msgid "Lỗi:"
+msgstr ""
+
+#: includes/class-admin-pages.php:2736
+msgid "Cảnh báo:"
+msgstr ""
+
+#: includes/class-admin-pages.php:2747
+msgid "Thao tác khác"
+msgstr ""
+
+#: includes/class-admin-pages.php:2751
+msgid "Xoá vĩnh viễn phiên bản deploy này (file trên server lẫn dòng log)? Không thể hoàn tác."
+msgstr ""
+
+#: includes/class-admin-pages.php:2751
+msgid "Xoá phiên bản deploy?"
+msgstr ""
+
+#: includes/class-admin-pages.php:2755
+#: includes/class-admin-pages.php:3425
+msgid "Xoá"
+msgstr ""
+
+#: includes/class-admin-pages.php:2807
+msgid "Hệ thống ổn định"
+msgstr ""
+
+#: includes/class-admin-pages.php:2808
+msgid "Sẵn sàng hoạt động"
+msgstr ""
+
+#: includes/class-admin-pages.php:2815
+msgid "Cài đặt hệ thống"
+msgstr ""
+
+#: includes/class-admin-pages.php:2816
+msgid "Cấu hình và tuỳ chỉnh các thiết lập cho HTML Deploy Studio."
+msgstr ""
+
+#: includes/class-admin-pages.php:2824
+msgid "Sao lưu phiên bản"
+msgstr ""
+
+#: includes/class-admin-pages.php:2824
+msgid "Khuyến dùng"
+msgstr ""
+
+#: includes/class-admin-pages.php:2832
+msgid "Tự động lưu lại phiên bản hiện tại trước khi bạn deploy. Giúp dễ dàng khôi phục nếu có sự cố xảy ra — mỗi trang giữ lại số bản gần nhất theo lựa chọn dưới đây."
+msgstr ""
+
+#: includes/class-admin-pages.php:2850
+msgid "Số phiên bản lưu / trang"
+msgstr ""
+
+#: includes/class-admin-pages.php:2855
+msgid "Tăng"
+msgstr ""
+
+#: includes/class-admin-pages.php:2856
+msgid "Giảm"
+msgstr ""
+
+#. translators: %d: số phiên bản lưu tối đa cho mỗi dự án
+#: includes/class-admin-pages.php:2869
+#, php-format
+msgid "Lưu tối đa %d phiên bản cho mỗi dự án."
+msgstr ""
+
+#: includes/class-admin-pages.php:2874
+msgid "Lưu thay đổi"
+msgstr ""
+
+#: includes/class-admin-pages.php:2894
+msgid "Newsletter"
+msgstr ""
+
+#. translators: %d: number of newsletter subscriber emails collected.
+#: includes/class-admin-pages.php:2898
+#, php-format
+msgid "%d email"
+msgid_plural "%d email"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin-pages.php:2902
+msgid "Danh sách email thu được từ khối \"Chèn Newsletter\" trên các trang đã deploy (tối đa 500 dòng gần nhất)."
+msgstr ""
+
+#: includes/class-admin-pages.php:2935
+#: includes/class-admin-pages.php:2955
+msgid "Chưa có ai đăng ký."
+msgstr ""
+
+#. translators: %d: số người đã đăng ký nhận Newsletter
+#: includes/class-admin-pages.php:2940
+#, php-format
+msgid "%d người đã đăng ký."
+msgstr ""
+
+#: includes/class-admin-pages.php:2946
+msgid "Xem danh sách"
+msgstr ""
+
+#: includes/class-admin-pages.php:2948
+#: includes/class-admin-pages.php:2950
+msgid "Người đăng ký Newsletter"
+msgstr ""
+
+#: includes/class-admin-pages.php:2958
+msgid "Copy tất cả email"
+msgstr ""
+
+#. translators: %d: số người đăng ký còn lại chưa hiện trong danh sách
+#: includes/class-admin-pages.php:2972
+#, php-format
+msgid "…và %d người khác — dùng nút Copy ở trên để lấy đủ danh sách."
+msgstr ""
+
+#: includes/class-admin-pages.php:2996
+msgid "File tạm nhập"
+msgstr ""
+
+#: includes/class-admin-pages.php:2996
+msgid "An toàn"
+msgstr ""
+
+#: includes/class-admin-pages.php:3003
+msgid "Mỗi lần tải file .html/.zip lên để phân tích, hệ thống tạo 1 thư mục tạm — không tự dọn sau đó, tích luỹ dần theo thời gian. Thư mục của các phiên Deploy Wizard luôn được giữ lại."
+msgstr ""
+
+#: includes/class-admin-pages.php:3014
+msgid "Dung lượng chiếm"
+msgstr ""
+
+#: includes/class-admin-pages.php:3024
+msgid "Dọn dẹp để giải phóng dung lượng."
+msgstr ""
+
+#: includes/class-admin-pages.php:3025
+msgid "Chỉ xoá các thư mục KHÔNG thuộc phiên Deploy Wizard nào đang mở — an toàn, không ảnh hưởng trang đã deploy."
+msgstr ""
+
+#: includes/class-admin-pages.php:3025
+msgid "Dọn file tạm nhập?"
+msgstr ""
+
+#: includes/class-admin-pages.php:3025
+#: includes/class-admin-pages.php:3028
+msgid "Dọn dẹp ngay"
+msgstr ""
+
+#: includes/class-admin-pages.php:3049
+msgid "Tài liệu hướng dẫn"
+msgstr ""
+
+#: includes/class-admin-pages.php:3049
+msgid "Mới cập nhật"
+msgstr ""
+
+#: includes/class-admin-pages.php:3050
+msgid "Tham khảo tài liệu hướng dẫn sử dụng HTML Deploy Studio để cấu hình và khai thác hiệu quả."
+msgstr ""
+
+#: includes/class-admin-pages.php:3055
+msgid "Hướng dẫn sử dụng"
+msgstr ""
+
+#: includes/class-admin-pages.php:3056
+msgid "Hướng dẫn chi tiết các tính năng"
+msgstr ""
+
+#: includes/class-admin-pages.php:3062
+msgid "Cấu hình & thiết lập"
+msgstr ""
+
+#: includes/class-admin-pages.php:3063
+msgid "Thiết lập hệ thống và tuỳ chỉnh"
+msgstr ""
+
+#: includes/class-admin-pages.php:3069
+msgid "Mẹo & Best Practices"
+msgstr ""
+
+#: includes/class-admin-pages.php:3070
+msgid "Mẹo hay giúp tối ưu hiệu quả"
+msgstr ""
+
+#: includes/class-admin-pages.php:3075
+msgid "Xem tài liệu hướng dẫn"
+msgstr ""
+
+#: includes/class-admin-pages.php:3077
+msgid "Chưa có tài liệu hướng dẫn."
+msgstr ""
+
+#: includes/class-admin-pages.php:3109
+msgid "Phiên bản WordPress"
+msgstr ""
+
+#: includes/class-admin-pages.php:3110
+msgid "Phiên bản PHP"
+msgstr ""
+
+#: includes/class-admin-pages.php:3111
+msgid "Phiên bản MySQL"
+msgstr ""
+
+#: includes/class-admin-pages.php:3112
+msgid "Tổng số Project"
+msgstr ""
+
+#: includes/class-admin-pages.php:3113
+msgid "Dung lượng assets đang dùng"
+msgstr ""
+
+#: includes/class-admin-pages.php:3118
+msgid "Thông tin hệ thống"
+msgstr ""
+
+#: includes/class-admin-pages.php:3127
+msgid "Hệ thống hoạt động tốt"
+msgstr ""
+
+#: includes/class-admin-pages.php:3129
+msgid "Thông tin kỹ thuật của môi trường đang chạy — hữu ích khi cần báo lỗi hoặc yêu cầu hỗ trợ."
+msgstr ""
+
+#: includes/class-admin-pages.php:3173
+msgid "Quản lý và theo dõi toàn bộ dự án của bạn tại một nơi duy nhất"
+msgstr ""
+
+#: includes/class-admin-pages.php:3186
+msgid "Tất cả"
+msgstr ""
+
+#: includes/class-admin-pages.php:3187
+msgid "Website"
+msgstr ""
+
+#: includes/class-admin-pages.php:3189
+#: includes/class-admin-pages.php:3365
+#: includes/class-project-detail.php:164
+#: includes/class-project-detail.php:623
+msgid "Thùng rác"
+msgstr ""
+
+#: includes/class-admin-pages.php:3207
+msgid "Tìm dự án..."
+msgstr ""
+
+#: includes/class-admin-pages.php:3209
+msgid "Xoá bộ lọc"
+msgstr ""
+
+#: includes/class-admin-pages.php:3217
+#: includes/class-admin-pages.php:3243
+msgid "Tạo dự án mới"
+msgstr ""
+
+#: includes/class-admin-pages.php:3226
+msgid "Chưa có project nào"
+msgstr ""
+
+#. translators: %s: link "Deploy Center"
+#: includes/class-admin-pages.php:3231
+#, php-format
+msgid "Bắt đầu ở %s."
+msgstr ""
+
+#: includes/class-admin-pages.php:3244
+msgid "Bắt đầu bằng một website mới"
+msgstr ""
+
+#: includes/class-admin-pages.php:3247
+msgid "Không tìm thấy dự án phù hợp với bộ lọc."
+msgstr ""
+
+#: includes/class-admin-pages.php:3307
+#: includes/class-project-detail.php:634
+msgid "Đang hiển thị"
+msgstr ""
+
+#: includes/class-admin-pages.php:3391
+msgid "Sửa nội dung"
+msgstr ""
+
+#: includes/class-admin-pages.php:3393
+msgid "Chi tiết"
+msgstr ""
+
+#: includes/class-admin-pages.php:3395
+msgid "Chi tiết dự án"
+msgstr ""
+
+#: includes/class-admin-pages.php:3397
+msgid "Xem trực tiếp"
+msgstr ""
+
+#: includes/class-admin-pages.php:3405
+msgid "Khôi phục project này? Trang sẽ hiển thị công khai trở lại."
+msgstr ""
+
+#: includes/class-admin-pages.php:3405
+msgid "Khôi phục project?"
+msgstr ""
+
+#: includes/class-admin-pages.php:3405
+#: includes/class-admin-pages.php:3410
+msgid "Khôi phục"
+msgstr ""
+
+#: includes/class-admin-pages.php:3412
+msgid "Toàn bộ trang, bản deploy và ảnh chụp của project này sẽ bị xoá vĩnh viễn. Không thể hoàn tác."
+msgstr ""
+
+#: includes/class-admin-pages.php:3412
+msgid "Xoá vĩnh viễn project?"
+msgstr ""
+
+#: includes/class-admin-pages.php:3420
+msgid "Chuyển project này vào Thùng rác? Có thể khôi phục lại bất kỳ lúc nào."
+msgstr ""
+
+#: includes/class-admin-pages.php:3420
+msgid "Chuyển vào Thùng rác?"
+msgstr ""
+
+#: includes/class-admin-pages.php:3420
+msgid "Chuyển vào Thùng rác"
+msgstr ""
+
+#: includes/class-plugin.php:168
+#: includes/class-workspace-shell.php:72
+msgid "Tổng quan"
+msgstr ""
+
+#: includes/class-plugin.php:169
+#: includes/class-workspace-shell.php:73
+msgid "Trung tâm triển khai"
+msgstr ""
+
+#: includes/class-plugin.php:170
+#: includes/class-workspace-shell.php:74
+msgid "Dự án"
+msgstr ""
+
+#: includes/class-plugin.php:184
+#: includes/class-project-detail.php:1518
+#: includes/class-workspace-shell.php:75
+msgid "Lịch sử triển khai"
+msgstr ""
+
+#: includes/class-plugin.php:188
+#: includes/class-workspace-shell.php:76
+msgid "Cài đặt"
+msgstr ""
+
+#: includes/class-project-detail.php:125
+msgid "Quản lý và triển khai project website của bạn."
+msgstr ""
+
+#: includes/class-project-detail.php:348
+msgid "Images"
+msgstr ""
+
+#: includes/class-project-detail.php:351
+#: includes/class-project-detail.php:845
+msgid "Khác"
+msgstr ""
+
+#: includes/class-project-detail.php:626
+msgid "Bản nháp"
+msgstr ""
+
+#: includes/class-project-detail.php:636
+msgid "Đang deploy"
+msgstr ""
+
+#: includes/class-project-detail.php:638
+msgid "Deploy lỗi"
+msgstr ""
+
+#: includes/class-project-detail.php:696
+msgid "Đang mở để sửa"
+msgstr ""
+
+#. translators: %d: số file CSS
+#: includes/class-project-detail.php:857
+#, php-format
+msgid "CSS: %d"
+msgstr ""
+
+#. translators: %d: số lượng hình ảnh
+#: includes/class-project-detail.php:860
+#, php-format
+msgid " · Images: %d"
+msgstr ""
+
+#. translators: %d: số lượng file khác
+#: includes/class-project-detail.php:864
+#, php-format
+msgid " · Khác: %d"
+msgstr ""
+
+#. translators: %s: dung lượng đã định dạng (vd "1.2 MB")
+#: includes/class-project-detail.php:867
+#, php-format
+msgid " · Tổng dung lượng: %s"
+msgstr ""
+
+#: includes/class-project-detail.php:873
+msgid "Quét lại tài nguyên"
+msgstr ""
+
+#. translators: %s: thời điểm cập nhật lần cuối
+#: includes/class-project-detail.php:878
+#, php-format
+msgid "Cập nhật lần cuối: %s"
+msgstr ""
+
+#: includes/class-project-detail.php:888
+msgid "Chưa có tài nguyên"
+msgstr ""
+
+#: includes/class-project-detail.php:889
+msgid "Các file CSS, JavaScript hoặc hình ảnh sẽ xuất hiện ở đây sau khi trang được triển khai."
+msgstr ""
+
+#: includes/class-project-detail.php:892
+msgid "Lọc theo loại tài nguyên"
+msgstr ""
+
+#. translators: %d: tổng số file
+#: includes/class-project-detail.php:895
+#, php-format
+msgid "Tất cả (%d)"
+msgstr ""
+
+#. translators: %d: số file CSS
+#: includes/class-project-detail.php:899
+#, php-format
+msgid "CSS (%d)"
+msgstr ""
+
+#. translators: %d: số lượng hình ảnh
+#: includes/class-project-detail.php:903
+#, php-format
+msgid "Hình ảnh (%d)"
+msgstr ""
+
+#. translators: %d: số file khác
+#: includes/class-project-detail.php:907
+#, php-format
+msgid "Khác (%d)"
+msgstr ""
+
+#: includes/class-project-detail.php:915
+msgid "Tên file"
+msgstr ""
+
+#: includes/class-project-detail.php:916
+msgid "Loại"
+msgstr ""
+
+#: includes/class-project-detail.php:917
+msgid "Dung lượng"
+msgstr ""
+
+#: includes/class-project-detail.php:918
+msgid "Cập nhật"
+msgstr ""
+
+#: includes/class-project-detail.php:919
+msgid "Thao tác"
+msgstr ""
+
+#. translators: %s: tên file
+#: includes/class-project-detail.php:937
+#, php-format
+msgid "Xem file %s"
+msgstr ""
+
+#. translators: %s: tên file
+#: includes/class-project-detail.php:939
+#, php-format
+msgid "Tải file %s"
+msgstr ""
+
+#. translators: %s: tên file
+#: includes/class-project-detail.php:941
+#, php-format
+msgid "Thao tác khác cho %s"
+msgstr ""
+
+#: includes/class-project-detail.php:949
+msgid "Tải xuống"
+msgstr ""
+
+#: includes/class-project-detail.php:959
+msgid "Không tìm thấy tài nguyên phù hợp."
+msgstr ""
+
+#: includes/class-project-detail.php:961
+msgid "Trước"
+msgstr ""
+
+#: includes/class-project-detail.php:963
+msgid "Sau"
+msgstr ""
+
+#: includes/class-project-detail.php:977
+msgid "Tài nguyên là gì?"
+msgstr ""
+
+#: includes/class-project-detail.php:978
+msgid "Tìm hiểu về CSS, JavaScript, Images và các loại tài nguyên khác."
+msgstr ""
+
+#: includes/class-project-detail.php:979
+msgid "Tài nguyên (assets) là các file tĩnh — CSS (giao diện), JavaScript (tương tác), hình ảnh... được lưu riêng cho phiên bản triển khai hiện tại của trang, tách biệt với nội dung văn bản. Chúng được tải kèm mỗi khi khách truy cập trang."
+msgstr ""
+
+#: includes/class-project-detail.php:983
+msgid "Cách tối ưu dung lượng"
+msgstr ""
+
+#: includes/class-project-detail.php:984
+msgid "Các phương pháp giúp giảm dung lượng để website tải nhanh hơn."
+msgstr ""
+
+#: includes/class-project-detail.php:985
+msgid "Nén ảnh trước khi tải HTML lên (JPEG/WebP chất lượng vừa phải), gộp/minify CSS-JS nếu file gốc chưa nén, và bỏ bớt thư viện chỉ dùng vài icon (ví dụ Font Awesome đầy đủ) để giảm dung lượng đáng kể."
+msgstr ""
+
+#: includes/class-project-detail.php:989
+msgid "Thêm hoặc thay thế file"
+msgstr ""
+
+#: includes/class-project-detail.php:990
+msgid "Hướng dẫn upload, thay thế và quản lý file tài nguyên."
+msgstr ""
+
+#: includes/class-project-detail.php:991
+msgid "Hiện chưa hỗ trợ thay 1 file tài nguyên riêng lẻ trực tiếp ở đây. Muốn đổi ảnh/CSS/JS, cập nhật lại trong mã HTML ở tab Trang → Code, hoặc triển khai lại một phiên bản mới cho trang."
+msgstr ""
+
+#: includes/class-project-detail.php:995
+msgid "Sử dụng CDN"
+msgstr ""
+
+#: includes/class-project-detail.php:996
+msgid "Tăng tốc tải tài nguyên với CDN."
+msgstr ""
+
+#: includes/class-project-detail.php:997
+msgid "CDN (Content Delivery Network) phân phối file tĩnh từ máy chủ gần người dùng hơn. HTML Deploy Studio hiện phục vụ tài nguyên trực tiếp từ server — nếu site có lượng truy cập lớn, cân nhắc đặt CDN phía trước toàn site qua cấu hình hosting/DNS."
+msgstr ""
+
+#: includes/class-project-detail.php:1001
+msgid "Xử lý lỗi tài nguyên"
+msgstr ""
+
+#: includes/class-project-detail.php:1002
+msgid "Cách khắc phục khi CSS, JS hoặc hình ảnh không tải được."
+msgstr ""
+
+#: includes/class-project-detail.php:1003
+msgid "Mở tab Console của trình duyệt (F12) trên trang thật để xem file nào lỗi 404, rồi đối chiếu với danh sách ở đây. Nếu file bị thiếu, thử \"Quét lại tài nguyên\" hoặc triển khai lại phiên bản mới cho trang."
+msgstr ""
+
+#: includes/class-project-detail.php:1012
+msgid "Hướng dẫn quản lý tài nguyên"
+msgstr ""
+
+#: includes/class-project-detail.php:1013
+msgid "Tìm hiểu cách sử dụng và tối ưu tài nguyên website để đạt hiệu suất tốt nhất."
+msgstr ""
+
+#: includes/class-project-detail.php:1033
+msgid "Mẹo nhỏ"
+msgstr ""
+
+#: includes/class-project-detail.php:1034
+msgid "Giữ dung lượng CSS và JavaScript ở mức thấp sẽ giúp website tải nhanh hơn và cải thiện trải nghiệm người dùng."
+msgstr ""
+
+#: includes/class-project-detail.php:1083
+msgid "Dự án chưa có mã định danh"
+msgstr ""
+
+#: includes/class-project-detail.php:1084
+msgid "Mở lại một màn hình bất kỳ trong wp-admin để plugin cấp mã cho các dự án cũ, rồi quay lại đây để triển khai."
+msgstr ""
+
+#: includes/class-project-detail.php:1098
+msgid "Chưa có dữ liệu triển khai nào cho dự án này."
+msgstr ""
+
+#: includes/class-project-detail.php:1121
+msgid "Lần triển khai gần nhất đã thành công. Bạn có thể triển khai thêm nội dung bất cứ khi nào."
+msgstr ""
+
+#: includes/class-project-detail.php:1122
+msgid "Lần triển khai gần nhất thất bại — xem tab Lịch sử để biết chi tiết lỗi trước khi thử lại."
+msgstr ""
+
+#: includes/class-project-detail.php:1123
+msgid "Lần triển khai gần nhất đang được xử lý."
+msgstr ""
+
+#: includes/class-project-detail.php:1124
+msgid "Dự án này chưa có lần triển khai thành công nào."
+msgstr ""
+
+#: includes/class-project-detail.php:1134
+msgid "Trạng thái triển khai"
+msgstr ""
+
+#. translators: %s: thời gian triển khai gần nhất
+#: includes/class-project-detail.php:1142
+#, php-format
+msgid "Lần triển khai gần nhất: %s"
+msgstr ""
+
+#: includes/class-project-detail.php:1152
+#: includes/class-project-detail.php:1694
+msgid "Triển khai ngay"
+msgstr ""
+
+#: includes/class-project-detail.php:1155
+msgid "Xem trước website"
+msgstr ""
+
+#: includes/class-project-detail.php:1178
+msgid "Tài nguyên"
+msgstr ""
+
+#: includes/class-project-detail.php:1185
+msgid "Tính năng mở rộng"
+msgstr ""
+
+#: includes/class-project-detail.php:1206
+msgid "Trang sẽ triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1207
+msgid "Danh sách các trang được đưa vào lần triển khai này."
+msgstr ""
+
+#: includes/class-project-detail.php:1210
+msgid "Thêm trang"
+msgstr ""
+
+#. translators: %s: ngày cập nhật
+#: includes/class-project-detail.php:1231
+#, php-format
+msgid "Cập nhật: %s"
+msgstr ""
+
+#: includes/class-project-detail.php:1237
+msgid "Sửa"
+msgstr ""
+
+#: includes/class-project-detail.php:1256
+msgid "Tính năng mở rộng đã chọn"
+msgstr ""
+
+#: includes/class-project-detail.php:1257
+msgid "Áp dụng ở lần triển khai gần nhất."
+msgstr ""
+
+#: includes/class-project-detail.php:1277
+msgid "Kiểm tra trước khi triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1330
+msgid "Cấu hình dự án hợp lệ."
+msgstr ""
+
+#: includes/class-project-detail.php:1331
+msgid "Dự án chưa có trang nào để triển khai."
+msgstr ""
+
+#: includes/class-project-detail.php:1335
+msgid "Có trang được chọn"
+msgstr ""
+
+#. translators: %d: số trang sẽ được triển khai
+#: includes/class-project-detail.php:1337
+#, php-format
+msgid "%d trang sẽ được triển khai."
+msgstr ""
+
+#. translators: %d: số trang sẽ được triển khai
+#: includes/class-project-detail.php:1337
+msgid "Chưa có trang nào trong dự án."
+msgstr ""
+
+#: includes/class-project-detail.php:1341
+msgid "Nội dung đã lưu"
+msgstr ""
+
+#: includes/class-project-detail.php:1342
+msgid "Tất cả các trang đã triển khai thành công."
+msgstr ""
+
+#: includes/class-project-detail.php:1342
+msgid "Có trang chưa triển khai thành công — kiểm tra tab Lịch sử."
+msgstr ""
+
+#: includes/class-project-detail.php:1346
+msgid "Tài nguyên đã sẵn sàng"
+msgstr ""
+
+#. translators: %s: dung lượng tài nguyên đã định dạng (vd "1.2 MB")
+#: includes/class-project-detail.php:1348
+#, php-format
+msgid "%s tài nguyên đã sẵn sàng."
+msgstr ""
+
+#. translators: %s: dung lượng tài nguyên đã định dạng (vd "1.2 MB")
+#: includes/class-project-detail.php:1348
+msgid "Chưa tìm thấy thư mục tài nguyên trên máy chủ."
+msgstr ""
+
+#: includes/class-project-detail.php:1352
+msgid "Cấu hình hợp lệ"
+msgstr ""
+
+#: includes/class-project-detail.php:1366
+msgid "Kiểm tra"
+msgstr ""
+
+#: includes/class-project-detail.php:1367
+msgid "Xem lại trang và tài nguyên sẽ được đưa vào lần triển khai."
+msgstr ""
+
+#: includes/class-project-detail.php:1371
+msgid "Xác nhận"
+msgstr ""
+
+#: includes/class-project-detail.php:1372
+msgid "Xác nhận cấu hình giao diện và tính năng mở rộng đã chọn."
+msgstr ""
+
+#: includes/class-project-detail.php:1376
+msgid "Triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1377
+msgid "Đưa nội dung lên website qua trình hướng dẫn triển khai."
+msgstr ""
+
+#: includes/class-project-detail.php:1381
+msgid "Hoàn thành"
+msgstr ""
+
+#: includes/class-project-detail.php:1382
+msgid "Kiểm tra lại website và theo dõi kết quả trong tab Lịch sử."
+msgstr ""
+
+#: includes/class-project-detail.php:1389
+msgid "Quy trình triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1418
+#: includes/class-project-detail.php:1581
+msgid "Lần triển khai gần nhất"
+msgstr ""
+
+#: includes/class-project-detail.php:1421
+msgid "Chưa có lần triển khai nào."
+msgstr ""
+
+#. translators: 1: thời gian triển khai, 2: tên trang, 3: số trang, 4: dung lượng
+#: includes/class-project-detail.php:1433
+#, php-format
+msgid "%1$s · %2$s · %3$d trang · %4$s"
+msgstr ""
+
+#: includes/class-project-detail.php:1442
+msgid "Xem lịch sử"
+msgstr ""
+
+#: includes/class-project-detail.php:1502
+msgid "Không tìm thấy lần triển khai phù hợp."
+msgstr ""
+
+#: includes/class-project-detail.php:1519
+msgid "Theo dõi lịch sử triển khai và quản lý các phiên bản website."
+msgstr ""
+
+#: includes/class-project-detail.php:1552
+msgid "Tổng số lần triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1554
+msgid "Tất cả các phiên bản"
+msgstr ""
+
+#: includes/class-project-detail.php:1560
+msgid "Triển khai thành công"
+msgstr ""
+
+#. translators: %d: tỷ lệ phần trăm thành công
+#: includes/class-project-detail.php:1565
+#, php-format
+msgid "Tỷ lệ thành công %d%%"
+msgstr ""
+
+#: includes/class-project-detail.php:1573
+msgid "Triển khai thất bại"
+msgstr ""
+
+#: includes/class-project-detail.php:1575
+msgid "Cần khắc phục"
+msgstr ""
+
+#: includes/class-project-detail.php:1575
+msgid "Không có lỗi"
+msgstr ""
+
+#. translators: 1: giờ:phút, 2: thời gian chạy (ms)
+#: includes/class-project-detail.php:1588
+#, php-format
+msgid "%1$s · %2$s ms"
+msgstr ""
+
+#: includes/class-project-detail.php:1612
+msgid "Tìm kiếm theo mã triển khai, ngày tháng…"
+msgstr ""
+
+#: includes/class-project-detail.php:1612
+msgid "Tìm kiếm lịch sử triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1614
+msgid "Lọc theo trạng thái"
+msgstr ""
+
+#: includes/class-project-detail.php:1615
+msgid "Tất cả trạng thái"
+msgstr ""
+
+#: includes/class-project-detail.php:1619
+msgid "Sắp xếp"
+msgstr ""
+
+#: includes/class-project-detail.php:1620
+msgid "Mới nhất trước"
+msgstr ""
+
+#: includes/class-project-detail.php:1621
+msgid "Cũ nhất trước"
+msgstr ""
+
+#: includes/class-project-detail.php:1656
+msgid "Đã dọn dẹp"
+msgstr ""
+
+#: includes/class-project-detail.php:1659
+msgid "Đang sử dụng trên website"
+msgstr ""
+
+#: includes/class-project-detail.php:1660
+msgid "Phiên bản hiện tại"
+msgstr ""
+
+#: includes/class-project-detail.php:1669
+msgid "So sánh với bản trước"
+msgstr ""
+
+#: includes/class-project-detail.php:1691
+msgid "Chưa có lịch sử triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1692
+msgid "Các phiên bản triển khai sẽ xuất hiện ở đây sau khi bạn triển khai project."
+msgstr ""
+
+#: includes/class-project-detail.php:1710
+msgid "Lịch sử triển khai là gì?"
+msgstr ""
+
+#: includes/class-project-detail.php:1711
+msgid "Tìm hiểu về các phiên bản triển khai."
+msgstr ""
+
+#: includes/class-project-detail.php:1712
+msgid "Mỗi lần triển khai thành công tạo ra 1 phiên bản (version) riêng, lưu lại toàn bộ nội dung/tài nguyên tại thời điểm đó — cho phép xem lại hoặc khôi phục sau này."
+msgstr ""
+
+#: includes/class-project-detail.php:1716
+msgid "Khôi phục phiên bản"
+msgstr ""
+
+#: includes/class-project-detail.php:1717
+msgid "Hướng dẫn khôi phục phiên bản cũ."
+msgstr ""
+
+#: includes/class-project-detail.php:1718
+msgid "Bấm \"Khôi phục\" trên phiên bản muốn dùng lại — trang sẽ chuyển về đúng nội dung của phiên bản đó. Chỉ khôi phục được phiên bản còn lưu trên máy chủ (chưa bị dọn dẹp)."
+msgstr ""
+
+#: includes/class-project-detail.php:1722
+msgid "So sánh thay đổi"
+msgstr ""
+
+#: includes/class-project-detail.php:1723
+msgid "Xem sự khác biệt giữa các phiên bản."
+msgstr ""
+
+#: includes/class-project-detail.php:1724
+msgid "Bấm \"So sánh với bản trước\" để mở trang so sánh nội dung giữa phiên bản đó và phiên bản ngay trước nó."
+msgstr ""
+
+#: includes/class-project-detail.php:1728
+msgid "Xử lý lỗi triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1729
+msgid "Các bước khắc phục khi triển khai thất bại."
+msgstr ""
+
+#: includes/class-project-detail.php:1730
+msgid "Nếu thẻ \"Triển khai thất bại\" ở trên khác 0, mở tab Triển khai để xem trạng thái và thử triển khai lại."
+msgstr ""
+
+#: includes/class-project-detail.php:1738
+msgid "Hướng dẫn về lịch sử triển khai"
+msgstr ""
+
+#: includes/class-project-detail.php:1739
+msgid "Tìm hiểu cách sử dụng và quản lý lịch sử triển khai."
+msgstr ""
+
+#: includes/class-project-detail.php:1758
+msgid "Bạn có thể khôi phục bất kỳ phiên bản nào đã triển khai thành công. Phiên bản hiện tại đang được sử dụng trên website."
+msgstr ""
+
+#: includes/class-shortcode-engine.php:989
+#: includes/render/footers/variant-1.php:58
+#: includes/render/footers/variant-2.php:58
+#: includes/render/footers/variant-3.php:40
+#: includes/render/footers/_map.php:26
+msgid "Bản đồ"
+msgstr ""
+
+#: includes/class-workspace-shell.php:93
+msgid "TỔNG QUAN"
+msgstr ""
+
+#: includes/class-workspace-shell.php:94
+msgid "TRIỂN KHAI"
+msgstr ""
+
+#: includes/class-workspace-shell.php:95
+msgid "HỆ THỐNG"
+msgstr ""
+
+#. translators: %s: tên trang đích (vd "Dashboard", "Projects")
+#: includes/class-workspace-shell.php:144
+#, php-format
+msgid "Đi tới: %s"
+msgstr ""
+
+#: includes/class-workspace-shell.php:148
+msgid "Đổi giao diện Sáng / Tối / Hệ thống"
+msgstr ""
+
+#: includes/class-workspace-shell.php:156
+msgid "Mở tab Lịch sử chỉnh sửa"
+msgstr ""
+
+#: includes/class-workspace-shell.php:241
+msgid "Bỏ qua, tới nội dung chính"
+msgstr ""
+
+#: includes/class-workspace-shell.php:279
+msgid "Đổi giao diện sáng/tối"
+msgstr ""
+
+#: includes/class-workspace-shell.php:286
+msgid "Admin"
+msgstr ""
+
+#: includes/class-workspace-shell.php:301
+msgid "Điều hướng chính"
+msgstr ""
+
+#: includes/class-workspace-shell.php:335
+msgid "Sắp có"
+msgstr ""
+
+#: includes/class-workspace-shell.php:344
+msgid "Quay lại trang quản trị"
+msgstr ""
+
+#: includes/class-workspace-shell.php:357
+#: includes/class-workspace-shell.php:407
+msgid "Quản lý & triển khai website WordPress nhanh chóng."
+msgstr ""
+
+#: includes/class-workspace-shell.php:362
+msgid "Thu gọn"
+msgstr ""
+
+#. translators: 1: năm hiện tại, 2: tên đội ngũ phát triển
+#: includes/class-workspace-shell.php:414
+#, php-format
+msgid "%1$s · ♥ Made in Vietnam by %2$s"
+msgstr ""
+
+#: includes/render/footers/_contact.php:35
+msgid "Liên hệ"
+msgstr ""
+
+#. translators: 1: nam hien tai, 2: ten thuong hieu/site
+#: includes/render/footers/_copyright.php:20
+#, php-format
+msgid "© %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: includes/render/footers/_links.php:26
+msgid "Chưa có liên kết nào — thêm trong \"Cài đặt chung\" → Liên kết Footer."
+msgstr ""
+
+#: includes/render/footers/_logo.php:32
+#: includes/render/headers/_logo.php:26
+msgid "Chưa có logo"
+msgstr ""
+
+#: includes/render/headers/variant-1.php:49
+#: includes/render/headers/variant-2.php:39
+#: includes/render/headers/variant-3.php:50
+msgid "Mở menu"
+msgstr ""
+
+#: includes/render/headers/_actions.php:34
+msgid "Tìm kiếm"
+msgstr ""
+
+#: includes/render/headers/_actions.php:45
+msgid "Yêu thích"
+msgstr ""
+
+#: includes/render/headers/_actions.php:68
+msgid "Giỏ hàng: cần cài đặt và kích hoạt WooCommerce."
+msgstr ""
+
+#: includes/render/headers/_menu.php:23
+msgid "Chưa chọn menu. Vào \"Cài đặt chung\" → Menu để chọn 1 menu WordPress."
+msgstr ""
+
+#: includes/render/headers/_menu.php:30
+msgid "Menu đã chọn chưa có mục nào — thêm mục trong Giao diện → Menu."
+msgstr ""
+
+#: includes/render/headers/_search-form.php:24
+msgid "Tìm kiếm cho:"
+msgstr ""

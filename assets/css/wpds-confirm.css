@@ -1,0 +1,157 @@
+/**
+ * HTML Deploy Studio — hộp thoại Xác nhận (thay confirm() gốc của trình duyệt).
+ *
+ * CO TINH TACH RIENG khoi components.css: cac form can xac nhan KHONG chi nam trong man hinh WPDS
+ * ma con nam trong 4 banner admin_notices (xem Plugin::maybe_show_*_notice()) — nhung banner do in
+ * ra o MOI trang wp-admin, noi components.css/design-tokens.css KHONG duoc enqueue. File nay + JS
+ * cung ten vi vay duoc enqueue TOAN BO wp-admin va phai tu du (khong phu thuoc file CSS nao khac).
+ *
+ * Moi mau deu viet dang var(--wpds-*, <gia tri that>): trong man hinh WPDS (co design-tokens.css)
+ * no an theo dung theme sang/toi cua Workspace; ngoai pham vi do thi roi ve gia tri fallback —
+ * KHONG bao gio hien ra "khong mau" o cac trang admin khac.
+ *
+ * z-index 160000 = dung muc WP core dung cho modal (media/plugin-install), de chac chan noi tren
+ * ca admin bar (99999) lan overlay .wpds-ui-dialog-overlay (9998) cua chinh plugin.
+ */
+
+.wpds-confirm-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 160000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(15, 17, 21, 0.55);
+	-webkit-backdrop-filter: blur(2px);
+	backdrop-filter: blur(2px);
+	animation: wpds-confirm-fade 140ms ease-out;
+}
+.wpds-confirm-overlay[hidden] { display: none; }
+
+.wpds-confirm {
+	width: min(440px, 100%);
+	box-sizing: border-box;
+	padding: 28px 28px 20px;
+	text-align: center;
+	background: var(--wpds-color-surface-raised, #ffffff);
+	border: 1px solid var(--wpds-color-border, #e5e7eb);
+	border-radius: 16px;
+	box-shadow: 0 20px 50px rgba(15, 17, 21, 0.25);
+	/* 08-2026, theo yeu cau truc tiep chuan hoa font Inter — dung var(--wpds-font-family, fallback)
+	   giong dung pattern cac dong tren (var(--wpds-color-*, #hex)): file nay nap o MOI trang wp-admin
+	   (khong chi rieng trang WPDS, xem ghi chu enqueue_admin_assets() trong class-plugin.php) nen
+	   KHONG chac chan design-tokens.css da co san — neu co (trang WPDS) thi doc dung token; neu khong
+	   (trang admin khac) thi fallback ve chinh chuoi font nay (van co "Inter" dau tien, chi khong tai
+	   duoc font vi Google Fonts link chi nap tren trang WPDS — se roi xuong -apple-system nhu truoc). */
+	font-family: var(--wpds-font-family, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+	animation: wpds-confirm-pop 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Vong tron icon — 3 tone dung dung bo mau san co cua plugin (danger/warning/primary), khong bia
+   mau moi. Tone quyet dinh CA icon lan mau nut xac nhan (xem .wpds-confirm-btn-danger duoi). */
+.wpds-confirm-icon {
+	width: 56px;
+	height: 56px;
+	margin: 0 auto 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+}
+.wpds-confirm-icon svg { width: 26px; height: 26px; }
+.wpds-confirm-tone-danger .wpds-confirm-icon {
+	background: var(--wpds-color-danger-soft, #fef2f2);
+	color: var(--wpds-color-danger, #d63638);
+}
+.wpds-confirm-tone-warning .wpds-confirm-icon {
+	background: var(--wpds-color-warning-soft, #fffbeb);
+	color: var(--wpds-color-warning, #b45309);
+}
+.wpds-confirm-tone-primary .wpds-confirm-icon {
+	background: var(--wpds-color-primary-soft, #eef2ff);
+	color: var(--wpds-color-primary, #4f46e5);
+}
+
+.wpds-confirm-title {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--wpds-color-text, #111827);
+}
+.wpds-confirm-message {
+	margin: 0 0 24px;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--wpds-color-text-muted, #6b7280);
+	word-break: break-word;
+}
+
+.wpds-confirm-actions {
+	display: flex;
+	gap: 10px;
+}
+.wpds-confirm-actions .wpds-confirm-btn { flex: 1; }
+
+.wpds-confirm-btn {
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 18px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	font-size: 14px;
+	font-weight: 600;
+	font-family: inherit;
+	line-height: 1;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+.wpds-confirm-btn:focus-visible {
+	outline: 2px solid var(--wpds-color-primary, #4f46e5);
+	outline-offset: 2px;
+}
+.wpds-confirm-btn-ghost {
+	background: var(--wpds-color-surface, #ffffff);
+	border-color: var(--wpds-color-border-strong, #d1d5db);
+	color: var(--wpds-color-text, #111827);
+}
+.wpds-confirm-btn-ghost:hover { background: var(--wpds-color-bg, #f6f7fb); }
+.wpds-confirm-btn-primary {
+	background: var(--wpds-color-primary, #4f46e5);
+	color: #ffffff;
+}
+.wpds-confirm-btn-primary:hover { background: var(--wpds-color-primary-hover, #4338ca); }
+.wpds-confirm-btn-danger {
+	background: var(--wpds-color-danger, #d63638);
+	color: #ffffff;
+}
+.wpds-confirm-btn-danger:hover { opacity: 0.9; }
+.wpds-confirm-btn-warning {
+	background: var(--wpds-color-warning, #b45309);
+	color: #ffffff;
+}
+.wpds-confirm-btn-warning:hover { opacity: 0.9; }
+
+@keyframes wpds-confirm-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes wpds-confirm-pop {
+	from { opacity: 0; transform: translateY(8px) scale(0.97); }
+	to { opacity: 1; transform: none; }
+}
+@media ( prefers-reduced-motion: reduce ) {
+	.wpds-confirm-overlay,
+	.wpds-confirm { animation: none; }
+}
+
+/* Man hinh hep: 2 nut xep doc, nut xac nhan len tren cho ngon tay cai de voi toi. */
+@media ( max-width: 480px ) {
+	.wpds-confirm { padding: 24px 20px 18px; }
+	.wpds-confirm-actions { flex-direction: column-reverse; }
+}

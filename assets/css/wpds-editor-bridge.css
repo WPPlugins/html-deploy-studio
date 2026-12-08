@@ -1,0 +1,87 @@
+/**
+ * HTML Deploy Studio — lớp phủ Live Canvas, chạy BÊN TRONG trang thật.
+ *
+ * Chi duoc nap khi ?wpds_editor=1 (xem WPDS\Live_Canvas) — trang cong khai khong bao gio tai file
+ * nay. Nguyen tac: KHONG duoc lam xe dich bo cuc that cua trang, vi ca diem cua canvas la thay dung
+ * cai khach se thay. Nen chi dung outline (khong chiem cho nhu border), khong doi padding/margin,
+ * khong doi position cua bat ky phan tu nao cua trang.
+ *
+ * Mau vien lay dung --wpds-color-primary #4f46e5 cua design system, viet thang gia tri (trang that
+ * khong nap design-tokens.css cua plugin).
+ */
+
+/* Con tro noi ro tu xa cho nao bam duoc cho nao khong — truoc day CHI o sua duoc moi doi con tro,
+   con lai giu nguyen con tro mac dinh cua trang nen nguoi dung khong the phan biet "chua bam" voi
+   "bam roi ma khong an gi". Dat tren <body> de moi thu KHONG phai field deu bao "khong bam duoc",
+   roi tra lai pointer cho dung vung sua duoc. */
+body {
+	cursor: not-allowed;
+}
+
+[data-wpds-field],
+[data-wpds-field] * {
+	cursor: pointer;
+}
+
+/* (.wpds-canvas-editing tu no da co cursor:text o cuoi file — o day chi phu them con chau.) */
+.wpds-canvas-editing * {
+	cursor: text;
+}
+
+.wpds-canvas-hover {
+	outline: 2px dashed rgba(79, 70, 229, 0.65);
+	outline-offset: 2px;
+}
+
+.wpds-canvas-selected,
+.wpds-canvas-selected.wpds-canvas-hover {
+	outline: 2px solid #4f46e5;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.14);
+}
+
+/* O da duoc sua trong phien nay nhung CHUA luu — vien vang, de phan biet voi o dang chon. */
+.wpds-canvas-changed {
+	outline: 2px solid #b45309;
+	outline-offset: 2px;
+}
+
+@media ( prefers-reduced-motion: no-preference ) {
+	.wpds-canvas-hover,
+	.wpds-canvas-selected,
+	.wpds-canvas-changed {
+		transition: outline-color 120ms ease, box-shadow 120ms ease;
+	}
+}
+
+/* Dang go THANG tren trang (contenteditable, bat qua message edit:enable) — vien lien + nen mo nhat
+   de nguoi dung biet chinh xac o nao dang nhan phim minh go. */
+.wpds-canvas-editing {
+	outline: 2px solid #4f46e5;
+	outline-offset: 2px;
+	background: rgba(79, 70, 229, 0.06);
+	cursor: text;
+}
+/* Ban NHAP cua AI — chua luu, chua vao hang cho: vien vang dut net de phan biet ro voi o dang chon
+   (vien tim lien) va o co thay doi chua luu (vien vang lien). */
+.wpds-canvas-draft {
+	outline: 2px dashed #b45309;
+	outline-offset: 2px;
+	background: rgba(180, 83, 9, 0.07);
+}
+
+/* Che do "Chọn khối" (xem wpds-editor-bridge.js) — MOI cho tren trang bam duoc, khong chi field, nen
+   doi con tro thanh crosshair de phan biet ro voi con tro pointer/not-allowed binh thuong. */
+html.wpds-block-select-mode body,
+html.wpds-block-select-mode [data-wpds-field],
+html.wpds-block-select-mode [data-wpds-field] * {
+	cursor: crosshair !important;
+}
+
+/* Khoi dang duoc chon (nhieu field cung luc) — mau/kieu net RIENG, khac han vien tim lien cua 1 field
+   don (.wpds-canvas-selected) de nguoi dung khong nham 2 che do voi nhau. */
+.wpds-canvas-block-selected {
+	outline: 3px dashed #0d9488;
+	outline-offset: 4px;
+	background: rgba(13, 148, 136, 0.08);
+}

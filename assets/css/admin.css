@@ -1,0 +1,2706 @@
+.wpds-wrap .wpds-stat-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	margin: 20px 0;
+}
+.wpds-wrap .wpds-stat-box {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 16px;
+}
+.wpds-wrap .wpds-stat-label {
+	font-size: 12px;
+	color: #646970;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+.wpds-wrap .wpds-stat-value {
+	font-size: 26px;
+	font-weight: 700;
+	margin-top: 6px;
+}
+
+/* Deploy Logs — cot Hanh dong (nut Khoi phuc) */
+.wpds-wrap .wp-list-table .column-actions {
+	white-space: nowrap;
+}
+
+/* ===================================================================
+   Man hinh "Import HTML" — xem Admin_Pages::render_import_html()
+   =================================================================== */
+.wpds-import-wrap {
+	/* Khong con max-width 1200px + margin auto (khach hang yeu cau full-width man hinh) — cung
+	   rong het phan con lai cua <main> (sau khi tru sidebar + AI panel) nhu moi trang khac trong
+	   Workspace, khong bi bo them 1 khung hep rieng cho dung trang nay nua. */
+}
+
+/* self::notice() (flash "wpds_notice"/"wpds_message" sau khi submit form) + khoi loi Deploy that bai
+   deu dung chung markup .notice/.notice-success/.notice-error goc cua WP core (giu nguyen de nut
+   dismiss cua wp-admin/js/common.js van hoat dong binh thuong) — chi doi lai giao dien thanh banner
+   be tron mau nhat thay vi vien trai mac dinh cua WP. */
+.wpds-import-wrap .notice {
+	border-radius: 10px;
+	border: 1px solid #bbf7d0;
+	background: #f0fdf4;
+	padding: 10px 16px;
+	margin: 0 0 20px;
+}
+.wpds-import-wrap .notice p {
+	margin: .3em 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: #15803d;
+}
+.wpds-import-wrap .notice-error {
+	border-color: #fecaca;
+	background: #fef2f2;
+}
+.wpds-import-wrap .notice-error p {
+	color: #b91c1c;
+}
+
+/* .wpds-import-header* (header phang rieng cua Deploy Center/Deploy History, CHUA KHOP voi phong
+   cach chung) DA XOA 08-2026 — theo yeu cau truc tiep "Làm header trang... giống như trang Dashboard
+   nhé" — ca 2 trang gio dung render_page_hero() dung chung (xem .wpds-dashboard-header-hero trong
+   components.css), khong con markup nao dung cac class nay. */
+.wpds-import-grid {
+	/* 1 cot duy nhat (08-2026) — cot phai ".wpds-import-sidebar" ("Xem trước nhanh") da bi bo theo
+	   yeu cau truc tiep, trung lap voi khung "Phân tích" o buoc 3. Van giu ten class + display:grid
+	   (khong unwrap ve <div> thuong) de khong phai sua lai indent toan bo khoi form ben trong. */
+	display: grid;
+	grid-template-columns: 1fr;
+	align-items: start;
+}
+
+.wpds-import-card {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	/* 09-2026, theo yeu cau truc tiep (redesign Deploy Center) "Card: 14–18px" — noi 12px len 16px,
+	   ap dung chung cho moi the dung class nay tren trang (tieu de/che do/ket qua kiem tra...). */
+	border-radius: 16px;
+	padding: 20px 22px;
+	margin-bottom: 20px;
+}
+.wpds-import-card-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	/* 09-2026, theo yeu cau truc tiep "css lại .wpds-import-card-title thành font-weight: 550;" */
+	font-weight: 550;
+	color: #111827;
+	margin-bottom: 6px;
+}
+.wpds-import-card-title svg {
+	color: #4f46e5;
+	flex-shrink: 0;
+}
+.wpds-import-card-sub {
+	font-size: 13px;
+	color: #6b7280;
+	margin: 0 0 16px;
+}
+
+.wpds-import-step {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 0;
+	border-top: 1px solid #f1f2f4;
+}
+.wpds-import-step:first-of-type {
+	border-top: none;
+}
+.wpds-import-step-num {
+	flex-shrink: 0;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: #4f46e5;
+	color: #fff;
+	font-size: 12.5px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.wpds-import-step-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.wpds-import-step-body strong {
+	font-size: 13.5px;
+	color: #111827;
+}
+.wpds-import-step-body span {
+	font-size: 12.5px;
+	color: #6b7280;
+}
+.wpds-import-step-body code {
+	font-size: 12px;
+}
+.wpds-import-step-badge {
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	color: #9ca3af;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+/* 09-2026, theo yeu cau truc tiep "css lại phần 6 bước..." roi "redesign lại giao diện MAIN CONTENT
+   của trang 'Deploy Center – Bước 2: Tải lên HTML'" — ve lai TOAN BO khu vuc tai file: alert "Lưu ý"
+   nang border-radius 8px→12px, dropzone doi tu 1 khoi tran ngoai sang NOI DUNG BEN TRONG 1
+   .wpds-import-card (xem markup moi trong render_deploy_wizard()), them trang thai "đã chọn file" day
+   du (icon+ten+dung luong+trang thai+nut "Thay đổi file") thay cho 1 dong text xanh don gian truoc do. */
+.wpds-import-warning {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 12px;
+	padding: 14px 16px;
+	margin: 14px 0 20px;
+	font-size: 13.5px;
+	color: #92400e;
+	line-height: 1.6;
+}
+.wpds-import-warning svg {
+	flex-shrink: 0;
+	color: #d97706;
+	margin-top: 1px;
+}
+
+.wpds-import-section-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	font-weight: 700;
+	color: #111827;
+	margin-bottom: 10px;
+}
+/* "Sau khi kiểm tra file..." — ep dung 13.5px/#6B7280/khong nghieng, khong phu thuoc mac dinh WP core
+   (.description that su co san mac dinh font-style:italic, khong khop "không làm nổi bật quá mức"). */
+.wpds-import-features-hint { font-size: 13.5px; color: #6b7280; font-style: normal; margin: 0 0 16px; }
+
+.wpds-import-upload-card { margin-bottom: 0; }
+.wpds-import-dropzone {
+	position: relative;
+	background: #fafaff;
+	/* 09-2026, theo yeu cau truc tiep kem anh mau — vien dash mau nhat/tim hon (#D1D5DB -> #C7D2FE),
+	   chieu cao toi thieu tang (240 -> 268px, giua khoang "260–280px" yeu cau). */
+	border: 2px dashed #c7d2fe;
+	border-radius: 14px;
+	min-height: 268px;
+	padding: 32px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	transition: border-color .15s ease, background-color .15s ease;
+	cursor: pointer;
+}
+.wpds-import-dropzone-default { display: flex; flex-direction: column; align-items: center; }
+.wpds-import-dropzone.is-dragover {
+	border-color: #4f46e5;
+	background: #eef2ff;
+}
+/* Khi dang keo file qua: chi hien 1 dong thong bao ngan gon, an het icon/"hoặc"/nut/hint cho gon —
+   dung y "Hiển thị: Thả file để tải lên" cua yeu cau. */
+.wpds-import-dropzone.is-dragover .wpds-import-dropzone-icon,
+.wpds-import-dropzone.is-dragover .wpds-import-dropzone-title,
+.wpds-import-dropzone.is-dragover .wpds-import-dropzone-or,
+.wpds-import-dropzone.is-dragover .wpds-import-browse-btn,
+.wpds-import-dropzone.is-dragover .wpds-import-dropzone-hint { display: none; }
+.wpds-import-dropzone.is-dragover .wpds-import-dropzone-drag-title { display: block; }
+/* Da chon file: an het cum "mac dinh" (icon/tieu de/"hoặc"/nut/hint) bang CSS thuan, phan ung theo
+   class .has-file JS DA GAN SAN (khong sua JS) — #wpds-import-selected-file duoc JS .show() rieng. */
+.wpds-import-dropzone.has-file {
+	border-style: solid;
+	border-color: #c7d2fe;
+	background: #fff;
+	cursor: default;
+}
+.wpds-import-dropzone.has-file .wpds-import-dropzone-default { display: none; }
+/* 09-2026, theo yeu cau truc tiep kem anh mau — box thu nho 64 -> 56px (dung khoang "56x56px" yeu
+   cau), icon SVG ben trong tang 30 -> 34px (xem PHP) — chon nhe hon muc "42–48px" yeu cau vi Lucide-
+   style icon nay (duong net ho, khong khoi dac) o kich thuoc 42px+ trong box 56px se qua sat vien,
+   nhin chat; 34px (ty le ~60%) da ro rang lon hon ban goc ma van thoang. */
+.wpds-import-dropzone-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #eef2ff;
+	color: #4f46e5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 16px;
+}
+.wpds-import-dropzone-title {
+	font-size: 16px;
+	font-weight: 700;
+	color: #111827;
+	margin-bottom: 6px;
+}
+/* "Thả file để tải lên" — chi hien khi .is-dragover (xem tren), mau tim de phan biet ro voi tieu de
+   binh thuong. */
+.wpds-import-dropzone-drag-title {
+	display: none;
+	font-size: 16px;
+	font-weight: 700;
+	color: #4f46e5;
+}
+.wpds-import-dropzone-or {
+	font-size: 12.5px;
+	color: #9ca3af;
+	margin-bottom: 12px;
+}
+.wpds-import-browse-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: #4f46e5;
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 10px 18px;
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color .15s ease;
+}
+.wpds-import-browse-btn:hover {
+	background: #4338ca;
+}
+/* Input that field that DOES the real file selection stays functionally present (name=landing_html
+   is what handle_import_html_submit() reads) — just visually invisible; the dropzone/nut click(),
+   drag&drop deu gan file vao dung input nay, xem assets/js/admin-import-html.js. */
+.wpds-import-file-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.wpds-import-dropzone-hint {
+	margin-top: 14px;
+	font-size: 12px;
+	color: #9ca3af;
+}
+/* The trang thai "đã chọn file" — hang ngang icon + ten/dung luong/trang thai + nut "Thay đổi file".
+   Nam BEN TRONG #wpds-import-dropzone (chinh dropzone da chuyen border-style:solid + nen trang o tren
+   khi .has-file), can lai kich thuoc full be rong the thay vi 1 dong text can giua nho nhu truoc. */
+/* 09-2026, theo yeu cau truc tiep (kem anh chup) "sau khi upload file lên thì hiển thị file ở trên
+   nút thay đổi file ở dưới nằm giữa" — doi TU hang ngang (icon-trai/ten-giua/nut-phai) SANG cot doc
+   CAN GIUA (icon → ten → dung luong+trang thai → nut "Thay đổi file"), dong bo voi bo cuc "cot doc can
+   giua" von co san cua chinh dropzone o trang thai rong (icon/tieu de/nut cung xep doc can giua). */
+.wpds-import-selected-file {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+	text-align: center;
+	cursor: default;
+}
+.wpds-import-selected-file-icon {
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: #eef2ff;
+	color: #4f46e5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 8px;
+}
+.wpds-import-selected-file-body { max-width: 100%; }
+.wpds-import-selected-file-name {
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #111827;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 360px;
+	margin: 0 auto;
+}
+.wpds-import-selected-file-meta {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 3px;
+	font-size: 12px;
+	color: #6b7280;
+}
+.wpds-import-selected-file-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: #1a7f37;
+	font-weight: 600;
+}
+.wpds-import-selected-file-status svg { flex-shrink: 0; }
+/* 09-2026, theo yeu cau truc tiep "nhấn kiểm tra đang load để qua bước phân tích thì hiển thanh load
+   chạy % cho nhìn trực quan hiện đại" — thanh tien trinh MO PHONG (xem ghi chu chi tiet trong
+   admin-import-html.js va render_deploy_wizard() ve ly do khong phai % byte that su). An mac dinh
+   (thuoc tinh [hidden]), JS hien + chay khi form submit. */
+.wpds-import-upload-progress {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 8px;
+}
+.wpds-import-upload-progress-track {
+	flex: 1;
+	height: 6px;
+	border-radius: 999px;
+	background: #e5e7eb;
+	overflow: hidden;
+}
+.wpds-import-upload-progress-bar {
+	height: 100%;
+	width: 0;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #818cf8, #4f46e5);
+	transition: width .2s ease;
+}
+.wpds-import-upload-progress-pct {
+	flex-shrink: 0;
+	font-size: 11.5px;
+	font-weight: 700;
+	color: #4f46e5;
+	min-width: 30px;
+	text-align: right;
+}
+.wpds-import-selected-file-change {
+	flex-shrink: 0;
+	margin-top: 14px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 8px 14px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #4f46e5;
+	cursor: pointer;
+	transition: background-color .15s ease, border-color .15s ease;
+}
+.wpds-import-selected-file-change:hover { background: #f5f5ff; border-color: #c7d2fe; }
+
+.wpds-import-checkbox-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 13.5px;
+	color: #111827;
+	cursor: pointer;
+}
+
+/* .wpds-import-options-card / .wpds-import-toggle* (toggle switch cho checkbox "Đặt trang này làm
+   trang chủ" o buoc 1 "Tạo dự án") DA BO — 08-2026, tinh nang do chuyen sang danh sach RADIO
+   ".wpds-import-front-page-list" o buoc 4 "Tùy chọn" (xem duoi), khong con markup nao dung 2 class
+   nay nua. .wpds-import-checkbox-row (o tren) VAN con dung o Template Library, giu nguyen. */
+
+.wpds-import-submit-btn {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	background: #4f46e5;
+	color: #fff;
+	border: none;
+	border-radius: 10px;
+	padding: 13px;
+	font-size: 14.5px;
+	font-weight: 700;
+	cursor: pointer;
+}
+.wpds-import-submit-btn:hover,
+.wpds-import-submit-btn:focus {
+	background: #4338ca;
+	/* 09-2026, theo phan hoi truc tiep "hover màu chữ nó xanh lè không thấy gì hết" (nut "Xem trang
+	   vừa deploy" — DUY NHAT trong so cac nut dung chung class nay la 1 <a>, khong phai <button>):
+	   CSS mac dinh cua wp-admin co san quy tac mau rieng cho a:hover (theo Admin Color Scheme nguoi
+	   dung dang chon, thuong la xanh la) — quy tac do nap SAU CSS cua plugin nen thang the phan
+	   color:#fff goc (chi khai bao o trang thai KHONG hover). Khai bao lai TUONG MINH ngay trong
+	   chinh :hover/:focus de luon thang, bat ke Admin Color Scheme nao. */
+	color: #fff;
+}
+/* 09-2026, theo yeu cau truc tiep — nut submit #wpds-import-submit-btn (Buoc 2) hien 1 trong 2 cap
+   icon/nhan tuy trang thai .is-unchanged (server render san khi $wpds_has_persisted_file, JS bo class
+   nay ngay khi nguoi dung chon file MOI — xem admin-import-html.js). Cac nut khac tai dung .wpds-
+   import-submit-btn (Deploy Now, link "Xem trang vừa deploy"...) KHONG co cac span con nay/class nay
+   nen khong bi anh huong. */
+.wpds-import-submit-btn-icon-continue, .wpds-import-submit-btn-label-continue { display: none; }
+.wpds-import-submit-btn.is-unchanged .wpds-import-submit-btn-icon-upload,
+.wpds-import-submit-btn.is-unchanged .wpds-import-submit-btn-label-upload { display: none; }
+.wpds-import-submit-btn.is-unchanged .wpds-import-submit-btn-icon-continue { display: inline-flex; }
+.wpds-import-submit-btn.is-unchanged .wpds-import-submit-btn-label-continue { display: inline; }
+/* 09-2026, theo yeu cau truc tiep (kem anh chup, khoanh do) "sửa lại cái nút Quay lại và nút tải lên
+   phân tích... css lại cho đẹp" — BUG THAT: width:100% o tren (dung dung cho ngu canh khac, vd nut
+   trong popup thanh cong .wpds-deploy-success-actions xep doc) khi nam trong hang ngang
+   .wpds-wizard-step-nav (display:flex, canh "Quay lại") khien nut co GAP MUON RONG BANG CA HANG, flex-
+   shrink phai ep lai gay lech/rong bat thuong. Ghi de RIENG trong ngu canh step-nav: bo width:100%, dat
+   flex-basis vua phai (340px, "chiều rộng lớn" nhu yeu cau nhung khong choan het hang), padding/chieu
+   cao khop dai 44–48px "ảnh mẫu". */
+.wpds-wizard-step-nav .wpds-import-submit-btn {
+	width: auto;
+	flex: 0 1 340px;
+	min-width: 220px;
+	padding: 14px 28px;
+}
+/* 09-2026, theo yeu cau truc tiep (kem anh chup) "quay lại thì cái nút tiếp tục gọn lại như các trang
+   khác" — khi nut nay dang o trang thai .is-unchanged (hien nhãn "Tiếp tục", hanh vi CHI chuyen buoc
+   thuan JS, khong nop lai form that su — xem admin-import-html.js/wpds-deploy-wizard.js), thu nho lai
+   BANG DUNG kich thuoc cac nut "Tiếp tục" khac trong wizard (.wpds-wizard-next, auto-width theo noi
+   dung) thay vi giu nguyen chieu rong 340px danh cho trang thai "Tải lên & Phân tích" (mot hanh dong
+   NANG hon, xung dang noi bat hon). Chi doi kich thuoc, KHONG doi mau/id/logic. */
+.wpds-wizard-step-nav .wpds-import-submit-btn.is-unchanged {
+	flex: 0 0 auto;
+	min-width: 0;
+	padding: 12px 20px;
+	font-size: var(--wpds-font-size-sm, 13px);
+}
+.wpds-import-submit-btn:disabled {
+	opacity: .7;
+	cursor: not-allowed;
+}
+/* "Quay lại" (5 buoc dung chung, xem render_deploy_wizard()) — them icon mui ten trai (PHP, catalog
+   'chevron-left') + ep border dung mau #E5E7EB theo "ảnh mẫu" (--wpds-color-border-strong mac dinh cua
+   .wpds-ui-btn dam hon 1 chut, #d1d5db). */
+.wpds-wizard-back { border-color: #e5e7eb; }
+/* .wpds-import-trust ("Chúng tôi cam kết bảo mật dữ liệu của bạn.") DA XOA 09-2026 — theo yeu cau
+   truc tiep "bỏ Chúng tôi cam kết bảo mật dữ liệu của bạn", khong con markup nao dung. */
+
+.wpds-import-tips {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.wpds-import-tips li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 12.5px;
+	color: #374151;
+	line-height: 1.5;
+}
+.wpds-import-tips li svg {
+	flex-shrink: 0;
+	color: #16a34a;
+	margin-top: 2px;
+}
+
+.wpds-import-help-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	background: #fff;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	padding: 9px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #374151;
+	text-decoration: none;
+	box-sizing: border-box;
+}
+.wpds-import-help-btn:hover {
+	background: #f3f4f6;
+	color: #111827;
+}
+/* .wpds-import-recheck-link (nut "Chọn file khác & kiểm tra lại", #wpds-import-recheck-btn) DA XOA HAN
+   09-2026 — theo yeu cau truc tiep "bỏ luôn chức năng Chọn file khác & kiểm tra lại nhé", di kem viec
+   nut submit that trong buoc 2 gio LUON hien san (xem changelog 0.48.2) lam nut rieng nay du thua.
+   .wpds-import-help-btn goc VAN GIU (con dung cho nut "Đóng" trong popup thanh cong). */
+
+.wpds-import-title-card {
+	margin-bottom: 20px;
+}
+/* 09-2026, theo yeu cau truc tiep (kem anh chup DevTools) "css lại ô nhập tiêu đề dự án" — nang cap
+   thanh 1 input "chuyên nghiệp" hon: cao rong rai hon (padding 12px thay 9px), border-radius 10px
+   (khop dai "8–10px" da chot truoc do cho input), them transition muot cho border/shadow (truoc do
+   doi mau/vien NGAY LAP TUC khi focus, khong co hieu ung chuyen dong), them trang thai hover rieng
+   (vien dam len 1 chut TRUOC khi that su focus) va mau placeholder nhat hon chu that de phan biet ro. */
+/* 09-2026, theo yeu cau truc tiep (chinh truc tiep qua DevTools roi gui lai CSS chinh xac) "THÊM CSS
+   GIÚP" — ap dung dung cac gia tri user da chinh thu qua DevTools (sua 1 loi go "6pX" → "6px", trung
+   voi border-radius o duoi khong con dung nua nen bo dong "2px" o tren). 09-2026 (tiep) "CSS ưu tiên
+   đi nào, hiện tại ô này không được nhận css vừa mới thêm" — NGUYEN NHAN: WP core (common.css) co san
+   1 rule rieng cho input[type=text] trong wp-admin, do la CSS cua WP core nen luon nam SAU/dong thoi
+   voi file cua plugin trong thu tu tai (khong dam bao thu tu file .wpds-* luon thang) — them !important
+   cho TUNG THUOC TINH thi giac (border/border-radius/box-shadow/background/color) de dam bao CSS
+   plugin LUON thang bat ke thu tu enqueue/specificity cua core. */
+.wpds-import-title-input {
+	width: 100%;
+	padding: 12px 14px;
+	font-size: 14px;
+	border: 1px solid #9baee5 !important;
+	border-radius: 6px !important;
+	font-family: inherit;
+	box-sizing: border-box;
+	background: #fff !important;
+	color: #1e1e1e !important;
+	box-shadow: 0 0 0 transparent !important;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+.wpds-import-title-input::placeholder { color: #9ca3af; }
+.wpds-import-title-input:hover { border-color: #c7cdd6 !important; }
+.wpds-import-title-input:focus {
+	outline: none;
+	border-color: #4f46e5 !important;
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+}
+.wpds-import-title-input.is-invalid {
+	border-color: #dc2626 !important;
+	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+.wpds-import-title-card .description {
+	margin: 8px 0 0;
+}
+.wpds-import-required-mark {
+	color: #b91c1c;
+}
+.wpds-import-title-error {
+	display: none;
+	margin: 6px 0 0;
+	font-size: 12.5px;
+	color: #b91c1c;
+}
+.wpds-import-title-error.is-visible {
+	display: block;
+}
+
+/* Popup xac nhan Deploy Now thanh cong (xem Admin_Pages::render_import_html() +
+   assets/js/admin-import-html.js) — thay redirect ve Dashboard truoc day. */
+.wpds-deploy-success-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 23, 42, .55);
+	z-index: 100000;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+.wpds-deploy-success-overlay.is-open {
+	display: flex;
+}
+.wpds-deploy-success-modal {
+	position: relative;
+	background: #fff;
+	border-radius: 18px;
+	max-width: 440px;
+	width: 100%;
+	box-sizing: border-box; /* <div>: khong co border-box thi hop rong 440 + 64px padding = 504px. */
+	padding: 36px 32px 30px;
+	text-align: center;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+}
+/* Nut dong hinh tron co vien (09-2026, DUNG anh mau Task 5 — truoc la nut phang khong vien). */
+.wpds-deploy-success-close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	width: 30px;
+	height: 30px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 50%;
+	line-height: 1;
+	color: #6b7280;
+	cursor: pointer;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+.wpds-deploy-success-close:hover {
+	color: #374151;
+	background: #f9fafb;
+}
+/* Khung icon thanh cong + 8 cham "confetti" trang tri (09-2026, DUNG anh mau Task 5 — toa RONG
+   quanh icon 72px, khong con bo sat vien nhu ban truoc). Thuan CSS, khong anh/canvas. */
+.wpds-deploy-success-icon-wrap {
+	position: relative;
+	width: 72px;
+	height: 72px;
+	margin: 4px auto 18px;
+}
+.wpds-deploy-success-icon {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	background: #f0fdf4;
+	border: 4px solid #bbf7d0;
+	color: #16a34a;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	z-index: 1;
+}
+.wpds-deploy-success-confetti {
+	position: absolute;
+	width: 7px;
+	height: 7px;
+	border-radius: 2px;
+	z-index: 0;
+}
+.wpds-deploy-success-confetti-1 { top: -14px;   left: -18px;  background: #8b5cf6; transform: rotate(20deg); }
+.wpds-deploy-success-confetti-2 { top: -20px;   left: 24px;   width: 6px; height: 6px; background: #ec4899; border-radius: 50%; }
+.wpds-deploy-success-confetti-3 { top: 6px;     right: -26px; background: #6366f1; transform: rotate(-15deg); }
+.wpds-deploy-success-confetti-4 { top: 30px;    right: -22px; width: 6px; height: 6px; background: #f59e0b; border-radius: 50%; }
+.wpds-deploy-success-confetti-5 { bottom: -16px; right: -8px; background: #16a34a; transform: rotate(35deg); }
+.wpds-deploy-success-confetti-6 { bottom: -20px; left: 14px;  width: 6px; height: 6px; background: #06b6d4; border-radius: 50%; }
+.wpds-deploy-success-confetti-7 { bottom: 4px;  left: -26px;  background: #f59e0b; transform: rotate(-25deg); }
+.wpds-deploy-success-confetti-8 { top: 24px;    left: -30px;  width: 6px; height: 6px; background: #a855f7; border-radius: 50%; }
+.wpds-deploy-success-modal h2 {
+	margin: 0 0 8px;
+	font-size: 19px;
+	font-weight: 700;
+	color: #111827;
+}
+.wpds-deploy-success-modal p {
+	margin: 0 0 22px;
+	font-size: 13px;
+	color: #6b7280;
+	line-height: 1.6;
+}
+/* Checklist DOC (09-2026, DUNG anh mau Task 5 gui lai — truoc la luoi 3 cot SAI bo cuc): moi dong
+   icon tick tron xanh + nhan chu + badge o cuoi dong (so, hoac icon tick voi dong Header & Footer).
+   Chi cac dong co du lieu THAT > 0 (hoac headerFooter true) moi hien — xem admin-import-html.js. */
+.wpds-deploy-success-checklist {
+	display: flex;
+	flex-direction: column;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 4px 14px;
+	margin: 0 0 20px;
+	text-align: left;
+}
+.wpds-deploy-success-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 0;
+}
+.wpds-deploy-success-row + .wpds-deploy-success-row {
+	border-top: 1px solid #e5e7eb;
+}
+.wpds-deploy-success-row-icon {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #22c55e;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.wpds-deploy-success-row-text {
+	flex: 1;
+	font-size: 13.5px;
+	color: #374151;
+	font-weight: 500;
+}
+.wpds-deploy-success-row-badge {
+	flex-shrink: 0;
+	min-width: 26px;
+	height: 22px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: #dcfce7;
+	color: #15803d;
+	font-size: 12px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.wpds-deploy-success-row-badge-check {
+	color: #16a34a;
+	padding: 0;
+	width: 22px;
+}
+/* 09-2026, theo yeu cau truc tiep kem anh mau (ty le CU THE) "Đóng 30% / Xem trang vừa deploy 70%,
+   cùng 1 hàng" — DOM order (PHP) gio la Đóng TRUOC, Xem trang SAU, khop dung thu tu hien thi tren
+   man hinh, KHONG can "order" CSS nhu ban truoc nua. flex:0 0 30% cho Đóng (khong co/khong giu
+   than co dinh 30%), flex:1 cho Xem trang (tu dong chiem het phan con lai — LUON dung 70% that su
+   khi Đóng dung dung 30% + 1 gap, dung "flex:1" thay vi "flex:0 0 70%" de tranh vuot 100% khi cong
+   ca 2 ty le + gap, dung khuyen nghi cua chinh yeu cau). Neu view-btn dang an (khong co URL trang
+   vua deploy) thi Đóng tu nhien chiem tron ca hang. Responsive: duoi 380px doi sang 2 hang doc de
+   tranh nut qua hep (yeu cau "Nếu màn hình quá nhỏ thì có thể chuyển thành 2 hàng"). */
+.wpds-deploy-success-actions {
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+	width: 100%;
+}
+.wpds-deploy-success-actions .wpds-import-submit-btn,
+.wpds-deploy-success-actions .wpds-import-help-btn {
+	text-decoration: none;
+	width: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+#wpds-deploy-success-ok-btn {
+	flex: 0 0 30%;
+	flex-shrink: 0;
+}
+#wpds-deploy-success-view-btn {
+	flex: 1;
+	flex-grow: 1;
+}
+@media (max-width: 380px) {
+	.wpds-deploy-success-actions { flex-direction: column; }
+	#wpds-deploy-success-ok-btn,
+	#wpds-deploy-success-view-btn { flex: 1 1 auto; }
+}
+
+/* Overlay "Đang triển khai..." (09-2026, theo yeu cau "hiển thị thanh % đang chạy giữa màn hình"
+   khi nhan Deploy Now) — xem Admin_Pages::render_import_html() (markup) +
+   assets/js/wpds-deploy-wizard.js (showDeployProgressOverlay()/hideDeployProgressOverlay()). Cung
+   pattern voi .wpds-deploy-success-overlay (fixed/inset:0/flex-center) — tach rieng CLASS (khong
+   dung chung) vi 2 overlay nay khong bao gio can mo cung luc, nhung z-index PHAI cao hon overlay
+   thanh cong (mo TRUOC — che form luc dang cho POST — roi trang redirect sang, overlay thanh cong
+   opens SAU o 1 lan render trang moi hoan toan). */
+.wpds-deploy-progress-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 23, 42, .6);
+	z-index: 100001;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+.wpds-deploy-progress-overlay.is-open {
+	display: flex;
+}
+.wpds-deploy-progress-modal {
+	background: #fff;
+	border-radius: 14px;
+	max-width: 340px;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 32px 28px 28px;
+	text-align: center;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+}
+.wpds-deploy-progress-spinner {
+	width: 40px;
+	height: 40px;
+	margin: 0 auto 16px;
+	border: 4px solid #e0e7ff;
+	border-top-color: #4f46e5;
+	border-radius: 50%;
+	animation: wpds-deploy-progress-spin .8s linear infinite;
+}
+@keyframes wpds-deploy-progress-spin {
+	to { transform: rotate(360deg); }
+}
+.wpds-deploy-progress-modal h2 {
+	margin: 0 0 8px;
+	font-size: 16px;
+	font-weight: 700;
+	color: #111827;
+}
+.wpds-deploy-progress-modal p {
+	margin: 0 0 20px;
+	font-size: 12.5px;
+	color: #6b7280;
+	line-height: 1.6;
+}
+.wpds-deploy-progress-bar-track {
+	height: 8px;
+	border-radius: 999px;
+	background: #e5e7eb;
+	overflow: hidden;
+}
+.wpds-deploy-progress-bar-fill {
+	height: 100%;
+	width: 0%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #4f46e5, #6366f1);
+	transition: width .25s ease;
+}
+/* 09-2026, theo yeu cau truc tiep "hiển thị số phần trăm đang chạy vào nhé". */
+.wpds-deploy-progress-percent {
+	margin-top: 8px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 700;
+	color: #4f46e5;
+}
+
+/* Foundation phase "HTML Deploy Studio" — Buoc 1 (Che do trien khai) + Buoc 4 (Tinh nang mo rong,
+   preview disabled) cua Deploy Wizard, badge Website/Landing (Dashboard/Projects/Deploy History),
+   badge "Sap co" (Wizard + Settings). Dung lai dung bang mau/border-radius da co (indigo #4f46e5,
+   xam #6b7280/#e5e7eb) — KHONG tao he mau moi, chi them selector moi. */
+.wpds-import-radio-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 13.5px;
+	color: #111827;
+	cursor: pointer;
+	margin-bottom: 8px;
+}
+.wpds-import-radio-row input {
+	margin: 3px 0 0;
+}
+.wpds-import-mode-card .wpds-import-warning {
+	margin-top: 10px;
+}
+.wpds-import-checkbox-row-disabled {
+	color: #9ca3af;
+	cursor: not-allowed;
+}
+.wpds-import-checkbox-row-disabled input {
+	cursor: not-allowed;
+}
+.wpds-badge-soon {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	color: #92400e;
+	font-size: 10.5px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+.wpds-badge {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+.wpds-badge-landing {
+	background: #eef2ff;
+	color: #4338ca;
+}
+.wpds-badge-website {
+	background: #f0fdf4;
+	color: #1a7f37;
+}
+.wpds-import-suboptions {
+	margin: 6px 0 12px 24px;
+	padding: 10px 12px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.wpds-import-suboptions label {
+	font-size: 12.5px;
+	color: #374151;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+.wpds-import-suboptions input,
+.wpds-import-suboptions select {
+	font-size: 12.5px;
+	padding: 4px 6px;
+}
+/* 09-2026, theo yeu cau truc tiep (kem anh mau) "redesign lại BƯỚC 4 – 'Tùy chọn'" — select trong
+   khoi Bien the (Header/Footer/Blog/WooCommerce...) doi tu select tho mac dinh sang khung 34-36px co
+   border/radius dong bo voi input text canh no, GIU NGUYEN the <select>/name/option (chi CSS). */
+.wpds-import-suboptions select {
+	height: 34px;
+	padding: 0 8px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	background: #fff;
+	min-width: 140px;
+}
+.wpds-import-suboptions input[type="text"],
+.wpds-import-suboptions input[type="email"],
+.wpds-import-suboptions input[type="number"] {
+	height: 34px;
+	padding: 0 8px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	background: #fff;
+	box-sizing: border-box;
+}
+
+/* 09-2026, theo yeu cau truc tiep (kem anh mau tham chieu) "redesign lại BƯỚC 4 – 'Tùy chọn'" — moi
+   the tinh nang (.wpds-ui-card-toggle GOC, dung chung voi cac picker layout khac trong plugin) THEM 1
+   icon-box + tieu de xep hang ngang, checkbox to hon + doi mau theo --wpds-feature-accent (bien CSS
+   PHP dat rieng tung the qua thuoc tinh style="--wpds-feature-accent:...", xem class-admin-pages.php).
+   Scope CHI trong .wpds-import-feature-toggle — KHONG dong .wpds-ui-card-toggle GOC (con dung cho cac
+   layout picker khac trong Template Library/Product Builder). */
+.wpds-import-feature-toggle {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 14px;
+}
+.wpds-import-feature-head { display: flex; align-items: center; gap: 9px; }
+.wpds-import-feature-icon {
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color .18s ease;
+}
+.wpds-import-feature-toggle .wpds-ui-card-toggle-title { font-size: 12.5px; font-weight: 650; padding-right: var(--wpds-space-6); }
+.wpds-import-feature-toggle input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--wpds-feature-accent, #4f46e5);
+	cursor: pointer;
+}
+.wpds-import-feature-toggle:has(input:checked) { border-color: var(--wpds-feature-accent, #4f46e5); box-shadow: 0 0 0 1px var(--wpds-feature-accent, #4f46e5); }
+/* Disabled ("Không phát hiện"): icon-box quay ve xam nhat, chu nhat — khac han trang thai co mau
+   accent rieng (chi ap dung khi CHON DUOC, du chua tick). */
+.wpds-import-feature-toggle:has(input:disabled) .wpds-import-feature-icon { background: #f8fafc !important; color: #9ca3af !important; }
+.wpds-import-feature-toggle:has(input:disabled) .wpds-ui-card-toggle-title { color: #9ca3af; }
+@media (hover: hover) {
+	.wpds-import-feature-toggle:not(:has(input:disabled)):hover .wpds-import-feature-icon { filter: brightness(0.96) saturate(1.15); }
+}
+
+/* Layout Deploy Center (khop mockup khach hang gui) — the chon Che do trien khai dang card, luoi
+   thong ke buoc Phan tich. Dung lai dung bang mau/border-radius da co (indigo #4f46e5, xam
+   #6b7280/#e5e7eb) nhu phan con lai cua file nay — KHONG tao he mau moi.
+   .wpds-import-promo* (banner gradient tim "6 bước đơn giản..." + cham trang thai) DA XOA HAN 09-2026
+   — theo yeu cau truc tiep redesign Deploy Center "XÓA khỏi Main Content: Banner '6 bước đơn giản...'",
+   trung lap voi <ol id="wpds-wizard-stepper"> (xem components.css). */
+
+.wpds-import-mode-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+	margin-bottom: 6px;
+}
+.wpds-import-mode-option {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px;
+	border: 1.5px solid #e5e7eb;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.wpds-import-mode-option:has(input:checked) {
+	border-color: #4f46e5;
+	box-shadow: 0 0 0 1px #4f46e5;
+	background: #f5f5ff;
+}
+.wpds-import-mode-option input {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	margin: 0;
+	/* 09-2026, theo yeu cau truc tiep (redesign Deploy Center) "Radio button màu tím" — radio native
+	   mac dinh theo mau he thong (thuong xam/xanh duong tren Windows), dat accent-color de luon ra
+	   dung mau tim chu dao du chay tren he dieu hanh/trinh duyet nao. */
+	accent-color: #4f46e5;
+}
+.wpds-import-mode-icon {
+	font-size: 22px;
+	line-height: 1;
+}
+.wpds-import-mode-title {
+	font-size: 13.5px;
+	font-weight: 700;
+	color: #111827;
+}
+.wpds-import-mode-desc {
+	font-size: 12px;
+	color: #6b7280;
+	line-height: 1.5;
+	padding-right: 20px;
+}
+
+/* 09-2026, theo yeu cau truc tiep (kem "ảnh mẫu" tham chieu) "redesign lại giao diện trang 'Deploy
+   Center – Bước 3: Phân tích'" — ve lai TOAN BO khu vuc ket qua phan tich: header the them icon check
+   that su, danh sach trang doi tu 1 dong text ngan gon (strong+code+span) sang "row card" ro rang hon
+   (icon + tieu de + duong dan), "Nội dung động phát hiện được" doi tu 1 cau imploded dau phay sang cac
+   the/badge rieng, luoi thong ke them icon nho moi o. Toan bo VAN doc dung du lieu that
+   ($import['manifest'], $detected_by_option, $project_stats — xem render_deploy_wizard()), chi doi
+   cach trinh bay. */
+.wpds-import-check-result-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #111827;
+	margin: 0 0 8px;
+}
+.wpds-import-check-result-title svg { flex-shrink: 0; color: #16a34a; }
+.wpds-import-check-result-status { color: #16a34a; }
+.wpds-import-check-result-meta { font-size: 13.5px; color: #374151; line-height: 1.6; }
+
+.wpds-import-pages-found-list {
+	list-style: none;
+	margin: 14px 0 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.wpds-import-pages-found-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	padding: 12px 14px;
+	transition: border-color .18s ease, background-color .18s ease;
+}
+.wpds-import-pages-found-list li:hover {
+	border-color: #c7d2fe;
+	background: #f5f5ff;
+}
+.wpds-import-pages-found-icon {
+	flex-shrink: 0;
+	width: 26px;
+	height: 26px;
+	border-radius: 7px;
+	background: #eef2ff;
+	color: #4f46e5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 1px;
+}
+.wpds-import-pages-found-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.wpds-import-pages-found-title { font-size: 13.5px; color: #111827; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wpds-import-pages-found-path { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #9ca3af; flex-wrap: wrap; }
+.wpds-import-pages-found-path code {
+	font-size: 12px;
+	color: #6b7280;
+	background: none;
+	padding: 0;
+}
+.wpds-import-pages-found-src {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	font-size: 12px;
+	color: #9ca3af;
+}
+.wpds-import-pages-found-src svg { flex-shrink: 0; }
+.wpds-import-pages-found-home {
+	font-size: 11px;
+	font-weight: 700;
+	color: #1a7f37;
+	background: #eafbf0;
+	border: 1px solid #b7ebc6;
+	border-radius: 999px;
+	padding: 1px 8px;
+}
+
+/* "Nội dung động phát hiện được" — doi TU 1 cau text imploded dau phay SANG cac the/badge rieng (xem
+   render_deploy_wizard(), van doc dung $detected_by_option/Deploy_Options::CATALOG, chi doi ky thuat
+   hien thi). */
+.wpds-import-detected-features { margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f2f4; }
+.wpds-import-detected-features-title { font-size: 12.5px; font-weight: 600; color: #6b7280; margin-bottom: 8px; }
+.wpds-import-detected-features-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.wpds-import-detected-feature-badge {
+	display: inline-flex;
+	align-items: center;
+	background: #eef2ff;
+	border: 1px solid #e0e7ff;
+	color: #4338ca;
+	font-size: 12px;
+	font-weight: 600;
+	border-radius: 999px;
+	padding: 4px 12px;
+}
+
+/* Danh sach RADIO chon trang chu o buoc 4 "Tùy chọn" (08-2026) — xem render_deploy_wizard() card
+   "Trang chủ website", thay cho checkbox "Đặt trang này làm trang chủ" cu o buoc 1 (chi ap dung
+   duoc cho DUNG 1 trang co dinh, khong chon duoc trang nao trong so N trang tim duoc). */
+.wpds-import-front-page-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 10px;
+}
+.wpds-import-front-page-option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 8px 12px;
+	cursor: pointer;
+}
+.wpds-import-front-page-option:has(input:checked) { border-color: var(--wpds-color-primary, #4f46e5); background: var(--wpds-color-primary-soft, #eef2ff); }
+/* 09-2026, theo yeu cau truc tiep (kem anh mau) — radio to hon (18px) + mau tim khi chon, dung
+   accent-color (ho tro rong khap trinh duyet hien dai, khong can ve lai radio bang pseudo-element). */
+.wpds-import-front-page-option input[type="radio"] { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--wpds-color-primary, #4f46e5); cursor: pointer; }
+.wpds-import-front-page-option-none { color: #6b7280; font-style: italic; }
+.wpds-import-front-page-option code { font-size: 12px; color: #6b7280; background: none; padding: 0; }
+
+/* 09-2026, theo yeu cau truc tiep (redesign buoc 3) "6 mini cards nằm ngang... Background trắng" —
+   doi tu auto-fit(minmax 80px) sang co dinh 3 cot (khop dung "2 hang 3 cot" trong anh mau), nen doi tu
+   xam nhat (#f9fafb) sang trang, them icon nho moi o. */
+.wpds-import-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+}
+.wpds-import-stat-tile {
+	text-align: center;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 14px 8px;
+}
+.wpds-import-stat-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 7px;
+	background: #eef2ff;
+	color: #4f46e5;
+	margin-bottom: 6px;
+}
+.wpds-import-stat-value {
+	font-size: 18px;
+	font-weight: 700;
+	color: #111827;
+}
+.wpds-import-stat-label {
+	font-size: 11px;
+	color: #6b7280;
+	margin-top: 2px;
+}
+@media (max-width: 640px) {
+	.wpds-import-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* .wpds-import-tip-bar* / #wpds-tip-bar-upload-btn (thanh "Mẹo: bạn có thể kéo thả file .zip...")
+   DA XOA HAN 09-2026 — theo yeu cau truc tiep redesign Deploy Center "XÓA khỏi Main Content:...
+   Mẹo: bạn có thể kéo thả file .zip...", trung lap voi huong dan keo-tha da co san trong
+   .wpds-import-dropzone o buoc 2. .wpds-import-prompt-card/summary/-body (<details> thu gon cu, 08-2026)
+   CUNG DA XOA — noi dung chuyen vao modal #wpds-ai-prompt-dialog (xem .wpds-ai-prompt-card duoi day),
+   RIENG .wpds-import-prompt-text (style cho <textarea> readonly) GIU LAI vi textarea van dung y het
+   trong modal moi. */
+.wpds-import-prompt-text {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	color: #374151;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 12px;
+	margin-bottom: 8px;
+	resize: vertical;
+}
+
+/* 09-2026, theo yeu cau truc tiep (kem "ảnh mẫu" tham chieu) "redesign lại giao diện trang Deploy
+   Center" — luoi 2 cot "Tiêu đề dự án" | "Gợi ý tạo nhanh với AI" ngay duoi stepper (thay cho <details>
+   rieng biet + the tieu de rong het chieu ngang truoc do). Sup xuong 1 cot o man hep (dong bo breakpoint
+   900px voi .wpds-ui-stepper trong components.css). */
+.wpds-wizard-step1-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin-bottom: 20px;
+	/* 09-2026, theo yeu cau truc tiep tiep theo (kem anh chup) "Tiêu đề dự án và Chưa có file HTML?...
+	   2 ô đều nhau" — quay lai align-items:stretch (mac dinh cua CSS Grid) de 2 the LUON bang chieu
+	   cao nhau, bang canh the noi dung TU NHIEN cao hon. Truoc do tam dat align-items:start (0.45.3) de
+	   sua 1 bug tran chu — luc do the "Tiêu đề dự án" la the CAO HON (input vua phong to), stretch keo
+	   the "Gợi ý tạo nhanh với AI" (ngan hon luc do) len bang, nhung vi tri tri tran lai xay ra o phia
+	   the CAO HON (nghi do tuong tac align-items:stretch cua Grid + flex:1 ben trong .wpds-import-ai-
+	   card gay sai lech). Tu 0.46.0, NOI DUNG the phai (tieu de dai "Chưa có file HTML?...") da doi
+	   thanh cau dai 2 dong — GIO the phai moi la the cao hon, stretch se keo the trai (noi dung it hon)
+	   GIAN RA de bang, khong con lam the phai (dang quyet dinh chieu cao hang) bi tran nua — an toan
+	   dung nghia stretch: chi "gian" the NGAN hon, khong bao gio "ep" the DAI hon. */
+	align-items: stretch;
+}
+.wpds-wizard-step1-grid .wpds-import-card { margin-bottom: 0; }
+@media (max-width: 900px) {
+	.wpds-wizard-step1-grid { grid-template-columns: 1fr; }
+}
+
+/* 09-2026, theo yeu cau truc tiep (kem anh chup khoanh do) "ô Tải file lên bên phải và tạo 1 ô bên
+   trái lưu các thông tin" — Buoc 2 "Tải lên HTML" doi tu 1 cot (hint -> card upload -> canh bao xep
+   chong) sang luoi 2 cot giong y het ky thuat .wpds-wizard-step1-grid (grid 1fr 1fr, stretch, sup 1
+   cot duoi 900px) — dinh nghia RIENG (khong tai dung thang class step1) chi de ten goi ro dung buoc,
+   gia tri giong het nhau. */
+.wpds-wizard-step2-grid {
+	display: grid;
+	/* 09-2026, theo yeu cau truc tiep kem anh mau tham chieu "CARD TRÁI: khoảng 40% / CARD PHẢI: khoảng
+	   60%" — doi tu 1fr 1fr (50/50) sang 2fr 3fr (40/60), gap giu 16px (dung khoang "14–16px" yeu cau). */
+	grid-template-columns: 2fr 3fr;
+	gap: 16px;
+	margin-bottom: 20px;
+	align-items: stretch;
+}
+.wpds-wizard-step2-grid .wpds-import-card { margin-bottom: 0; }
+.wpds-import-step2-info-card .wpds-import-warning:last-child { margin-bottom: 0; }
+/* Card-description dung chung (tieu de the + 1 doan mo ta ngan ben duoi) — 09-2026, theo yeu cau truc
+   tiep kem anh mau, dung cho CA 2 the (trai "Lưu ý trước khi tải lên" / phai "Tải file lên"). */
+.wpds-import-card-desc { font-size: 12.5px; color: #6b7280; line-height: 1.5; margin: 2px 0 16px; }
+/* Mini timeline 3 buoc (Tải file/Phân tích/Tùy chọn) trong the trai — THUAN TRANG TRI, mo ta lai chinh
+   3 buoc dau cua workflow 6 buoc lon o tren, khong doc/hien du lieu dong nao. */
+.wpds-import-step2-timeline { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.wpds-import-step2-timeline-item { display: flex; gap: 12px; }
+.wpds-import-step2-timeline-marker { position: relative; flex-shrink: 0; }
+.wpds-import-step2-timeline-icon {
+	width: 38px;
+	height: 38px;
+	border-radius: 10px;
+	background: #eef2ff;
+	color: #4f46e5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.wpds-import-step2-timeline-num {
+	position: absolute;
+	top: -6px;
+	right: -6px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #e0e7ff;
+	color: #4f46e5;
+	font-size: 10px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px solid #fff;
+}
+/* Duong noi doc giua 2 buoc — chieu cao co dinh 16px = DUNG gap cua .wpds-import-step2-timeline, keo
+   dai tu day icon-box (38px) toi sat dinh icon-box buoc ke tiep, khong can tinh theo % (khong co chieu
+   cao ro rang de % tham chieu chinh xac). */
+.wpds-import-step2-timeline-item:not(:last-child) .wpds-import-step2-timeline-marker::after {
+	content: "";
+	position: absolute;
+	top: 38px;
+	left: 18.5px;
+	width: 0;
+	height: 16px;
+	border-left: 1px dashed #cbd5e1;
+}
+.wpds-import-step2-timeline-body { flex: 1 1 auto; min-width: 0; padding-top: 2px; }
+.wpds-import-step2-timeline-title { font-size: 13px; font-weight: 700; color: #111827; }
+.wpds-import-step2-timeline-desc { font-size: 11.5px; color: #6b7280; line-height: 1.4; margin: 2px 0 0; }
+/* Warning cuoi the trai — theo anh mau: nho gon hon warning mac dinh (radius/padding/font giam nhe),
+   icon rieng mau cam dam #D97706 (khac chu #92400E) — scope CHI trong the nay, KHONG doi
+   .wpds-import-warning goc (con dung o noi khac, vd #wpds-mode-website-warning o Buoc 1). */
+.wpds-import-step2-info-card .wpds-import-warning {
+	border-radius: 10px;
+	padding: 10px 12px;
+	font-size: 11.5px;
+	margin: 0;
+}
+.wpds-import-step2-info-card .wpds-import-warning svg { color: #d97706; flex-shrink: 0; }
+@media (max-width: 900px) {
+	.wpds-wizard-step2-grid { grid-template-columns: 1fr; }
+}
+/* Icon-badge vuong bo goc dat truoc tieu de the ("Tiêu đề dự án"/"Chưa có file HTML?...") — component
+   dung chung, moi mau 1 bien the (them mau khi can the khac dung toi). 09-2026, theo yeu cau truc tiep
+   (kem anh mau moi) "thiết kế lại nội dung css giống như ảnh, icon css chuyên nghiệp" — doi TU nen mau
+   DAC + icon trang (kieu "badge dam") SANG nen mau NHAT + icon mau (kieu "badge nhe"), khop dung phong
+   cach anh mau: tinh te hon, khong lan at chu tieu de canh no. */
+/* 09-2026, theo yeu cau truc tiep "css icon to lên tí Tiêu đề dự án và Chưa có file HTML?..." — the
+   30px → 34px, icon ben trong (PHP) cung tang 16 → 19. */
+.wpds-import-card-icon-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	margin-right: 2px;
+	vertical-align: middle;
+}
+.wpds-import-card-icon-badge-indigo { background: #eef2ff; color: #4f46e5; }
+.wpds-import-card-icon-badge-purple { background: #f5f3ff; color: #8b5cf6; }
+.wpds-import-ai-card { display: flex; flex-direction: column; }
+.wpds-import-ai-card .wpds-import-card-title { align-items: flex-start; }
+.wpds-import-ai-card .description { flex: 1; }
+/* 09-2026, theo yeu cau truc tiep (kem anh chup, khoanh do) "nút xem prompt mẫu đang bị lệch -> chỉnh
+   lại và đưa cái nút sang bên phải" — doi tu flex-start (trai, sat mep the) sang flex-end (phai) —
+   ket hop voi .description{flex:1} o tren (day nut xuong day the), nut gio nam o goc DUOI-PHAI cua
+   the, dung y "đưa sang bên phải" + nhat quan voi nut "Tiếp tục" cung nam goc duoi-phai trang. */
+.wpds-import-ai-card-btn { align-self: flex-end; }
+/* Nhan rieng cho o nhap ("Tiêu đề dự án *" ngay tren input) — tach biet voi tieu de the (co icon, o
+   tren) theo dung "ảnh mẫu": 2 dong chu GAN GIONG nhau nhung 1 la tieu de the, 1 la nhan o nhap thuc
+   su (co dau *). */
+.wpds-import-title-label {
+	display: block;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #374151;
+	margin: 4px 0 6px;
+}
+
+/* Modal "Xem prompt mẫu" — redesign 09-2026 theo anh mau tham chieu: 5 category prompt (Trang web/
+   Landing Page/Website dịch vụ/Portfolio/Blog) dang TAB NGANG thay vi 1 the duy nhat truoc day. Rong
+   hon dialog mac dinh (min(560px,...) trong components.css); header ghim co dinh + phan than scroll
+   rieng, dung lai DUNG ky thuat .wpds-fd-edit-dialog da co san (xem components.css dong ~2723). Tab
+   chuyen bang CSS THUAN (input radio an + label lam nut + selector :checked ~ ... [data-wpds-ai-panel]),
+   KHONG can JS moi cho viec chuyen tab. */
+.wpds-ai-prompt-dialog {
+	width: min(760px, calc(100vw - 32px));
+	max-height: 82vh;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	border-radius: 16px;
+}
+.wpds-ai-prompt-dialog .wpds-ui-dialog-header { flex: 0 0 auto; }
+.wpds-ai-prompt-dialog .wpds-ui-dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.wpds-ai-prompt-intro { margin: 0 0 16px; }
+/* 09-2026, theo yeu cau truc tiep "sửa cái tiêu đề popup nhìn nổi bật lên, có thể thêm icon chuyên
+   nghiệp ở trước" — CHI scope trong modal nay (.wpds-ai-prompt-dialog-title), KHONG dong vao
+   .wpds-ui-dialog-header/strong dung chung cho 6+ modal khac trong plugin. */
+.wpds-ai-prompt-dialog-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.wpds-ai-prompt-dialog-title strong { font-size: 16px; font-weight: 700; color: #111827; line-height: 1.3; }
+
+/* 09-2026 — DA THU doi sang segmented control 1 hang + slider truot, nhung theo yeu cau truc tiep kem
+   "ảnh cũ" tham chieu "chỉnh lại các tab đẹp như ảnh cũ này": QUAY LAI kieu the 2 dong ban dau (icon
+   trong khoi vuong mau + ten dam/mo ta nho ben duoi), wrap tu nhien xuong hang khi khong du cho. */
+.wpds-ai-prompt-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.wpds-ai-prompt-tab-radio {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+.wpds-ai-prompt-tab {
+	flex: 1 1 130px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 10px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.wpds-ai-prompt-tab:hover { border-color: #d1d5db; background: #f3f4f6; }
+.wpds-ai-prompt-tab-icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	background: #eef2ff;
+	color: #4f46e5;
+}
+.wpds-ai-prompt-tab-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.3; }
+.wpds-ai-prompt-tab-text strong { font-size: 12.5px; font-weight: 600; color: #111827; white-space: nowrap; }
+.wpds-ai-prompt-tab-text span { font-size: 11px; color: #9ca3af; white-space: nowrap; }
+
+/* Accent mau rieng cho icon-badge tung tab (nhe nhang, khong sac so) */
+.wpds-ai-prompt-tab-purple .wpds-ai-prompt-tab-icon { background: #f5f3ff; color: #7c3aed; }
+.wpds-ai-prompt-tab-amber .wpds-ai-prompt-tab-icon { background: #fffbeb; color: #b45309; }
+.wpds-ai-prompt-tab-teal .wpds-ai-prompt-tab-icon { background: #f0fdfa; color: #0d9488; }
+.wpds-ai-prompt-tab-green .wpds-ai-prompt-tab-icon { background: #f0fdf4; color: #15803d; }
+/* 09-2026, theo yeu cau truc tiep "tạo cho tôi thêm 3 lĩnh vực phổ biến nữa" — 3 mau moi cho 3
+   category vua them (Nhà hàng/Sự kiện/Khóa học), cung tong nhe nhang nhu 4 mau co san o tren. */
+.wpds-ai-prompt-tab-orange .wpds-ai-prompt-tab-icon { background: #fff7ed; color: #c2410c; }
+.wpds-ai-prompt-tab-pink .wpds-ai-prompt-tab-icon { background: #fdf2f8; color: #db2777; }
+.wpds-ai-prompt-tab-blue .wpds-ai-prompt-tab-icon { background: #eff6ff; color: #2563eb; }
+
+/* Trang thai tab dang chon: radio :checked -> label ke ke (adjacent sibling) */
+.wpds-ai-prompt-tab-radio:checked + .wpds-ai-prompt-tab {
+	background: #eef2ff;
+	border-color: #a5b4fc;
+	box-shadow: 0 0 0 1px #a5b4fc inset;
+}
+.wpds-ai-prompt-tab-radio:focus-visible + .wpds-ai-prompt-tab { box-shadow: 0 0 0 2px var(--wpds-color-primary); }
+
+.wpds-ai-prompt-panels { flex: 1 1 100%; width: 100%; margin-top: 14px; }
+.wpds-ai-prompt-panel { display: none; }
+#wpds-ai-prompt-tab-web:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="web"],
+#wpds-ai-prompt-tab-landing:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="landing"],
+#wpds-ai-prompt-tab-service:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="service"],
+#wpds-ai-prompt-tab-portfolio:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="portfolio"],
+#wpds-ai-prompt-tab-blog:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="blog"],
+#wpds-ai-prompt-tab-restaurant:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="restaurant"],
+#wpds-ai-prompt-tab-event:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="event"],
+#wpds-ai-prompt-tab-education:checked ~ .wpds-ai-prompt-panels [data-wpds-ai-panel="education"] { display: block; }
+.wpds-ai-prompt-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.wpds-ai-prompt-panel-title { font-size: 13.5px; font-weight: 550; color: #111827; }
+.wpds-ai-prompt-panel-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.wpds-ai-prompt-panel-desc { font-size: 12px; color: #6b7280; line-height: 1.5; margin: 0 0 10px; }
+.wpds-ai-prompt-copy-btn { flex-shrink: 0; }
+.wpds-ai-prompt-copy-icon-done, .wpds-ai-prompt-copy-btn.is-copied .wpds-ai-prompt-copy-icon-default { display: none; }
+.wpds-ai-prompt-copy-btn.is-copied .wpds-ai-prompt-copy-icon-done { display: inline-flex; }
+.wpds-ai-prompt-copy-btn.is-copied { color: #15803d; border-color: #86efac; background: #f0fdf4; }
+
+/* 09-2026 — v1 "Chỉnh sửa thông tin" la 1 o nhap RIENG chi thay placeholder, nhung theo phan hoi truc
+   tiep "muốn kiểu classic editor luôn, chủ động sửa chứ không phải dạng này" — DOI SANG: nut nay gio
+   mo/khoa THANG thuoc tinh readonly cua CHINH textarea (JS trong wpds-deploy-wizard.js), sua duoc tu
+   do BAT KY doan nao trong noi dung, giong 1 textarea binh thuong (khong con o nhap phu/nut Ap dung
+   rieng nua). Nut tu doi icon/nhan Chỉnh sửa thông tin <-> Xong theo trang thai .is-editing. */
+.wpds-ai-prompt-edit-icon-on, .wpds-ai-prompt-edit-label-on { display: none; }
+.wpds-ai-prompt-edit-btn.is-editing .wpds-ai-prompt-edit-icon-off,
+.wpds-ai-prompt-edit-btn.is-editing .wpds-ai-prompt-edit-label-off { display: none; }
+.wpds-ai-prompt-edit-btn.is-editing .wpds-ai-prompt-edit-icon-on { display: inline-flex; }
+.wpds-ai-prompt-edit-btn.is-editing .wpds-ai-prompt-edit-label-on { display: inline; }
+.wpds-ai-prompt-edit-btn.is-editing { color: #15803d; border-color: #86efac; background: #f0fdf4; }
+/* Textarea o trang thai dang sua — nen trang + vien tim nhe de phan biet ro voi trang thai readonly
+   (nen xam) mac dinh, dung DUNG tong mau focus da dung o cac input khac trong plugin. */
+.wpds-import-prompt-text:not([readonly]) {
+	background: #fff;
+	border-color: #a5b4fc;
+	box-shadow: 0 0 0 2px #eef2ff;
+	cursor: text;
+}
+
+.wpds-ai-prompt-tip {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 16px;
+	padding: 10px 12px;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 10px;
+	color: #92400e;
+	font-size: 12px;
+	line-height: 1.5;
+}
+.wpds-ai-prompt-tip svg { flex-shrink: 0; margin-top: 1px; }
+
+@keyframes wpds-ai-prompt-pop { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+.wpds-ai-prompt-dialog { animation: wpds-ai-prompt-pop .18s ease; }
+
+@media (max-width: 640px) {
+	.wpds-ai-prompt-tab { flex: 1 1 100%; }
+	.wpds-ai-prompt-panel-head { flex-wrap: wrap; }
+	.wpds-ai-prompt-panel-actions { flex-wrap: wrap; }
+}
+
+/* "Xem truoc nhanh" trong sidebar (thay cho khoi "Meo & luu y" cu) — tai dung DUNG component
+   .wpds-ui-preview-toolbar/-frame-wrap/-frame da co san tu Phase 2 (buoc "Xem truoc" day du), chi
+   thu nho lai cho vua khung sidebar hep (component goc cao 70vh, qua kho cho 1 the ben canh). */
+.wpds-import-card-sub-inline {
+	font-size: 11px;
+	font-weight: 400;
+	color: #9ca3af;
+	margin-left: 4px;
+}
+.wpds-ui-preview-frame-wrap-compact {
+	padding: 8px;
+}
+.wpds-ui-preview-frame-wrap-compact .wpds-ui-preview-frame {
+	height: 340px;
+}
+
+/* Trang Settings (08-2026, redesign theo anh mockup khach hang gui) — 5 the (4 chuc nang that + the
+   "Tài liệu hướng dẫn" — thay the "Khuyến nghị" tinh da bo, xem changelog), xem Admin_Pages::
+   render_settings(). 2 class ".wpds-settings-card-grid"/".wpds-settings-card-value" cua ban Settings
+   8-tab CU (da xoa 09-2026) TUNG nam o day — khong con markup nao dung nua, thay hoan toan boi bo
+   class duoi day.
+   08-2026, theo yeu cau truc tiep "thiết kế lại layout nhìn gọn" — giam gap luoi + padding tung the
+   (20px→16px, 20px 22px→16px 18px) cho gon hon, khong doi bo cuc/noi dung. */
+/* 08-2026, theo yeu cau truc tiep "4 ô luôn bằng nhau" — align-items:start (0.35.0) khien the "Sao
+   lưu phiên bản" (nhieu chu hon) cao han han 3 the con lai. Doi sang stretch — ca 4 the LUON bang
+   chieu cao nhau (theo the cao nhat), xem .wpds-settings-card-action duoi day de day nut hanh dong
+   cuoi cung xuong DAY the (khong de trong o giua). */
+.wpds-settings-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+	align-items: stretch;
+}
+.wpds-settings-card {
+	display: flex;
+	flex-direction: column;
+	padding: 16px 18px;
+	margin-bottom: 0;
+}
+/* 08-2026, theo yeu cau truc tiep "4 ô luôn bằng nhau" — danh cho nut/form HANH DONG CUOI CUNG cua 3
+   the ngan hon (Newsletter/File tạm nhập/Tài liệu hướng dẫn); margin-top:auto day no xuong DAY the
+   (thay vi de trong 1 khoang o giua) khi the duoc keo cao bang the "Sao lưu phiên bản" (dai nhat). */
+.wpds-settings-card-action { margin-top: auto; }
+/* 09-2026, theo yeu cau truc tiep (kem anh mau) "redesign TOÀN BỘ TRANG Cài đặt hệ thống" — the "Tài
+   liệu hướng dẫn" quay lai bo cuc CANH TRAI DONG BO voi 3 the con lai (bo han .wpds-settings-docs-card/
+   -docs-icon can giua rieng biet truoc do, cung luc bo form nhap link + nut Lưu link theo yeu cau
+   "KHÔNG cho người dùng nhập URL thủ công nữa" — xem .wpds-settings-docs-list duoi day thay the). */
+.wpds-settings-card .wpds-import-card-title {
+	font-size: 16px;
+}
+.wpds-settings-card .wpds-settings-illustration {
+	padding: var(--wpds-space-3) 0;
+}
+/* Banner "Mẹo bảo mật" cuoi trang Settings (08-2026, theo yeu cau truc tiep — sau khi hoi lai, user
+   chon them lai theo dung anh mau) — the tinh full-width, icon+tieu de+mo ta ben trai, 1 minh hoa
+   trang tri ben phai (aria-hidden, khong mang thong tin gi them ngoai chu). */
+.wpds-settings-tip-banner {
+	display: flex;
+	align-items: center;
+	gap: var(--wpds-space-4);
+	margin-top: 16px;
+}
+.wpds-settings-tip-banner-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	border-radius: var(--wpds-radius-md);
+	background: var(--wpds-color-primary-soft);
+	color: var(--wpds-color-primary);
+}
+.wpds-settings-tip-banner-body { flex: 1; min-width: 0; }
+.wpds-settings-tip-banner-body .wpds-import-card-title { margin-bottom: 4px; }
+.wpds-settings-tip-banner-body .description { margin: 0; }
+.wpds-settings-tip-banner-illustration {
+	flex-shrink: 0;
+	color: var(--wpds-color-primary-soft);
+	display: none;
+}
+@media (min-width: 720px) {
+	.wpds-settings-tip-banner-illustration { display: flex; }
+}
+/* "Thông tin hệ thống" (08-2026, theo yeu cau truc tiep — de xuat lap khoang trong cuoi trang Settings)
+   — 1 the tinh full-width, danh sach nhan/gia tri dang luoi tu co-giai (auto-fit) thay vi 1 bang cung
+   nhac, moi item la 1 khoi nho co nen phu nhe de de quet mat. */
+.wpds-settings-sysinfo { margin-top: 16px; }
+.wpds-settings-sysinfo-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: var(--wpds-space-3);
+	margin-top: var(--wpds-space-3);
+}
+.wpds-settings-sysinfo-item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	background: var(--wpds-color-bg);
+	/* 09-2026, theo yeu cau truc tiep — bo goc 9px (thay --wpds-radius-sm=6px, hoi nho hon khoang
+	   "8–10px" yeu cau) CHI scope o day, khong doi token chung (con dung nhieu noi khac trong plugin). */
+	border-radius: 9px;
+	padding: var(--wpds-space-3);
+}
+.wpds-settings-sysinfo-label { font-size: var(--wpds-font-size-xs); color: var(--wpds-color-text-muted); }
+.wpds-settings-sysinfo-value { font-size: var(--wpds-font-size-sm); font-weight: 700; color: var(--wpds-color-text); overflow-wrap: break-word; }
+/* 09-2026, theo yeu cau truc tiep kem anh mau — moi the System Info gio co 1 icon rieng (truoc day
+   KHONG co icon nao, chi 2 dong chu) — 5 mau khac nhau theo spec (blue/purple/teal/indigo/green).
+   Dat LEN DAU cot (margin-bottom) thay vi cung hang voi label, khop dung bo cuc "icon tren, chu
+   dưới" cua anh mau. */
+.wpds-settings-sysinfo-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	margin-bottom: 4px;
+}
+.wpds-settings-sysinfo-icon-blue   { background: #dbeafe; color: #3b82f6; }
+.wpds-settings-sysinfo-icon-purple { background: #ede9fe; color: #8b5cf6; }
+.wpds-settings-sysinfo-icon-teal   { background: #ccfbf1; color: #0d9488; }
+.wpds-settings-sysinfo-icon-indigo { background: #e0e7ff; color: #4f46e5; }
+.wpds-settings-sysinfo-icon-green  { background: #dcfce7; color: #16a34a; }
+/* Icon tron mau — 1 mau rieng cho tung the, giup quet mat nhanh giua 5 the thay vi doc tung dong chu
+   (dung cac token mau co san trong design-tokens.css khi khop nghia; "violet"/"teal" khong co token
+   rieng nen dinh nghia thang mau tai day, gan giong ho mau indigo/xanh la da co). */
+/* 09-2026, theo yeu cau truc tiep (kem anh mau) "redesign TOÀN BỘ TRANG Cài đặt hệ thống" — box vuong
+   bo goc 44x44/12px (thay vi tron 32px cu) khop dung "icon container pastel" da dung lam chuan chung
+   cho toan plugin (Dashboard/Deploy Wizard...) tu cac lan redesign truoc, thay vi rieng 1 kieu khac o
+   trang Settings. */
+.wpds-settings-icon-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+}
+.wpds-settings-icon-badge-indigo { background: var(--wpds-color-primary-soft); color: var(--wpds-color-primary); }
+.wpds-settings-icon-badge-violet { background: #f5f3ff; color: #7c3aed; }
+.wpds-settings-icon-badge-red    { background: var(--wpds-color-danger-soft); color: var(--wpds-color-danger); }
+.wpds-settings-icon-badge-green  { background: var(--wpds-color-success-soft); color: var(--wpds-color-success); }
+/* --wpds-color-teal(-soft): token co san day du light/dark trong design-tokens.css, dung LAI thay vi
+   tu dinh nghia — chi rieng "violet" (khong co token nao khop nghia) can tu ve dark variant o duoi. */
+.wpds-settings-icon-badge-teal   { background: var(--wpds-color-teal-soft); color: var(--wpds-color-teal); }
+.wpds-settings-icon-badge-amber  { background: var(--wpds-color-warning-soft); color: var(--wpds-color-warning); }
+/* 3 mau moi — 09-2026, theo yeu cau "mỗi card 1 màu accent riêng" (Newsletter=xanh dương, File tạm=
+   xanh lá, Tài liệu=cam), tach biet ro voi 2 mau indigo/violet da dung cho the Sao lưu/Thông tin hệ
+   thống, tranh ca 4 the cung tong tim nhu truoc. */
+.wpds-settings-icon-badge-blue    { background: #eff6ff; color: #2563eb; }
+.wpds-settings-icon-badge-emerald { background: #ecfdf5; color: #10b981; }
+.wpds-settings-icon-badge-orange  { background: #fff7ed; color: #f97316; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .wpds-settings-icon-badge-violet { background: #241b3d; color: #a78bfa; }
+}
+:root[data-theme="dark"] .wpds-settings-icon-badge-violet { background: #241b3d; color: #a78bfa; }
+/* Minh hoa trang tri (SVG inline trong markup) — chi mang tinh trinh bay, aria-hidden. */
+.wpds-settings-illustration {
+	display: flex;
+	justify-content: center;
+	padding: var(--wpds-space-4) 0;
+}
+.wpds-settings-illustration-indigo { color: var(--wpds-color-primary); }
+.wpds-settings-illustration-violet { color: #7c3aed; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .wpds-settings-illustration-violet { color: #a78bfa; }
+}
+:root[data-theme="dark"] .wpds-settings-illustration-violet { color: #a78bfa; }
+/* 09-2026, theo phan hoi truc tiep kem anh chup (khoanh do) "chưa giống mẫu đã gửi" — cham
+   "confetti" toa quanh phong bi Newsletter, cung ky thuat voi .wpds-deploy-success-confetti (popup
+   "Deploy thành công"). Container can position:relative rieng (khong doi .wpds-settings-illustration
+   goc, class do con dung chung cho the "Sao lưu phiên bản" cu — da bo minh hoa o do, nhung giu class
+   an toan phong khi con noi khac dung toi). */
+/* width/height CO DINH = dung kich thuoc <svg> ben trong (64×64) — moc position:relative gio la 1
+   khung CO KICH THUOC RO RANG (khong con la ca chieu rong the), dam bao "50%"/canh cua cham confetti
+   luon tinh theo TAM ICON THAT SU, khong lech theo be rong the cha (fix that theo phan hoi "icon
+   Newsletter vào giữa" — truoc do container rong bang the khien cham/icon nhin lech). Khung nay nam
+   BEN TRONG .wpds-settings-illustration (flex + justify-content:center co san) nen van tu can giua. */
+.wpds-settings-illustration-with-confetti { position: relative; width: 64px; height: 64px; }
+.wpds-settings-confetti {
+	position: absolute;
+	width: 6px;
+	height: 6px;
+	border-radius: 2px;
+	z-index: 0;
+}
+.wpds-settings-confetti-1 { top: -8px;    left: -14px;  background: #3b82f6; transform: rotate(20deg); }
+.wpds-settings-confetti-2 { top: -10px;   right: -12px; width: 5px; height: 5px; background: #ec4899; border-radius: 50%; }
+.wpds-settings-confetti-3 { bottom: -6px; left: -12px;  width: 5px; height: 5px; background: #f59e0b; border-radius: 50%; }
+.wpds-settings-confetti-4 { bottom: -10px; right: -14px; background: #8b5cf6; transform: rotate(-15deg); }
+.wpds-settings-form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding-top: 12px;
+}
+.wpds-settings-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12.5px;
+	color: #6b7280;
+}
+.wpds-settings-field input[type="number"] {
+	width: 100%;
+}
+/* 09-2026, theo phan hoi truc tiep kem anh chup (khoanh do) "css thiết kế lại cho giống như ảnh
+   mẫu" — o "Số phiên bản lưu / trang" (the "Sao lưu phiên bản") doi tu <input> tho sang 1 nhom co
+   icon (trai) + nut tang/giam rieng (phai), khop dung "ô nhập chuyên nghiệp" trong anh mau. Logic
+   submit KHONG doi — van CHI 1 <input type="number" name="version_retention">, chi boc them UI. */
+.wpds-settings-stepper {
+	display: flex;
+	align-items: stretch;
+	height: 42px;
+	border: 1px solid #d9ddeb;
+	border-radius: 8px;
+	background: #fff;
+	overflow: hidden;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+.wpds-settings-stepper:focus-within {
+	border-color: var(--wpds-color-primary);
+	box-shadow: 0 0 0 3px var(--wpds-color-primary-soft);
+}
+.wpds-settings-stepper-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	flex-shrink: 0;
+	color: var(--wpds-color-primary);
+	background: var(--wpds-color-primary-soft);
+}
+/* width:auto ghi de RIENG width:100% cua rule .wpds-settings-field input[type="number"] o tren (dung
+   selector cung do CU THE, nam SAU trong file nen thang the theo thu tu — xem CSS cascade) — input
+   nay gio la 1 flex item ben trong .wpds-settings-stepper, khong con chiem 100% ca hang nua. */
+.wpds-settings-stepper input[type="number"] {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	height: 100%;
+	border: none;
+	outline: none;
+	padding: 0 10px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #111827;
+	background: transparent;
+	-moz-appearance: textfield;
+}
+.wpds-settings-stepper input[type="number"]::-webkit-outer-spin-button,
+.wpds-settings-stepper input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+.wpds-settings-stepper-arrows {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	border-left: 1px solid #eef0f7;
+}
+.wpds-settings-stepper-btn {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	border: none;
+	background: #fff;
+	color: #6b7280;
+	cursor: pointer;
+	padding: 0;
+}
+.wpds-settings-stepper-btn:hover { background: #f9fafb; color: var(--wpds-color-primary); }
+.wpds-settings-stepper-btn + .wpds-settings-stepper-btn { border-top: 1px solid #eef0f7; }
+.wpds-settings-btn-block {
+	width: 100%;
+	justify-content: center;
+}
+/* 09-2026, theo yeu cau truc tiep — nut "Xem danh sách" (Newsletter, xanh dương) / "Dọn dẹp ngay" (File
+   tạm, xanh lá) doi tu outline xam mac dinh sang outline DUNG mau accent cua chinh the, "Xem tài liệu
+   hướng dẫn" (Tài liệu, cam) doi sang nut DAC mau cam — khop dung 3 mau accent con lai. */
+.wpds-settings-btn-outline-blue { background: #fff; border-color: #bfdbfe; color: #2563eb; }
+.wpds-settings-btn-outline-blue:hover { background: #eff6ff; border-color: #93c5fd; }
+.wpds-settings-btn-outline-green { background: #fff; border-color: #a7f3d0; color: #059669; }
+.wpds-settings-btn-outline-green:hover { background: #ecfdf5; border-color: #6ee7b7; }
+.wpds-settings-btn-primary-orange { background: #f97316; border-color: #f97316; color: #fff; }
+.wpds-settings-btn-primary-orange:hover { background: #ea580c; border-color: #ea580c; }
+/* "Tài liệu hướng dẫn" — 09-2026, doi tu form nhap link + nut Lưu link sang danh sach 3 muc tinh (theo
+   yeu cau truc tiep "KHÔNG cho người dùng nhập URL thủ công nữa"), gom lai bo cuc CANH TRAI giong 3 the
+   con lai (bo han .wpds-settings-docs-card can giua rieng truoc day). */
+.wpds-settings-docs-list { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; }
+.wpds-settings-docs-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f1f5f9; }
+.wpds-settings-docs-list li:last-child { border-bottom: none; }
+.wpds-settings-docs-list-icon {
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: #fff7ed;
+	color: #f97316;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.wpds-settings-docs-list-title { font-size: 12.5px; font-weight: 600; color: #111827; }
+.wpds-settings-docs-list-desc { font-size: 10.5px; color: #9ca3af; margin-top: 1px; }
+.wpds-settings-count-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--wpds-color-primary-soft);
+	color: var(--wpds-color-primary);
+	font-size: 12px;
+	font-weight: 700;
+}
+/* 09-2026, theo yeu cau truc tiep kem anh mau redesign trang Cài đặt hệ thống — badge trang thai
+   tinh o tieu de the ("Khuyến dùng"/"An toàn"/"Mới cập nhật") va o tieu de section "Thông tin hệ
+   thống" ("Hệ thống hoạt động tốt") — margin-left:auto de tu day sat le phai trong
+   .wpds-import-card-title (da la flex hang ngang san). */
+.wpds-settings-status-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.wpds-settings-status-badge-green { background: #ecfdf3; color: #059669; border: 1px solid #a7f3d0; }
+.wpds-settings-status-badge-orange { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+/* The trang thai nho o goc phai hero (xem $right_html cua render_page_hero() trong render_settings())
+   — nen trang/mo, bo goc lon, icon tia set trong khung tron mau tim, 2 dong chu + 1 cham xanh trang
+   thai — khop dung phong cach "status pill" trong anh mau. */
+.wpds-settings-hero-status {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: rgba(255, 255, 255, .75);
+	border: 1px solid rgba(255, 255, 255, .9);
+	border-radius: 14px;
+	padding: 10px 16px;
+	box-shadow: 0 4px 14px rgba(79, 70, 229, .08);
+}
+.wpds-settings-hero-status-icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background: #4f46e5;
+	color: #fff;
+}
+.wpds-settings-hero-status-text { display: flex; flex-direction: column; gap: 1px; }
+.wpds-settings-hero-status-text strong { font-size: 12.5px; color: #1e1b4b; }
+.wpds-settings-hero-status-text span { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #6366f1; }
+.wpds-settings-hero-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+@media (max-width: 720px) {
+	.wpds-settings-hero-status { display: none; }
+}
+.wpds-settings-empty-text {
+	text-align: center;
+	font-size: 12.5px;
+	color: #6b7280;
+	margin: 0 0 4px;
+}
+/* .wpds-settings-empty-text-box (khoi nen xam bo tron cho trang thai "chưa có" cua the "Tài liệu
+   hướng dẫn" ban truoc) DA XOA — the do doi sang bo cuc can giua moi (xem docblock PHP
+   ".wpds-settings-docs-card"), khong con dung class nay nua. */
+.wpds-settings-subs-list {
+	list-style: none;
+	margin: 10px 0 0;
+	padding: 0;
+	max-height: 220px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.wpds-settings-subs-list li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 12.5px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 6px;
+	padding: 6px 10px;
+}
+.wpds-settings-subs-email {
+	color: #111827;
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.wpds-settings-subs-date {
+	flex-shrink: 0;
+	color: #9ca3af;
+}
+/* .wpds-settings-warning (the "Bảo mật") DA XOA 08-2026 — theo yeu cau truc tiep "bỏ cái bảo mật đi
+   nhé". .wpds-settings-ok (tung tai dung cho trang thai "Đã có tài liệu" cua the "Tài liệu hướng dẫn"
+   ban upload file) DA XOA cung dot don gian hoa the do sang link-based — ca 2 deu khong con markup
+   nao dung. */
+/* 09-2026, redesign theo anh mau — "mini information panel" (icon box + nen pastel green/blue) thay
+   the 2 dong chu tho cu, dung tinh than "spec muc 6". */
+.wpds-settings-imports-size {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 14px 0;
+	padding: 12px 14px;
+	background: #f0fdf4;
+	border: 1px solid #dcfce7;
+	border-radius: 10px;
+}
+.wpds-settings-imports-size-icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	background: #dcfce7;
+	color: #16a34a;
+}
+.wpds-settings-imports-size-body { display: flex; flex-direction: column; }
+.wpds-settings-imports-size-label { font-size: 11.5px; color: #6b7280; }
+.wpds-settings-imports-size strong {
+	font-size: 20px;
+	color: #111827;
+	line-height: 1.3;
+}
+/* .wpds-settings-tips-list/-tips-info (the "Khuyến nghị") DA XOA 08-2026 — theo yeu cau truc tiep
+   "xem chức năng nào thật sự không cần thiết thì bỏ", the do CHI nhac lai dung noi dung 4 the chuc
+   nang that ben canh, khong tu lam gi ca. CSS gan lien 1-1 voi markup da xoa, khong con noi nao dung —
+   xoa han (khong "danh dau unused" nhu quy uoc danh cho ham PHP dung chung, vi day la CSS thuan tuy
+   khong co gia tri tai su dung). */
+
+/* Deploy History (08-2026, redesign theo mockup khach hang gui) — thanh cong cu tim kiem/loc/xuat,
+   bang tuy chinh (thay WP_List_Table cu), phan trang. Xem Admin_Pages::render_deploy_history()/
+   render_deploy_history_row(). 5 the thong ke rieng cua trang nay (.wpds-history-stats/-stat-card/
+   -stat-label/-stat-value) DA XOA — doi sang tai dung .wpds-ui-stat-grid + render_dashboard_stat_card()
+   (gradient noi bat cua Dashboard, theo yeu cau truc tiep "css... màu nền giống như trang tổng quan"). */
+.wpds-history-toolbar-card {
+	margin-bottom: 20px;
+}
+.wpds-history-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+/* Dong bo chieu cao TOAN BO control trong thanh cong cu (08-2026, theo bao loi truc tiep "css lại
+   các ô lọc luôn bằng nhau, hiện tại cái to cái nhỏ") — moi loai the (input[search]/select/
+   input[date]/button/a) co padding + line-height mac dinh KHAC NHAU theo trinh duyet (rieng
+   input[type=date] con co UI segment ngay/thang/nam rieng, thuong tu cao hon input thuong), du chinh
+   padding cho tung loai rieng cung kho khop tuyet doi — dat 1 height CO DINH + box-sizing:border-box
+   chung cho ca thanh la cach chac chan nhat, khong con phu thuoc cach trinh duyet tu tinh chieu cao. */
+.wpds-history-search,
+.wpds-history-toolbar select,
+.wpds-history-toolbar input[type="date"],
+.wpds-history-toolbar .wpds-ui-btn {
+	height: 38px;
+	box-sizing: border-box;
+}
+.wpds-history-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 260px;
+	min-width: 200px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 0 10px;
+	color: #9ca3af;
+}
+/* 09-2026, theo bug global khung xanh khi focus (xem components.css, rule .wpds-workspace-mode
+   input:focus) — <input> ben trong day border:none (khung nhin thay la CUA .wpds-history-search
+   ben ngoai), nen doi border-color cua CHINH input (rule global tren) khong co tac dung gi (border-
+   width:0 khong ve duoc mau). Can 1 rule :focus-within RIENG tren khung ngoai nay de nguoi dung con
+   thay 1 chi bao focus THAT SU — dung y het pattern .wpds-projects-search:focus-within da co san. */
+.wpds-history-search:focus-within { border-color: var(--wpds-color-primary); }
+.wpds-history-search input {
+	flex: 1;
+	height: 100%;
+	border: none;
+	background: none;
+	padding: 0;
+	font-size: 13px;
+	color: #111827;
+	outline: none;
+}
+.wpds-history-toolbar select,
+.wpds-history-toolbar input[type="date"] {
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 0 10px;
+	font-size: 13px;
+	color: #111827;
+	background: #fff;
+}
+/* Chon hang loat (08-2026, theo yeu cau truc tiep "cần thêm tính năng xóa, có thể chọn hàng loạt") —
+   xem Admin_Pages::render_deploy_history()/assets/js/wpds-history.js. */
+.wpds-history-th-check {
+	width: 36px;
+}
+.wpds-history-table td:first-child {
+	width: 36px;
+}
+.wpds-history-bulk-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	background: var(--wpds-color-primary-soft, #eef2ff);
+	border: 1px solid var(--wpds-color-primary, #4f46e5);
+	border-radius: 10px;
+	padding: 10px 14px;
+	margin-bottom: 12px;
+	font-size: 13px;
+	color: var(--wpds-color-primary, #4f46e5);
+}
+.wpds-history-table-wrap {
+	overflow-x: auto;
+	margin: -4px -4px 0;
+}
+.wpds-history-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+.wpds-history-table th {
+	text-align: left;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: #6b7280;
+	text-transform: uppercase;
+	letter-spacing: .02em;
+	padding: 10px 12px;
+	border-bottom: 1px solid #e5e7eb;
+}
+.wpds-history-table td {
+	padding: 12px;
+	border-bottom: 1px solid #f3f4f6;
+	color: #374151;
+	vertical-align: middle;
+}
+.wpds-history-table tbody tr:last-child td {
+	border-bottom: none;
+}
+.wpds-history-table tbody tr:hover {
+	background: #f9fafb;
+}
+/* .wpds-history-counts (chuoi "images: 9, css: 2..." in thang, white-space:normal xuong dong) DA
+   XOA 09-2026 — theo yeu cau truc tiep kem anh chup "Kết quả là cái nút xem" + "hiển thị thanh
+   trượt đè thông tin... vì còn trống nhiều": chinh white-space:normal nay la NGUYEN NHAN THAT khien
+   dong deploy co counts_json dai bi xuong 3-4 dong, CAO HAN HAN cac dong khac — nghi van manh nhat
+   cho "thanh trượt" thua nguoi dung bao (dong cao bat thuong lam menu "⋮" position:absolute cua
+   CHINH dong do bi lech/cham voi dong ke tiep). Thay bang nut "Xem" (1 dong, xem PHP) + popup rieng
+   — xem .wpds-history-counts-list duoi day cho noi dung BEN TRONG popup.
+   .wpds-history-version-raw: chu nho/monospace hien BEN DUOI nhan "v<ID>" o cot Version (theo yeu
+   cau "đặt tên ngắn gọn") — van GIU HIEN gia tri version THAT (Version_Manager dung lam ten thu
+   muc that tren dia, khong duoc an hoan toan, chi de nho lai). */
+.wpds-history-version-raw {
+	font-size: 10px;
+	color: #9ca3af;
+}
+.wpds-history-counts-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.wpds-history-counts-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: #374151; padding: 6px 2px; border-bottom: 1px solid #f3f4f6; }
+.wpds-history-counts-list li:last-child { border-bottom: none; }
+.wpds-history-counts-list li span { color: #6b7280; }
+.wpds-history-counts-list li strong { color: #111827; }
+.wpds-history-author {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.wpds-history-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--wpds-color-primary-soft);
+	color: var(--wpds-color-primary);
+	font-size: 11px;
+	font-weight: 700;
+}
+.wpds-history-row-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+/* "Xem log" (08-2026, theo yeu cau truc tiep "hiển thị popup ở giữa để xem" — truoc do la 1
+   <details>/<summary> neo canh nut, de tran/khuat o hang cuoi bang) — gio dung LAI DUNG khung Dialog
+   chung cua toan bo plugin (.wpds-ui-dialog-overlay/.wpds-ui-dialog, xem components.css + wpds-ui.js
+   data-wpds-dialog-open/close), khong tu ve khung rieng. Content styling (p/ul) van giu, chi bo
+   position:absolute/cac rule rieng cua <details> cu (khong con dung nua). */
+.wpds-history-log-dialog {
+	/* Dialog nam ve mat trong DOM ben trong 1 <td> cua .wpds-history-table (position:fixed cua
+	   .wpds-ui-dialog-overlay chi thoat khoi VI TRI hien thi, KHONG thoat khoi ke thua CSS) — bang
+	   dat white-space:nowrap cho toan bang (xem .wpds-history-table), can tu doi lai o day, khong thi
+	   chu trong dialog se khong bao giờ xuong dong. */
+	white-space: normal;
+}
+.wpds-history-log-body p {
+	margin: 0 0 4px;
+	font-weight: 600;
+}
+.wpds-history-log-body ul {
+	margin: 0 0 8px;
+	padding-left: 16px;
+}
+.wpds-history-log-body ul:last-child {
+	margin-bottom: 0;
+}
+.wpds-history-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid #f3f4f6;
+	font-size: 12.5px;
+	color: #6b7280;
+}
+.wpds-history-pagination-summary {
+	margin: 0;
+}
+.wpds-history-pagination-pages {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.wpds-history-pagination-pages .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 28px;
+	padding: 0 6px;
+	border-radius: 6px;
+	color: #374151;
+	text-decoration: none;
+	font-size: 12.5px;
+}
+.wpds-history-pagination-pages .page-numbers.current {
+	background: var(--wpds-color-primary);
+	color: #fff;
+	font-weight: 600;
+}
+.wpds-history-pagination-pages a.page-numbers:hover {
+	background: #f3f4f6;
+}
+.wpds-history-pagination-pages .page-numbers.dots {
+	color: #9ca3af;
+}
+.wpds-history-per-page {
+	display: flex;
+	align-items: center;
+}
+.wpds-history-per-page label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.wpds-history-per-page select {
+	/* Bug that da gap (08-2026, "hiển thị phân trang số đang bị lỗi css") — padding qua sat + KHONG co
+	   min-width/padding-right rieng cho mui ten <select> native khien no de len chinh con so ben trong
+	   (vd "10" bi mui ten che mat con "1", chi con thay "0"). Dat padding-right rong hon + min-width co
+	   dinh de con so LUON co du cho, bat ke trinh duyet render mui ten native to/nho khac nhau. */
+	border: 1px solid #e5e7eb;
+	border-radius: 6px;
+	padding: 4px 24px 4px 8px;
+	min-width: 56px;
+	font-size: 12.5px;
+	background: #fff;
+	color: #111827;
+}
+
+/* Logs_Table::rollback_button_html() khi nam trong 1 dropdown "⋮" (08-2026, theo yeu cau truc tiep
+   "css lại cho đẹp" — truoc do la 1 <em>/badge/nut tho, khong giong hang menu that, "lac loi" o dau
+   menu). CHI ap dung the KHI la con TRUC TIEP cua .wpds-ui-dropdown-menu (dropdown cua Deploy
+   History) — khong dung selector rong hon, tranh anh huong 2 noi con lai dang dung ham nay INLINE
+   giua cac nut khac (Project_Detail::render_tab_overview()/render_tab_pages()), khong phai trong
+   dropdown.
+   - em/span.wpds-ui-badge: 3 trang thai KHONG THAO TAC ("Đang sử dụng trên website"/"Đã dọn dẹp"/
+     "Không rõ trang") — hien nhu 1 hang thong tin, khong bam duoc.
+   - form > button: nut "Khôi phục" THAT (khi co) — dong bo voi ".wpds-ui-dropdown-item" (nut "Xoá"
+     ngay ben duoi), khong con la 1 nut wpds-ui-btn-primary vuong vuc rieng biet nua. */
+.wpds-ui-dropdown-menu > em,
+.wpds-ui-dropdown-menu > span.wpds-ui-badge {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	padding: var(--wpds-space-2) var(--wpds-space-3);
+	font-size: var(--wpds-font-size-sm);
+	font-style: normal;
+	color: var(--wpds-color-text-muted);
+	background: none;
+	border: none;
+	border-radius: var(--wpds-radius-sm);
+	text-align: left;
+}
+.wpds-ui-dropdown-menu > form > button.wpds-ui-btn {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	justify-content: flex-start;
+	padding: var(--wpds-space-2) var(--wpds-space-3);
+	font-size: var(--wpds-font-size-sm);
+	font-weight: 400;
+	color: var(--wpds-color-text);
+	background: none;
+	border: none;
+	box-shadow: none;
+	border-radius: var(--wpds-radius-sm);
+}
+.wpds-ui-dropdown-menu > form > button.wpds-ui-btn:hover {
+	background: var(--wpds-color-bg);
+}
+
+/* ============================================================================================
+   Deploy Center — Buoc 5 "Xem trước" (redesign 09-2026, theo yeu cau truc tiep kem anh mau tham
+   chieu) — TAT CA rule duoi day CHI len duoi .wpds-preview5-card/.wpds-preview5 (2 wrapper MOI,
+   CHI co o Buoc 5). KHONG sua rule GOC .wpds-ui-preview-toolbar/-device-btn/-frame-wrap/-frame
+   (components.css) — 7 noi khac dang tai dung [data-wpds-preview-group] (drawer Template Library,
+   preview Header/Footer/Blog/Sản phẩm...) phai GIU NGUYEN 100% giao dien, khong lien quan gi den
+   redesign nay. */
+
+.wpds-preview5-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.wpds-preview5-head-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.wpds-preview5-icon {
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: #eef2ff;
+	color: #4f46e5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.wpds-preview5-title { font-size: 18px; font-weight: 700; color: #111827; line-height: 1.3; }
+.wpds-preview5-desc { font-size: 13px; color: #6b7280; line-height: 1.55; margin: 3px 0 0; }
+.wpds-preview5-status-badge {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 12px;
+	background: #ecfdf3;
+	border: 1px solid #bbf0cd;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #16a34a;
+	white-space: nowrap;
+}
+/* .wpds-dashboard-hero-status-dot da co san (components.css) — cham xanh + vien mo, tai dung
+   nguyen, khong tao rieng 1 class cham moi. */
+
+.wpds-preview5-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 6px;
+	padding: 56px 24px;
+	color: #6b7280;
+}
+.wpds-preview5-empty svg { color: #9ca3af; margin-bottom: 6px; }
+.wpds-preview5-empty-title { font-size: 15px; font-weight: 600; color: #111827; }
+.wpds-preview5-empty p { font-size: 13px; margin: 0 0 14px; }
+
+.wpds-preview5-toolrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+/* Device switcher — segmented control, doi tu pill-button rieng le sang 1 khoi nen xam bo tron. */
+.wpds-preview5 .wpds-ui-preview-toolbar {
+	margin-bottom: 0;
+	gap: 2px;
+	background: #f1f5f9;
+	padding: 3px;
+	border-radius: 10px;
+}
+.wpds-preview5 .wpds-ui-preview-device-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border: none;
+	background: transparent;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #6b7280;
+	transition: background-color .15s ease, color .15s ease;
+}
+.wpds-preview5 .wpds-ui-preview-device-btn.is-active {
+	background: #fff;
+	color: #4f46e5;
+	border-color: transparent;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+}
+
+.wpds-preview5-external-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 38px;
+	padding: 0 14px;
+	background: #fff;
+	border: 1px solid #c7d2fe;
+	color: #4f46e5;
+	border-radius: 9px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color .15s ease, border-color .15s ease;
+}
+.wpds-preview5-external-btn:hover { background: #eef2ff; border-color: #4f46e5; }
+/* 09-2026, theo phan anh truc tiep kem anh chup: bam nut nay (mo tab moi, target="_blank") khien tab
+   GOC khong dieu huong di dau nen focus o LAI TREN NUT vo thoi han, trinh duyet tu ve 1 khung focus
+   mac dinh (xanh, vuong) nhin nhu nut bi "ket" hover. Dung :focus-visible (chi nhan focus tu ban
+   phim/Tab, khong nhan tu click chuot) — giu focus ring cho nguoi dung ban phim, an di khi la click
+   chuot. */
+.wpds-preview5-external-btn:focus { outline: none; }
+.wpds-preview5-external-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+/* Khung "sân khấu" (device stage) — nen xam nhe boc quanh browser frame, giong anh mau; can giua
+   khi Tablet/Mobile thu hep be rong. */
+.wpds-preview5 .wpds-ui-preview-frame-wrap {
+	flex-direction: column;
+	align-items: center;
+	background: #f1f5f9;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 24px;
+	/* 09-2026, theo phan hoi truc tiep "bỏ thanh trượt ở dưới, giao diện full rồi mà còn có thanh
+	   trượt nữa nhìn không trực quan": class goc .wpds-ui-preview-frame-wrap (components.css, dung
+	   chung cho ca Template Library/Header/Footer preview) co overflow:auto — thanh cuon NGANG hien
+	   ra o day (Buoc 5) du che do Desktop da rong 100%. CHI override rieng trong pham vi .wpds-
+	   preview5 (KHONG sua class goc, tranh anh huong Tablet/Mobile mockup 768px/375px o cac noi
+	   khac dang dung dung overflow:auto do de cuon xem full mockup khi man hinh hep) — an rieng
+	   thanh cuon NGANG, GIU nguyen cuon DOC (noi dung trang xem truoc co the dai hon khung). */
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+.wpds-preview5-browser {
+	width: 100%;
+	max-width: 100%;
+	background: #fff;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid #e5e7eb;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+}
+/* Khop DUNG voi be rong iframe goc (768px/375px, xem components.css) de vien browser-chrome khong
+   bi lech voi noi dung ben trong khi doi Tablet/Mobile. */
+.wpds-preview5 .wpds-ui-preview-frame-wrap[data-device="tablet"] .wpds-preview5-browser { width: 768px; }
+.wpds-preview5 .wpds-ui-preview-frame-wrap[data-device="mobile"] .wpds-preview5-browser { width: 375px; border-radius: 20px; }
+.wpds-preview5 .wpds-ui-preview-frame-wrap[data-device="mobile"] .wpds-preview5-frame-holder { border-radius: 0 0 18px 18px; }
+
+.wpds-preview5-browser-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 48px;
+	padding: 0 12px;
+	background: #f8fafc;
+	border-bottom: 1px solid #e5e7eb;
+}
+.wpds-preview5-dots { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.wpds-preview5-dots span { width: 11px; height: 11px; border-radius: 50%; }
+.wpds-preview5-dots span:nth-child(1) { background: #ff5f57; }
+.wpds-preview5-dots span:nth-child(2) { background: #febc2e; }
+.wpds-preview5-dots span:nth-child(3) { background: #28c840; }
+
+.wpds-preview5-nav-icons { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.wpds-preview5-nav-icons button,
+.wpds-preview5-browser-actions button,
+.wpds-preview5-browser-actions a {
+	width: 27px;
+	height: 27px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	background: transparent;
+	border-radius: 6px;
+	color: #64748b;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background-color .15s ease;
+}
+.wpds-preview5-nav-icons button:hover,
+.wpds-preview5-browser-actions button:hover,
+.wpds-preview5-browser-actions a:hover { background: #e2e8f0; }
+.wpds-preview5-nav-icons button:disabled { opacity: .35; cursor: default; }
+.wpds-preview5-nav-icons button:disabled:hover { background: transparent; }
+
+.wpds-preview5-address-bar {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 34px;
+	padding: 0 12px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	font-size: 12.5px;
+	color: #475569;
+}
+.wpds-preview5-address-bar svg { flex-shrink: 0; color: #94a3b8; }
+.wpds-preview5-address-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.wpds-preview5-browser-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.wpds-preview5-fs-icon-exit { display: none; }
+.wpds-preview5-browser:fullscreen .wpds-preview5-fs-icon-enter,
+.wpds-preview5-browser:-webkit-full-screen .wpds-preview5-fs-icon-enter { display: none; }
+.wpds-preview5-browser:fullscreen .wpds-preview5-fs-icon-exit,
+.wpds-preview5-browser:-webkit-full-screen .wpds-preview5-fs-icon-exit { display: inline-flex; }
+.wpds-preview5-browser:fullscreen,
+.wpds-preview5-browser:-webkit-full-screen { width: 100%; height: 100%; border-radius: 0; display: flex; flex-direction: column; }
+.wpds-preview5-browser:fullscreen .wpds-preview5-frame-holder,
+.wpds-preview5-browser:-webkit-full-screen .wpds-preview5-frame-holder { flex: 1 1 auto; }
+.wpds-preview5-browser:fullscreen .wpds-ui-preview-frame,
+.wpds-preview5-browser:-webkit-full-screen .wpds-ui-preview-frame { height: 100%; border-radius: 0; }
+
+.wpds-preview5-frame-holder { position: relative; background: #fff; }
+.wpds-preview5 .wpds-ui-preview-frame {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: 560px;
+	border: none;
+	border-radius: 0 0 10px 10px;
+}
+
+.wpds-preview5-loading {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	background: #fff;
+	color: #6b7280;
+	font-size: 13px;
+	opacity: 1;
+	transition: opacity .2s ease;
+}
+.wpds-preview5-spinner {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 2.5px solid #e5e7eb;
+	border-top-color: #4f46e5;
+	animation: wpds-preview5-spin .7s linear infinite;
+}
+@keyframes wpds-preview5-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 782px) {
+	.wpds-preview5-head { flex-direction: column; }
+	.wpds-preview5-toolrow { flex-direction: column; align-items: stretch; }
+	.wpds-preview5-external-btn { justify-content: center; }
+	.wpds-preview5 .wpds-ui-preview-toolbar { justify-content: space-between; }
+	.wpds-preview5 .wpds-ui-preview-frame { height: 420px; }
+	.wpds-wizard-step[data-step="5"] .wpds-wizard-step-nav { flex-wrap: wrap; }
+	.wpds-wizard-step[data-step="5"] .wpds-wizard-step-nav .wpds-wizard-next { flex: 1 1 100%; justify-content: center; order: -1; }
+	.wpds-wizard-step[data-step="5"] .wpds-wizard-step-nav .wpds-wizard-back { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ============================================================================================
+   Deploy Center — Buoc 6 "Deploy" (redesign 09-2026, theo yeu cau truc tiep kem anh mau tham chieu
+   spec 37 muc) — bien tu 1 the "Sẵn sàng Deploy" don gian thanh 1 "Review & Deploy Dashboard" day
+   du. Toan bo class moi tien to .wpds-deploy6-*, khong dung selector chung nguy hiem. */
+
+/* 09-2026, theo spec anh mau (muc 17 "Card design") — shadow RAT NHE cho tat ca card trong Bước 6.
+   Scope qua descendant selector [data-step="6"] (KHONG sua .wpds-import-card goc dung chung moi
+   buoc) de KHONG anh huong Bước 1–5 nhu yeu cau "GIỮ NGUYÊN 100%" cac buoc khac. */
+.wpds-wizard-step[data-step="6"] .wpds-import-card {
+	box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
+}
+
+.wpds-deploy6-hero { display: flex; align-items: flex-start; gap: 14px; }
+.wpds-deploy6-hero-icon { width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0; }
+.wpds-deploy6-hero-body { flex: 1; min-width: 0; }
+.wpds-deploy6-hero-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wpds-deploy6-hero-body .wpds-import-card-title { margin-bottom: 4px; font-size: 20px; }
+
+.wpds-deploy6-badge-ok {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 10px;
+	background: #ecfdf3;
+	color: #15803d;
+	border: 1px solid #bbf0cd;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.wpds-deploy6-badge-count {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 9px;
+	background: var(--wpds-color-primary-soft, #eef2ff);
+	color: var(--wpds-color-primary, #4f46e5);
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	margin-left: auto;
+}
+.wpds-deploy6-badge-count:empty { display: none; }
+
+/* 09-2026, theo yeu cau truc tiep kem anh mau (tach "Tổng quan dự án" thanh 2 KHOI DOC LAP ty le
+   40/60, khong con 1 the lon boc ngoai + 1 div split ben trong nhu ban truoc) — 2fr/3fr = dung ty
+   le 40%/60% ve mat thap phan (2/(2+3)=0.4, 3/(2+3)=0.6), CHINH XAC hon minmax() da dung truoc do.
+   gap 16px dung "khoảng cách giữa 2 khối: 12–16px" yeu cau.
+   09-2026, FIX theo anh mau tham chieu lan 2 (kem khoanh do): align-items:stretch (ban truoc) ep
+   the trai ("Tổng quan dự án", chi 4 dong, thap hon tu nhien) cao BANG the phai ("Thống kê tài
+   nguyên", 2 hang stat tile, cao hon), tao ra 1 khoang trang chet lon o duoi the trai — dung diem
+   nguoi dung khoanh do phan hoi. Doi sang align-items:start — MOI the tu OM SAT noi dung THAT cua
+   no (top-align, khong con ep cao bang nhau), khop dung anh mau (the trai gon, khong khoang trang
+   thua). */
+.wpds-deploy6-overview-grid {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	gap: 16px;
+	align-items: start;
+}
+.wpds-deploy6-overview-grid .wpds-import-card { margin-bottom: 0; }
+/* Tablet: giam ty le con ~1fr/1.5fr (dung goi y "Tablet: Có thể giảm tỷ lệ thành khoảng 1fr/1.5fr
+   nếu cần") — van giu 2 cot canh nhau, chi bot chenh lech. Mobile: chuyen han thanh 1 cot. */
+@media (max-width: 900px) and (min-width: 641px) {
+	.wpds-deploy6-overview-grid { grid-template-columns: 1fr 1.5fr; }
+}
+@media (max-width: 640px) {
+	.wpds-deploy6-overview-grid { grid-template-columns: 1fr; }
+}
+.wpds-deploy6-overview-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.wpds-deploy6-overview-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 4px 0; }
+.wpds-deploy6-overview-icon { flex-shrink: 0; color: #9ca3af; display: inline-flex; }
+.wpds-deploy6-overview-label { color: #6b7280; flex-shrink: 0; }
+.wpds-deploy6-overview-value { color: #111827; font-weight: 600; margin-left: auto; text-align: right; overflow-wrap: anywhere; }
+/* 09-2026, theo phan hoi truc tiep "thêm cái gì đó vào ô trống nhìn cho trực quan đỡ trống" — dong
+   trang thai o cuoi the "Tổng quan dự án" (xem PHP), lap khoang trong tu nhien con lai sau khi bo
+   align-items:stretch. border-top + padding-top thay cho margin thuong de tao 1 duong phan cach
+   nhe, dung cam giac "1 khoi ket luan" thay vi chi thay doi khoang cach vo nghia. */
+.wpds-deploy6-overview-footer {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid #f1f5f9;
+}
+.wpds-deploy6-overview-footer .wpds-deploy6-badge-ok { width: 100%; box-sizing: border-box; justify-content: center; }
+
+.wpds-deploy6-metrics { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 480px) {
+	.wpds-deploy6-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 6 mau pastel rieng cho tung the thong ke (09-2026, theo yeu cau truc tiep "Mỗi statistic card có
+   một màu pastel riêng... KHÔNG gom tất cả thành một màu") — dung CHO Bước 6 (class
+   wpds-deploy6-stat-tile-<mau> va wpds-deploy6-stat-icon-<mau> rieng, KHONG sua .wpds-import-stat-
+   tile/-icon goc dung chung o Bước 3 "Thông tin dự án", tranh doi mau ngoai pham vi yeu cau). Nen the (tile) tinh mau
+   RAT NHE, khung icon dam mau hon 1 chut — chu gia tri/nhan giu nguyen mau trung tinh (#111827/
+   #6b7280 ke thua tu class goc) de de doc, dung tinh than "màu sắc chỉ dùng để phân biệt nhóm
+   thông tin" (muc 34 cua spec). */
+.wpds-deploy6-stat-tile-blue   { background: #eff6ff; border-color: #dbeafe; }
+.wpds-deploy6-stat-tile-purple { background: #f5f3ff; border-color: #e0e7ff; }
+.wpds-deploy6-stat-tile-green  { background: #f0fdf4; border-color: #dcfce7; }
+.wpds-deploy6-stat-tile-orange { background: #fff7ed; border-color: #ffedd5; }
+.wpds-deploy6-stat-tile-pink   { background: #fdf2f8; border-color: #fce7f3; }
+.wpds-deploy6-stat-tile-indigo { background: #eef2ff; border-color: #e0e7ff; }
+.wpds-deploy6-stat-icon-blue   { background: #dbeafe; color: #3b82f6; }
+.wpds-deploy6-stat-icon-purple { background: #e0e7ff; color: #6366f1; }
+.wpds-deploy6-stat-icon-green  { background: #dcfce7; color: #16a34a; }
+.wpds-deploy6-stat-icon-orange { background: #ffedd5; color: #f59e0b; }
+.wpds-deploy6-stat-icon-pink   { background: #fce7f3; color: #ec4899; }
+.wpds-deploy6-stat-icon-indigo { background: #e0e7ff; color: #4f46e5; }
+
+.wpds-deploy6-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.wpds-deploy6-grid-2 .wpds-import-card { margin-bottom: 0; }
+@media (max-width: 900px) {
+	.wpds-deploy6-grid-2 { grid-template-columns: 1fr; }
+}
+
+.wpds-deploy6-pages-list { max-height: 260px; overflow-y: auto; }
+
+.wpds-deploy6-homepage { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wpds-deploy6-homepage-title { font-size: 13.5px; font-weight: 700; color: #111827; }
+.wpds-deploy6-homepage-slug { font-size: 12px; color: #6b7280; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.wpds-deploy6-features-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.wpds-deploy6-features-list li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12.5px;
+	color: #111827;
+}
+.wpds-deploy6-features-list li svg { flex-shrink: 0; color: #16a34a; }
+.wpds-deploy6-features-list li span { color: #6b7280; font-size: 11.5px; margin-left: 4px; }
+
+/* 09-2026, theo spec anh mau: "Kiểm tra trước khi Deploy" chia 2 COT THEO CHIEU DOC (cot trai 4
+   muc dau, cot phai 3 muc con lai xuong tiep) — KHONG PHAI xep theo HANG (1-2 hang tren, 3-4 hang
+   duoi...). grid-auto-flow:column + grid-template-rows co dinh 4 hang la cach CSS thuan tuy dat
+   duoc dung thu tu do ma khong can PHP chia mang rieng: voi 7 muc/4 hang, muc 1-4 dien het cot 1,
+   muc 5-7 tiep tuc dien cot 2 (dung 3 hang, hang 4 cot 2 de trong). */
+.wpds-deploy6-checklist {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-rows: repeat(4, auto);
+	grid-auto-flow: column;
+	gap: 8px 20px;
+}
+@media (max-width: 640px) {
+	.wpds-deploy6-checklist { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+}
+.wpds-deploy6-checklist-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #374151; }
+.wpds-deploy6-checklist-item svg { flex-shrink: 0; color: #16a34a; }
+
+.wpds-deploy6-infobox {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 14px;
+	padding: 10px 12px;
+	background: #eef2ff;
+	border-radius: 10px;
+	color: #4338ca;
+	font-size: 11.5px;
+	line-height: 1.5;
+}
+.wpds-deploy6-infobox svg { flex-shrink: 0; margin-top: 1px; }
+
+/* 09-2026, theo spec anh mau (muc 21 "Button Deploy Now") — width 230–260px, thu gon lai so voi
+   340px dung chung cho cac nut "Tiếp tục"/"Tải lên & Phân tích" o buoc khac (.wpds-wizard-step-nav
+   .wpds-import-submit-btn), CHI scope rieng qua ID nay, khong sua rule dung chung do. */
+#wpds-deploy6-submit-btn {
+	flex: 0 1 250px;
+	min-width: 230px;
+	max-width: 260px;
+}
+@media (max-width: 480px) {
+	#wpds-deploy6-submit-btn { max-width: none; }
+}
