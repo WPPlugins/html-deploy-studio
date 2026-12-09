@@ -166,6 +166,7 @@ class Meta_Boxes {
 			case 'richtext':
 				return wp_kses_post( self::normalize_css_colors( $value ) );
 			case 'url':
+				return Page_Link_Resolver::escape_url( $value, 'db' );
 			case 'image':
 				return esc_url_raw( $value );
 			case 'text':

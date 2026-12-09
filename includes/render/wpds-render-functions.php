@@ -15,8 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * luc deploy, luu trong recipe) khi chua co ai sua qua man hinh Content Editor (Meta_Boxes).
  */
 function wpds_get_field( $post_id, $key, $default = '' ) {
-	$value = get_post_meta( $post_id, '_wpds_' . $key, true );
-	return ( $value === '' || $value === false ) ? $default : $value;
+	return metadata_exists( 'post', $post_id, '_wpds_' . $key )
+		? get_post_meta( $post_id, '_wpds_' . $key, true )
+		: $default;
 }
 
 /**

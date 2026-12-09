@@ -833,22 +833,22 @@ class Plugin {
 	 * @return bool true = da xoa; false = tu choi (dang la ban active, khong xoa).
 	 */
 	private function delete_one_history_row( $row ) {
-		$post_id = 0;
 		if ( $row->page_key !== '' ) {
 			$ids = get_posts( array(
 				'post_type'      => 'page',
-				'post_status'    => 'any',
+				'post_status'    => array_values( get_post_stati() ),
 				'meta_key'       => '_wpds_page_key', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- meta rieng cua plugin, tra 1 post duy nhat theo page_key khi xoa 1 dong lich su.
 				'meta_value'     => $row->page_key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- xem ghi chu tren.
-				'posts_per_page' => 1,
+				'posts_per_page' => -1,
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
 			) );
-			$post_id = ! empty( $ids ) ? (int) $ids[0] : 0;
-		}
-		$current_deploy_id = $post_id ? (int) get_post_meta( $post_id, '_wpds_deploy_id', true ) : 0;
-		if ( $current_deploy_id === (int) $row->id ) {
-			return false;
+			foreach ( $ids as $post_id ) {
+				if ( (int) get_post_meta( $post_id, '_wpds_deploy_id', true ) === (int) $row->id
+					|| (string) get_post_meta( $post_id, '_wpds_render_version', true ) === (string) $row->version ) {
+					return false;
+				}
+			}
 		}
 
 		Version_Manager::delete_version_dir( $row->page_key, $row->version );
@@ -1058,7 +1058,7 @@ class Plugin {
 		check_admin_referer( 'wpds_cleanup_imports' );
 
 		$base_dir = trailingslashit( wp_upload_dir()['basedir'] ) . 'html-deploy-studio/imports';
-		if ( ! is_dir( $base_dir ) ) {
+		if ( ! is_dir( $base_dir ) || is_link( $base_dir ) ) {
 			$this->redirect_with_notice( 'wpds-settings', 'success', 'Không có file tạm nào để dọn.' );
 		}
 
@@ -1071,15 +1071,29 @@ class Plugin {
 			$key  = substr( (string) $opt_name, strlen( '_transient_' ) );
 			$data = get_transient( $key );
 			if ( is_array( $data ) && ! empty( $data['extract_dir'] ) ) {
-				$protected[] = untrailingslashit( (string) $data['extract_dir'] );
+				$protected[] = wp_normalize_path( untrailingslashit( (string) $data['extract_dir'] ) );
+				$real_extract = realpath( $data['extract_dir'] );
+				if ( false !== $real_extract ) {
+					$protected[] = wp_normalize_path( $real_extract );
+				}
 			}
 		}
 
 		$deleted_count = 0;
 		$freed_bytes   = 0;
 		foreach ( glob( trailingslashit( $base_dir ) . '*', GLOB_ONLYDIR ) as $sub_dir ) {
-			if ( in_array( untrailingslashit( $sub_dir ), $protected, true ) ) {
+			if ( is_link( $sub_dir ) ) {
 				continue;
+			}
+			$candidate = wp_normalize_path( (string) realpath( $sub_dir ) );
+			if ( $candidate === '' ) {
+				continue;
+			}
+			foreach ( $protected as $active ) {
+				// Protect both a referenced child and a referenced root, with directory boundaries.
+				if ( $candidate === $active || strpos( $active, $candidate . '/' ) === 0 || strpos( $candidate, $active . '/' ) === 0 ) {
+					continue 2;
+				}
 			}
 			$freed_bytes += $this->rrmdir_with_size( $sub_dir );
 			$deleted_count++;
@@ -1121,7 +1135,9 @@ class Plugin {
 			\RecursiveIteratorIterator::CHILD_FIRST
 		);
 		foreach ( $items as $item ) {
-			if ( $item->isDir() ) {
+			if ( $item->isLink() ) {
+				wp_delete_file( $item->getPathname() );
+			} elseif ( $item->isDir() ) {
 				rmdir( $item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- thu muc tam cua chinh plugin trong uploads/, khong phai file core/theme/plugin can WP_Filesystem.
 			} else {
 				$freed += $item->getSize();
@@ -1323,10 +1339,7 @@ class Plugin {
 		if ( ! $restored ) {
 			$this->redirect_with_notice( 'wpds-projects', 'error', 'Không khôi phục được project.' );
 		}
-		if ( get_post_status( $post_id ) === 'draft' ) {
-			wp_update_post( array( 'ID' => $post_id, 'post_status' => 'publish' ) );
-		}
-		$this->redirect_with_notice( 'wpds-projects', 'success', sprintf( 'Đã khôi phục "%s" — trang hiển thị công khai trở lại.', get_the_title( $post_id ) ) );
+		$this->redirect_with_notice( 'wpds-projects', 'success', sprintf( 'Đã khôi phục "%s".', get_the_title( $post_id ) ) );
 	}
 
 	/**
@@ -1466,15 +1479,10 @@ class Plugin {
 		if ( ! $restored ) {
 			$this->redirect_to_project_pages( $in['project_key'], 'error', 'Không khôi phục được trang.', $in['current'] );
 		}
-		// _wp_trash_meta_status rong (trang bi xoa boi 1 duong khac) -> core van tra ve draft. Trang do
-		// plugin deploy ra luon la publish, nen dua ve publish tuong minh thay vi de an im lang.
-		if ( get_post_status( $in['post_id'] ) === 'draft' ) {
-			wp_update_post( array( 'ID' => $in['post_id'], 'post_status' => 'publish' ) );
-		}
 		$this->redirect_to_project_pages(
 			$in['project_key'],
 			'success',
-			sprintf( 'Đã khôi phục “%s” — trang hiển thị công khai trở lại.', get_the_title( $in['post_id'] ) ),
+			sprintf( 'Đã khôi phục “%s”.', get_the_title( $in['post_id'] ) ),
 			$in['current'] ? $in['current'] : $in['post_id']
 		);
 	}

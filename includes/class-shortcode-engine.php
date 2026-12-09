@@ -256,7 +256,7 @@ class Shortcode_Engine {
 	private static function normalize_post( \WP_Post $post ) {
 		$categories = get_the_category( $post->ID );
 		$cat_name   = ! empty( $categories ) ? $categories[0]->name : '';
-		$excerpt    = has_excerpt( $post ) ? get_the_excerpt( $post ) : wp_strip_all_tags( $post->post_content );
+		$excerpt    = ( post_password_required( $post ) || has_excerpt( $post ) ) ? get_the_excerpt( $post ) : wp_strip_all_tags( $post->post_content );
 		return array(
 			'id'         => $post->ID,
 			'permalink'  => get_permalink( $post ),

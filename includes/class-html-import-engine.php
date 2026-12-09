@@ -35,12 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * dung 1 muc dich: HTML/zip THUAN, chua tung qua Engine nay (man hinh Import Landing (.zip) nhan
  * manifest.json viet tay da bi bo — day gio la duy nhat 1 duong nhap noi dung cua plugin).
  *
- * GIOI HAN CO CHU DICH cua ban nhieu-trang nay (chua lam trong lan nay, de sau — theo dung pham vi
- * yeu cau truc tiep "làm từng bước nhỏ"): link noi bo giua cac trang (vd href="gioi-thieu.html" tren
- * trang chu) CHUA duoc tu dong doi thanh URL WordPress that cua trang tuong ung — Region_Classifier::
- * classify_menu_href() hien coi MOI href KHONG tro ve CHINH trang dang xu ly la 'external', ke ca khi
- * no thuc ra tro ve 1 trang KHAC trong CUNG lan import nay. Viec "tu noi lien ket" la 1 buoc RIENG,
- * chua code trong ban nay.
+ * Liên kết tài liệu nội bộ được Page_Link_Resolver đổi sang permalink khi render,
+ * sau khi toàn bộ trang trong manifest đã được tạo; không sửa nội dung người dùng đã chỉnh.
  */
 class Html_Import_Engine {
 

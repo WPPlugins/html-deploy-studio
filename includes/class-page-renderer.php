@@ -63,7 +63,7 @@ class Page_Renderer {
 
 		$out = '';
 		foreach ( $ctx['recipe']['parts'] as $part ) {
-			$out .= self::render_part( $part, $ctx ) . "\n";
+			$out .= Page_Link_Resolver::rewrite_html( self::render_part( $part, $ctx ), $post_id ) . "\n";
 		}
 
 		if ( $switched ) {
@@ -100,7 +100,7 @@ class Page_Renderer {
 
 		echo '<main id="main">' . "\n";
 		foreach ( $ctx['recipe']['parts'] as $part ) {
-			$part_html = self::render_part( $part, $ctx );
+			$part_html = Page_Link_Resolver::rewrite_html( self::render_part( $part, $ctx ), $post_id );
 			if ( $part_html === '' ) {
 				continue;
 			}
@@ -179,7 +179,11 @@ class Page_Renderer {
 					$spec = $fields[ $key ];
 					$type = isset( $spec['type'] ) ? (string) $spec['type'] : 'text';
 					$seed = isset( $spec['seed'] ) ? $spec['seed'] : '';
-					return self::escape( $type, wpds_get_field( $ctx['post_id'], $key, $seed ) );
+					$value = wpds_get_field( $ctx['post_id'], $key, $seed );
+					if ( 'url' === $type && is_scalar( $value ) ) {
+						$value = Page_Link_Resolver::field_url( (string) $value, $ctx['post_id'], $seed );
+					}
+					return self::escape( $type, $value );
 				}
 				if ( 'ASSET' === $m[1] ) {
 					$idx = (int) $key;
@@ -217,16 +221,20 @@ class Page_Renderer {
 		}
 
 		$out = '';
-		foreach ( (array) wpds_get_field( $ctx['post_id'], $meta_key, $seed ) as $row ) {
+		foreach ( (array) wpds_get_field( $ctx['post_id'], $meta_key, $seed ) as $row_index => $row ) {
 			if ( ! is_array( $row ) ) {
 				continue;
 			}
 			$item = preg_replace_callback(
 				self::ITEM_REGEX,
-				static function ( $m ) use ( $row, $types ) {
+				static function ( $m ) use ( $row, $types, $ctx, $seed, $row_index ) {
 					$field = $m[1];
 					$type  = isset( $types[ $field ] ) ? (string) $types[ $field ] : 'text';
-					return self::escape( $type, isset( $row[ $field ] ) ? $row[ $field ] : '' );
+					$value = isset( $row[ $field ] ) ? $row[ $field ] : '';
+					if ( 'url' === $type && is_scalar( $value ) ) {
+						$value = Page_Link_Resolver::field_url( (string) $value, $ctx['post_id'], isset( $seed[ $row_index ][ $field ] ) ? $seed[ $row_index ][ $field ] : '' );
+					}
+					return self::escape( $type, $value );
 				},
 				$item_html
 			);
@@ -257,6 +265,10 @@ class Page_Renderer {
 			$name = sanitize_key( $name );
 			if ( $name === '' || ! is_scalar( $value ) ) {
 				continue;
+			}
+			if ( preg_match( '/(?:url|href|link)$/i', $name ) ) {
+				$seed = isset( $part['dynamic'][ $name ][1] ) ? $part['dynamic'][ $name ][1] : '';
+				$value = Page_Link_Resolver::link_url( (string) $value, $ctx['post_id'], $seed );
 			}
 			$sc .= ' ' . $name . '="' . esc_attr( (string) $value ) . '"';
 		}
@@ -311,6 +323,7 @@ class Page_Renderer {
 			case 'richtext':
 				return wpds_render_rich( $value );
 			case 'url':
+				return Page_Link_Resolver::escape_url( $value );
 			case 'image':
 				return esc_url( $value );
 			default:

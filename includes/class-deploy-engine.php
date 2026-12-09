@@ -169,6 +169,7 @@ class Deploy_Engine {
 			$page_id_by_key[ $page_key ] = $post_id;
 
 			update_post_meta( $post_id, '_wpds_managed', '1' );
+			update_post_meta( $post_id, '_wpds_source_path', isset( $page['html_file'] ) ? $page['html_file'] : '' );
 			update_post_meta( $post_id, '_wpds_deploy_id', $deploy_id );
 			update_post_meta( $post_id, '_wpds_render_version', $version );
 
@@ -285,6 +286,9 @@ class Deploy_Engine {
 				'duration_ms'   => (int) round( ( microtime( true ) - $page_start_time ) * 1000 ),
 			) );
 		}
+
+		// Resolve only after every successful page exists; retain original field values for editing.
+		Page_Link_Resolver::reset_cache();
 
 		$duration_ms    = (int) round( ( microtime( true ) - $start_time ) * 1000 );
 		$last_deploy_id = ! empty( $deploy_ids ) ? end( $deploy_ids ) : 0;

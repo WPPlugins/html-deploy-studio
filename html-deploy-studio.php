@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HTML Deploy Studio
  * Description: One-Click HTML to WordPress Deployment — import an .html/.zip file and publish it as a live Landing Page inside WordPress, no page builder needed.
- * Version: 1.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Requires at least: 6.0
  * Author: Mắt Bão
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPDS_VERSION', '1.0' );
+define( 'WPDS_VERSION', '1.0.1' );
 // Tăng số này khi đổi cấu trúc bảng/dữ liệu để admin_init chạy lại migrate() (xem bên dưới).
 define( 'WPDS_DB_VERSION', '3.1.1' );
 define( 'WPDS_PLUGIN_FILE', __FILE__ );

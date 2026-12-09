@@ -2,9 +2,9 @@
 Contributors: matbao
 Tags: html import, landing page, one-click deploy, no-code, page builder alternative
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,10 +79,20 @@ This service is provided by Google LLC: [Terms of Service](https://policies.goog
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix internal navigation in multi-page HTML/ZIP imports by resolving original HTML filenames to the correct WordPress permalinks, including existing deployed pages without reimporting content.
+* Preserve relative URL fields, query strings and fragments without changing external or download links; prevent encoded page_id parameters from overriding plain-permalink destinations.
+* Respect password protection when displaying post excerpts.
+* Preserve draft/private status when restoring pages and protect active render versions of trashed pages from history deletion.
+* Keep intentionally cleared content fields empty and protect active imports inside wrapper directories during temporary-file cleanup.
+
 = 1.0 =
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Important maintenance update: fixes multi-page navigation and verified privacy/data-handling defects. Existing imported content and edits are preserved; no reimport or permalink reset is required when original project records remain available.
 
 = 1.0 =
 First public release.
